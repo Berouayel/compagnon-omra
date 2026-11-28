@@ -1,4 +1,11 @@
 const travelPlaces = {
+  airport:{
+    name:['Aéroport de Médine (MED)','مطار المدينة المنورة (MED)'],
+    map:'Prince Mohammad Bin Abdulaziz International Airport, Madinah',
+    story:['L’aéroport Prince Mohammed ben Abdelaziz est à l’est de Médine. Il sert de point de départ si vous arrivez en avion.','يقع مطار الأمير محمد بن عبد العزيز شرق المدينة المنورة. وهو نقطة البداية عند القدوم بالطائرة.'],
+    visit:['Depuis l’aéroport, rejoignez votre hôtel ou le centre. Le circuit du centre commence à la mosquée du Prophète.','توجّهوا من المطار إلى الفندق أو وسط المدينة. تبدأ جولة المركز من المسجد النبوي.'],
+    sources:[[['Aéroport de Médine','مطار المدينة المنورة'],'https://www.tibahairports.com/']]
+  },
   nabawi:{
     name:['Mosquée du Prophète et Rawda','المسجد النبوي والروضة الشريفة'],
     map:'Al Masjid an Nabawi, Madinah',
@@ -77,6 +84,27 @@ const travelPlaces = {
     visit:['Depuis le Fairmont, rejoignez l’esplanade à pied. Fixez un lieu de rendez-vous avec votre groupe et suivez les entrées ouvertes. Le guide de l’application explique les rites et permet de compter les passages.','توجّهوا سيرًا من فيرمونت إلى الساحات. حدّدوا مكانًا للّقاء واتّبعوا الأبواب المفتوحة. يشرح قسم مسار العمرة خطوات المناسك ويتيح تسجيل الأشواط.'],
     sources:[[['Guide saoudien de la Omra','الدليل السعودي للعمرة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf']],
     guide:true
+  },
+  kingGate:{
+    name:['Porte King Abdulaziz','باب الملك عبد العزيز'],
+    map:'King Abdulaziz Gate, Masjid al-Haram, Makkah',
+    story:['La porte King Abdulaziz est un repère côté tour de l’Horloge. Depuis le Fairmont, le parcours d’approche se fait à pied.','باب الملك عبد العزيز معلم جهة برج الساعة. ويكون التوجه من فندق فيرمونت إلى الحرم سيرًا على الأقدام.'],
+    visit:['Suivez la sortie piétonne indiquée par l’hôtel, puis les portes ouvertes du Haram. Convenez d’un point de rendez-vous avec votre groupe.','اتّبعوا مخرج المشاة الذي يحدّده الفندق ثم أبواب الحرم المفتوحة. واتفقوا على مكان للقاء مع مجموعتكم.'],
+    sources:[[['L’hôtel et le Haram','الفندق والمسجد الحرام'],'https://www.fairmont.com/en/hotels/makkah/makkah-clock-royal-tower/location-contact.html']]
+  },
+  safa:{
+    name:['Safa, départ du sa’i','الصفا، بداية السعي'],
+    map:'Al Safa, Masjid al-Haram, Makkah',
+    story:['Safa est le point de départ du sa’i. Le premier trajet se termine à Marwa.','الصفا هو نقطة بدء السعي، وينتهي الشوط الأول عند المروة.'],
+    visit:['À l’intérieur du Haram, suivez la signalétique vers Safa après le tawaf et les deux rak‘ats.','داخل الحرم اتبعوا اللوحات إلى الصفا بعد الطواف وصلاة الركعتين.'],
+    sources:[[['Guide saoudien de la Omra','الدليل السعودي للعمرة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf']]
+  },
+  marwa:{
+    name:['Marwa, fin du sa’i','المروة، نهاية السعي'],
+    map:'Al Marwah, Masjid al-Haram, Makkah',
+    story:['Le septième trajet du sa’i se termine à Marwa. La coupe ou le rasage des cheveux marque ensuite la sortie de l’ihram.','ينتهي الشوط السابع من السعي عند المروة، ثم يكون التحلل من الإحرام بالحلق أو التقصير.'],
+    visit:['Retrouvez votre groupe au point convenu et suivez les sorties ouvertes pour revenir vers votre hôtel.','التقوا بمجموعتكم في الموقع المتفق عليه، واتبعوا المخارج المفتوحة للعودة إلى الفندق.'],
+    sources:[[['Guide saoudien de la Omra','الدليل السعودي للعمرة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf']]
   },
   hira:{
     name:['Quartier culturel de Hira et Jabal al-Nour','حي حراء الثقافي وجبل النور'],
@@ -200,6 +228,10 @@ const travelPlaces = {
 };
 
 const travelRoutes = {
+  medinaAirport:{
+    title:['Aéroport de Médine → centre','مطار المدينة ← وسط المدينة'],
+    mode:'driving',stops:['airport','nabawi']
+  },
   medinaHistory:{
     title:['Médine historique en voiture','جولة معالم المدينة بالسيارة'],
     intro:['Un circuit entre le centre, Quba et les lieux associés au Fossé et à Uhud. Chaque arrêt éclaire un épisode de l’histoire de Médine.','جولة بين وسط المدينة وقباء ومعالم الخندق وأُحد. وتوضح كل محطة جانبًا من تاريخ المدينة.'],
@@ -224,6 +256,22 @@ const travelRoutes = {
     title:['Les lieux du Hajj en voiture','جولة المشاعر المقدسة بالسيارة'],
     intro:['Circuit du Fairmont vers Mina, Arafat puis Muzdalifah. Un guide peut expliquer les rites du Hajj à chaque arrêt.','جولة من فيرمونت إلى منى ثم عرفات ومزدلفة. يمكن لمرشد شرح مناسك الحج في كل محطة.'],
     mode:'driving',stops:['fairmont','mina','arafat','muzdalifah']
+  },
+  globalHira:{
+    title:['Fairmont → exposition de la Révélation','فيرمونت ← معرض الوحي'],
+    mode:'driving',stops:['fairmont','hira']
+  },
+  globalHolySites:{
+    title:['Fairmont → Arafat → Muzdalifah → Mina','فيرمونت ← عرفات ← مزدلفة ← منى'],
+    mode:'driving',stops:['fairmont','arafat','muzdalifah','mina']
+  },
+  globalHolySitesThawr:{
+    title:['Variante avec le Jabal Thawr','المسار مع جبل ثور'],
+    mode:'driving',stops:['fairmont','thawr','arafat','muzdalifah','mina']
+  },
+  globalHaramWalk:{
+    title:['Fairmont → porte King Abdulaziz à pied','فيرمونت ← باب الملك عبد العزيز سيرًا'],
+    mode:'walking',stops:['fairmont','kingGate']
   },
   jeddahOld:{
     title:['Al-Balad à pied depuis Bab Makkah','جولة البلد سيرًا من باب مكة'],
@@ -271,6 +319,34 @@ const travelRoutes = {
     mode:'driving',stops:['fairmont','hudaybiyyah','babMakkah']
   }
 };
+
+const globalJourney = [
+  {
+    title:['Arrivée à Médine · le centre spirituel','الوصول إلى المدينة · وسط المدينة'],
+    intro:['Si vous arrivez en avion, rejoignez d’abord votre hôtel ou le quartier de la mosquée du Prophète. Gardez le centre pour la première sortie à pied, avec la Rawda selon votre créneau Nusuk et le musée de la Sîra si le temps le permet.','عند القدوم بالطائرة، توجّهوا أولًا إلى الفندق أو منطقة المسجد النبوي. خصّصوا أول جولة سيرًا لوسط المدينة والروضة وفق موعد نسك، وأضيفوا متحف السيرة إذا سمح الوقت.'],
+    stops:['airport','nabawi','sira'],routes:['medinaAirport','medinaCenter']
+  },{
+    title:['Médine historique · une matinée en voiture','معالم المدينة التاريخية · جولة صباحية بالسيارة'],
+    intro:['Depuis le centre, commencez par Quba au sud. Regroupez ensuite les Deux Qiblas et les Sept Mosquées à l’ouest, puis terminez à Uhud, au nord. Vous laissez ainsi le centre et ses visites à pied pour un autre moment.','من وسط المدينة ابدؤوا بقباء جنوبًا، ثم اجمعوا مسجد القبلتين والمساجد السبعة غربًا، واختتموا عند أُحد شمالًا. يمكن تخصيص وقت آخر لزيارة الوسط سيرًا.'],
+    stops:['quba','qiblatayn','trench','uhud'],routes:['medinaHistory']
+  },{
+    title:['Départ de Médine · le miqat, Badr et le Fairmont','مغادرة المدينة · الميقات وبدر وفندق فيرمونت'],
+    intro:['Partez tôt. Arrêtez-vous à Dhul Hulayfah pour entrer en ihram, puis rendez-vous à la mosquée Al-Arish et au site des martyrs de Badr avant de rejoindre le Fairmont. Le détour prolonge le trajet en ihram. Si vous préférez arriver plus tôt pour votre Omra, prenez la route directe après le miqat.','انطلقوا مبكرًا. توقفوا في ذي الحليفة للإحرام، ثم زوروا مسجد العريش وموقع شهداء بدر قبل الوصول إلى فيرمونت. يطيل المرور ببدر وقت الرحلة في الإحرام. وللوصول مبكرًا لأداء العمرة يمكن اختيار الطريق المباشر بعد الميقات.'],
+    stops:['miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaMakkah']
+  },{
+    title:['Arrivée à La Mecque · la Omra','الوصول إلى مكة · العمرة'],
+    intro:['Depuis le Fairmont, rejoignez à pied l’esplanade puis une porte ouverte du Haram. Faites le tawaf à la Kaaba, priez les deux rak‘ats, puis faites le sa’i de Safa à Marwa. Le parcours de la Omra vous accompagne pour les rites et les compteurs.','من فيرمونت توجّهوا سيرًا إلى ساحات الحرم ثم إلى أحد الأبواب المفتوحة. طوفوا حول الكعبة وصلّوا الركعتين ثم اسعوا من الصفا إلى المروة. يرافقكم مسار العمرة بالمناسك والعدّادات.'],
+    stops:['kingGate','haram','safa','marwa'],routes:['globalHaramWalk'],guide:true
+  },{
+    title:['La Mecque · Hira et la première Révélation','مكة · حراء ونزول الوحي الأول'],
+    intro:['Gardez une sortie séparée pour le quartier culturel de Hira. Le trajet vous conduit à l’exposition de la Révélation au pied du Jabal al-Nour, un arrêt adapté à la famille.','خصّصوا جولة مستقلة لحي حراء الثقافي. يقود المسار إلى معرض الوحي عند سفح جبل النور، وهي محطة مناسبة للعائلة.'],
+    stops:['hira'],routes:['globalHira']
+  },{
+    title:['La Mecque · les lieux du Hajj et Thawr','مكة · المشاعر المقدسة وثور'],
+    intro:['Prévoyez une demi-journée pour Arafat, Muzdalifah et Mina. Vous pouvez ajouter un arrêt au pied du Jabal Thawr avant Arafat, pour raconter l’Hégire, puis revenir vers La Mecque par les lieux du Hajj.','خصّصوا نصف يوم لعرفات ومزدلفة ومنى. ويمكن إضافة توقف عند سفح جبل ثور قبل عرفات لشرح قصة الهجرة، ثم العودة باتجاه مكة عبر المشاعر.'],
+    stops:['thawr','arafat','muzdalifah','mina'],routes:['globalHolySites','globalHolySitesThawr']
+  }
+];
 
 const travelSections = [
   {id:'medina',name:['Médine','المدينة المنورة'],

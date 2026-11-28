@@ -1,7 +1,7 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const cacheName = prefix + 'v3';
-const offlineFiles = ['./', './content.js?v=3', './travel.js?v=3', './manifest.webmanifest', './icon-192.png', './icon-512.png']
+const cacheName = prefix + 'v4';
+const offlineFiles = ['./', './content.js?v=4', './travel.js?v=4', './manifest.webmanifest', './icon-192.png', './icon-512.png']
   .map(path => {
     const url = new URL(path,base);
     return url.pathname + url.search;
