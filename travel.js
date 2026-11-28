@@ -9,9 +9,9 @@ const travelPlaces = {
   nabawi:{
     name:['Mosquée du Prophète et Rawda','المسجد النبوي والروضة الشريفة'],
     map:'Al Masjid an Nabawi, Madinah',
-    story:['La mosquée construite à Médine après l’Hégire est devenue le cœur spirituel de la ville. La Rawda se trouve dans la partie historique de la mosquée, entre l’emplacement de la demeure du Prophète ﷺ et son minbar.','أصبح المسجد الذي بُني في المدينة بعد الهجرة قلبها الروحي. وتقع الروضة الشريفة في الجزء التاريخي من المسجد بين موضع بيت النبي ﷺ ومنبره.'],
+    story:['Le Prophète ﷺ et ses compagnons ont bâti la première mosquée à cet emplacement après l’Hégire. Le bâtiment actuel résulte de plusieurs agrandissements. La Rawda se trouve dans la partie historique, entre l’emplacement de sa demeure et son minbar.','بنى النبي ﷺ وأصحابه المسجد الأول في هذا الموضع بعد الهجرة. والمبنى الحالي ثمرة توسعات متتابعة. وتقع الروضة الشريفة في الجزء التاريخي بين موضع بيته ومنبره.'],
     visit:['Prévoyez un temps pour prier et découvrir les cours. Réservez les créneaux de la Rawda dans Nusuk, qui organise les visites des hommes et des femmes. Si vous venez en voiture, choisissez un stationnement autorisé à proximité et rejoignez les entrées à pied.','خصّصوا وقتًا للصلاة والتجوّل في الساحات. احجزوا موعد الروضة عبر نسك، الذي ينظّم الزيارات للرجال والنساء. عند القدوم بالسيارة اختاروا موقفًا مسموحًا قرب المسجد وأكملوا سيرًا على الأقدام.'],
-    sources:[[['Réservation de la Rawda sur Nusuk','حجز الروضة عبر نسك'],'https://www.nusuk.sa/service-details/152']]
+    sources:[[['Histoire de la construction','تاريخ بناء المسجد النبوي'],'https://saudipedia.com/en/architecture-of-prophet%22s-mosque-exhibition'],[['Réservation de la Rawda sur Nusuk','حجز الروضة عبر نسك'],'https://www.nusuk.sa/service-details/152']]
   },
   sira:{
     name:['Musée international de la Sîra','المتحف الدولي للسيرة النبوية'],
@@ -23,9 +23,30 @@ const travelPlaces = {
   quba:{
     name:['Mosquée de Quba','مسجد قباء'],
     map:'Quba Mosque, Madinah',
-    story:['Quba est associée à l’arrivée du Prophète ﷺ aux abords de Médine lors de l’Hégire. Saudipedia la présente comme la première mosquée construite en islam. Le bâtiment actuel a connu plusieurs reconstructions et agrandissements.','يرتبط قباء بوصول النبي ﷺ إلى أطراف المدينة عند الهجرة. وتذكر سعوديبيديا أنه أول مسجد بُني في الإسلام. وقد شهد المبنى الحالي إعادة بناء وتوسعات متعاقبة.'],
+    story:['Le Prophète ﷺ a fondé la mosquée de Quba en arrivant aux abords de Médine lors de l’Hégire. Saudipedia la présente comme la première mosquée construite en islam. Le bâtiment actuel a connu plusieurs reconstructions et agrandissements.','أسّس النبي ﷺ مسجد قباء عند وصوله إلى أطراف المدينة في الهجرة. وتذكر سعوديبيديا أنه أول مسجد بُني في الإسلام. وقد شهد المبنى الحالي إعادة بناء وتوسعات متعاقبة.'],
     visit:['Arrêtez-vous pour visiter la mosquée et prier si l’accès le permet. En famille, reliez cette halte à l’arrivée depuis La Mecque et aux premiers jours de la communauté à Médine.','توقفوا لزيارة المسجد والصلاة فيه إن تيسّر الدخول. ويمكن شرح صلته بالقدوم من مكة وبأيام المجتمع الإسلامي الأولى في المدينة.'],
     sources:[[['Histoire de Quba','تاريخ مسجد قباء'],'https://saudipedia.com/en/quba-mosque']]
+  },
+  jumua:{
+    name:['Mosquée Al-Jumu‘ah','مسجد الجمعة'],
+    map:'Al Jumua Mosque, Madinah',
+    story:['Ce lieu rappelle la première prière du vendredi que le Prophète ﷺ a présidée à son arrivée dans la région de Médine, en quittant Quba pour rejoindre le centre. Les constructions successives ont conservé la mémoire de l’événement.','يذكّر هذا الموضع بأول صلاة جمعة أمّها النبي ﷺ عند وصوله إلى منطقة المدينة، في طريقه من قباء إلى داخلها. وحفظت المباني المتعاقبة ذكرى هذه الصلاة.'],
+    visit:['Associez la mosquée à Quba, située à environ 900 mètres au sud. Le trajet entre les deux aide à raconter la dernière partie de l’Hégire.','زوروا المسجد مع مسجد قباء الواقع على بُعد نحو 900 متر جنوبًا. ويساعد المسار بينهما على رواية المرحلة الأخيرة من الهجرة.'],
+    sources:[[['Première prière du vendredi à Médine','أول صلاة جمعة في المدينة'],'https://saudipedia.com/en/which-mosque-was-the-first-to-host-the-friday-prayer']]
+  },
+  ghamama:{
+    name:['Mosquée Al-Ghamamah','مسجد الغمامة'],
+    map:'Al Ghamamah Mosque, Madinah',
+    story:['Ce site était un espace de prière en plein air où le Prophète ﷺ a notamment célébré des prières de l’Aïd. Une mosquée y a été construite plus tard à l’époque omeyyade.','كان هذا الموضع مصلّى في الهواء الطلق، ومن الصلوات التي أدّاها فيه النبي ﷺ صلاة العيد. وبُني المسجد في الموقع لاحقًا في العصر الأموي.'],
+    visit:['Rejoignez Al-Ghamamah à pied depuis les abords de la mosquée du Prophète. Vous pouvez l’associer au musée de la Sîra lors de la visite du centre.','توجّهوا إلى المسجد سيرًا من ساحات المسجد النبوي، ويمكن جمعه مع متحف السيرة في جولة وسط المدينة.'],
+    sources:[[['Al-Ghamamah sur Visit Saudi','مسجد الغمامة على روح السعودية'],'https://www.visitsaudi.com/en/madinah/attractions/masjid-alghamamah-in-madinah'],[['Histoire du lieu','تاريخ الموقع'],'https://spa.gov.sa/en/N2523260']]
+  },
+  ijabah:{
+    name:['Mosquée Al-Ijabah','مسجد الإجابة'],
+    map:'Al Ijabah Mosque, Madinah',
+    story:['Également connue sous le nom de mosquée des Banu Mu‘awiyah, elle rappelle un lieu où le Prophète ﷺ a prié et invoqué Dieu pour sa communauté. Son nom évoque l’exaucement de l’invocation.','يُعرف أيضًا بمسجد بني معاوية، وهو موضع صلى فيه النبي ﷺ ودعا لأمته. ويشير اسم المسجد إلى إجابة الدعاء.'],
+    visit:['Situez-la au nord de la mosquée du Prophète. Consultez les accès affichés et prévoyez un arrêt selon le temps dont vous disposez au centre.','يقع شمال المسجد النبوي. راجعوا تعليمات الدخول وحددوا مدة التوقف بحسب الوقت المتاح في وسط المدينة.'],
+    sources:[[['Al-Ijabah sur Visit Madinah','مسجد الإجابة على Visit Madinah'],'https://visitmadinahsa.com/sa-en/destinations/Al-Ijabah-Mosque']]
   },
   qiblatayn:{
     name:['Mosquée des Deux Qiblas','مسجد القبلتين'],
@@ -40,6 +61,13 @@ const travelPlaces = {
     story:['Les petites mosquées du secteur du mont Sala‘ évoquent la bataille du Fossé, aussi appelée bataille des Coalisés. Plusieurs édifices commémoratifs se trouvent dans ce même quartier. Le nom collectif « Sept Mosquées » regroupe des édifices dont le décompte varie selon les descriptions.','تستحضر المساجد الصغيرة عند جبل سلع غزوة الخندق، المعروفة أيضًا بغزوة الأحزاب. وتضم المنطقة عدة معالم تذكارية، ويختلف عدّ المباني التي يشملها اسم «المساجد السبعة» بين المصادر.'],
     visit:['Repérez les édifices accessibles depuis les abords et replacez l’épisode dans l’histoire de la ville avec un guide. L’arrêt s’enchaîne naturellement après Al-Qiblatayn.','شاهدوا المعالم الظاهرة من المسارات المتاحة، واربطوا الغزوة بتاريخ المدينة مع مرشد إن تيسّر. ويمكن التوجه إليها بعد مسجد القبلتين.'],
     sources:[[['Sites historiques de Médine','المواقع التاريخية في المدينة'],'https://saudipedia.com/en/list-of-islamic-historical-sites-in-al-madinah-al-munawarah']]
+  },
+  baniHaram:{
+    name:['Mosquée Bani Haram','مسجد بني حرام'],
+    map:'Bani Haram Mosque, Madinah',
+    story:['Au pied du mont Sala‘, ce lieu rappelle une prière du Prophète ﷺ pendant la bataille du Fossé. La mosquée historique conserve la mémoire de cet épisode.','يقع هذا الموضع عند سفح جبل سلع ويذكّر بصلاة النبي ﷺ أثناء غزوة الخندق. ويحفظ المسجد التاريخي ذكرى هذه الحادثة.'],
+    visit:['Repérez-la dans le même secteur que les Sept Mosquées et adaptez l’arrêt aux accès du jour.','تعرّفوا إلى موقعه في منطقة المساجد السبعة وكيّفوا التوقف بحسب المسارات المتاحة.'],
+    sources:[[['Histoire de la mosquée Bani Haram','تاريخ مسجد بني حرام'],'https://www.spa.gov.sa/N2529135']]
   },
   uhud:{
     name:['Mont Uhud et site des martyrs','جبل أُحد وموقع الشهداء'],
@@ -107,18 +135,39 @@ const travelPlaces = {
     sources:[[['Guide saoudien de la Omra','الدليل السعودي للعمرة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf']]
   },
   hira:{
-    name:['Quartier culturel de Hira et Jabal al-Nour','حي حراء الثقافي وجبل النور'],
+    name:['Quartier culturel de Hira et exposition de la Révélation','حي حراء الثقافي ومعرض الوحي'],
     map:'Hira Cultural District, Makkah',
     story:['Le Jabal al-Nour abrite la grotte de Hira, associée à la première révélation reçue par le Prophète ﷺ. Au pied du mont, le quartier culturel présente cet épisode et le thème de la Révélation dans un parcours d’exposition.','يضم جبل النور غار حراء المرتبط بنزول الوحي الأول على النبي ﷺ. وعند السفح يقدّم حي حراء الثقافي قصة هذه اللحظة وموضوع الوحي عبر معرض مخصص.'],
     visit:['Le repère conduit à l’exposition au pied du mont. C’est le point de départ le plus pratique en famille pour voir le relief et visiter le musée. La photo montre le Jabal al-Nour et la grotte en hauteur.','يقودكم الرابط إلى المعرض عند السفح، وهو نقطة مناسبة للعائلة لرؤية الجبل وزيارة المعرض. وتُظهر الصورة جبل النور والغار أعلى الجبل.'],
     sources:[[['Exposition de la Révélation','معرض الوحي'],'https://ww.spa.gov.sa/en/N2635808']]
   },
+  hiraCave:{
+    name:['Grotte de Hira · Jabal al-Nour','غار حراء · جبل النور'],
+    map:'21.45737, 39.85920',
+    story:['Dans cette grotte du Jabal al-Nour, le Prophète ﷺ se retirait pour méditer. C’est là que l’ange Gabriel (Jibril) lui a transmis la première révélation, en lui demandant de lire.','كان النبي ﷺ يختلي للعبادة في هذا الغار بجبل النور. وفيه نزل عليه جبريل عليه السلام بأول الوحي وقال له: اقرأ.'],
+    visit:['Le repère indique la grotte sur le mont. Rejoignez d’abord le quartier culturel en voiture. Pour la montée à pied, renseignez-vous sur l’accès balisé et suivez les consignes sur place. La pente est raide et demande de bonnes chaussures.','يشير الرابط إلى الغار أعلى الجبل. توجّهوا أولًا بالسيارة إلى الحي الثقافي. وللصعود سيرًا استفسروا عن المسار المحدد واتبعوا تعليمات الموقع. الطريق شديد الانحدار ويتطلب أحذية مناسبة.'],
+    sources:[[['Histoire de la grotte sur Saudipedia','تاريخ غار حراء على سعوديبيديا'],'https://saudipedia.com/en/ghar-hira'],[['Récit de la première révélation (Al-Bukhari)','حديث بدء الوحي في صحيح البخاري'],'https://sunnah.com/bukhari:3'],[['Guide saoudien de La Mecque','الدليل السعودي لمكة المكرمة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Makkah-Guide/French/FR-Makkah-Guide.pdf']]
+  },
+  quranMuseum:{
+    name:['Musée du Saint Coran','متحف القرآن الكريم'],
+    map:'Holy Quran Museum, Hira Cultural District, Makkah',
+    story:['Le musée du quartier culturel de Hira présente le patrimoine écrit du Coran, notamment des manuscrits, et permet de prolonger la visite de l’exposition de la Révélation.','يعرض متحف حي حراء الثقافي التراث المكتوب للقرآن الكريم، بما فيه المخطوطات، ويكمل زيارة معرض الوحي.'],
+    visit:['Faites les deux visites lors du même arrêt au pied du Jabal al-Nour. Consultez les horaires et la billetterie sur place ou avant de partir.','اجمعوا بين الزيارتين في محطة واحدة عند سفح جبل النور. تحققوا من مواعيد الزيارة والتذاكر في الموقع أو قبل الانطلاق.'],
+    sources:[[['Présentation du musée par l’agence saoudienne de presse','تقديم المتحف لدى وكالة الأنباء السعودية'],'https://www.spa.gov.sa/en/N2275422']]
+  },
   thawr:{
-    name:['Jabal Thawr et la grotte de Thawr','جبل ثور وغار ثور'],
+    name:['Jabal Thawr · secteur du mont','جبل ثور · محيط الجبل'],
     map:'Jabal Thawr, Makkah',
-    story:['La grotte de Thawr est associée au départ de La Mecque vers Médine. Le Prophète ﷺ et Abou Bakr y ont trouvé refuge pendant l’Hégire. Hira évoque la Révélation, tandis que Thawr évoque l’Hégire.','يرتبط غار ثور بخروج النبي ﷺ من مكة إلى المدينة، إذ لجأ إليه مع أبي بكر رضي الله عنه أثناء الهجرة. يرتبط حراء بنزول الوحي، ويرتبط ثور بالهجرة.'],
-    visit:['Pour une sortie en voiture, prévoyez un arrêt au pied du massif ou à un point de vue accessible. Le repère désigne la montagne. Un arrêt en bas permet aussi de raconter l’épisode aux enfants.','في جولة بالسيارة، اختاروا توقفًا عند السفح أو نقطة إطلالة متاحة. يشير الرابط إلى الجبل، ويمكن شرح قصة الغار للأطفال من أسفل.'],
+    story:['Au sud de La Mecque, le Jabal Thawr abrite le refuge du Prophète ﷺ et d’Abou Bakr lors de leur départ vers Médine pendant l’Hégire.','يقع جبل ثور جنوب مكة، ويضم الغار الذي لجأ إليه النبي ﷺ وأبو بكر في طريقهما إلى المدينة أثناء الهجرة.'],
+    visit:['Utilisez ce repère pour rejoindre le secteur du mont. Faites confirmer localement l’accès et un lieu d’arrêt autorisé avant d’emprunter le chemin de la grotte.','استخدموا هذا الموقع للتوجه إلى محيط الجبل. استفسروا محليًا عن الطريق ومكان التوقف المسموح به قبل سلوك طريق الغار.'],
     sources:[[['Histoire de la grotte de Thawr','تاريخ غار ثور'],'https://saudipedia.com/en/ghar-thawr']]
+  },
+  thawrCave:{
+    name:['Grotte de Thawr · refuge de l’Hégire','غار ثور · ملجأ الهجرة'],
+    map:'21.37712, 39.84982',
+    story:['Le Prophète ﷺ et Abou Bakr se sont réfugiés ici pendant l’Hégire. Le Coran évoque les deux hommes dans la grotte au verset 9:40. La toile d’araignée est rapportée dans certains récits de la Sîra. L’authenticité de ce détail fait débat.','لجأ النبي ﷺ وأبو بكر رضي الله عنه إلى هذا الغار أثناء الهجرة. ويذكر القرآن وجودهما فيه في الآية 40 من سورة التوبة. وتَرِد قصة نَسْج العنكبوت في بعض روايات السيرة، وقد اختلف العلماء في ثبوتها.'],
+    visit:['Le repère indique la grotte en hauteur. Après l’arrivée dans le secteur du Jabal Thawr, vérifiez sur place si la montée à pied est accessible. La pente est raide. Vous pouvez aussi découvrir le récit depuis le pied du mont.','يشير الرابط إلى الغار أعلى الجبل. بعد الوصول إلى محيط جبل ثور، استفسروا عن إمكانية الصعود سيرًا. الطريق شديد الانحدار. ويمكن سرد قصة الغار عند السفح أيضًا.'],
+    sources:[[['Coran · At-Tawba 9:40','القرآن الكريم · التوبة ٤٠'],'https://quran.com/9/40'],[['Guide saoudien de La Mecque','الدليل السعودي لمكة المكرمة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Makkah-Guide/French/FR-Makkah-Guide.pdf'],[['Récits et avis sur la toile d’araignée','الروايات والآراء في قصة نَسْج العنكبوت'],'https://archive-1446.islamqa.info/index.php/en/answers/27224/overnight-stay-of-the-prophet-peace-and-blessings-of-allaah-be-upon-him-and-abu-bakr-in-the-cave-of-thawr']]
   },
   mina:{
     name:['Mina, la vallée des pèlerins','منى، وادي الحجاج'],
@@ -126,6 +175,13 @@ const travelPlaces = {
     story:['Mina est l’un des trois lieux saints parcourus pendant le Hajj. Les campements de la vallée accueillent les pèlerins aux jours prévus pour ce rite. Le secteur des Jamarat, où s’effectue la lapidation rituelle pendant le Hajj, est associé à Mina.','منى أحد المشاعر الثلاثة التي يمر بها الحاج. وتستقبل مخيماتها الحجاج في أيام المناسك، وفيها منطقة الجمرات التي يُؤدّى فيها رمي الجمرات خلال الحج.'],
     visit:['Prévoyez un passage par les voies ouvertes. Un guide peut montrer les différentes zones depuis un endroit public et expliquer comment Mina s’inscrit dans la succession des lieux du Hajj.','خطّطوا للمرور عبر الطرق المفتوحة. ويمكن لمرشد شرح أقسام الوادي من مكان عام وموقع منى في تسلسل مناسك الحج.'],
     sources:[[['Les lieux du Hajj','المشاعر المقدسة'],'https://saudipedia.com/en/holy-sites']]
+  },
+  bayah:{
+    name:['Mosquée Al-Bay‘ah · pactes d’Aqaba','مسجد البيعة · بيعتا العقبة'],
+    map:'Al Bayah Mosque, Mina, Makkah',
+    story:['Près de Jamrat al-Aqaba à Mina, cette mosquée commémore le pacte conclu par le Prophète ﷺ avec des habitants de Médine avant l’Hégire. L’édifice remonte à l’époque du calife abbasside Abou Ja‘far al-Mansour.','يقع المسجد قرب جمرة العقبة في منى، ويخلّد بيعة أهل المدينة للنبي ﷺ قبل الهجرة. ويرجع بناء المسجد إلى عهد الخليفة العباسي أبي جعفر المنصور.'],
+    visit:['Associez ce repère à la visite de Mina si les voies du secteur sont ouvertes. Il permet de relier les pactes d’Aqaba au récit de l’Hégire découvert à Quba et à Thawr.','أضيفوا هذا الموقع إلى زيارة منى إن كانت الطرق المؤدية إليه مفتوحة. وهو يربط بين بيعتَي العقبة وقصة الهجرة التي تتعرّفون إليها في قباء وثور.'],
+    sources:[[['Histoire de la mosquée Al-Bay‘ah','تاريخ مسجد البيعة'],'https://saudipedia.com/en/al-bay%22ah-mosque']]
   },
   arafat:{
     name:['Arafat et Jabal al-Rahma','عرفات وجبل الرحمة'],
@@ -183,6 +239,13 @@ const travelPlaces = {
     visit:['Prévoyez une visite séparée d’Al-Balad et vérifiez les horaires avant de prendre la voiture. Si vous voyagez avec des enfants, choisissez quelques collections plutôt qu’un long parcours.','خصّصوا زيارة منفصلة عن البلد، وتحقّقوا من أوقات العمل قبل التحرك. ومع الأطفال، يمكن اختيار عدد محدود من القاعات.'],
     sources:[[['Guide officiel de Djeddah','الدليل الرسمي لجدة'],'https://www.visitsaudi.com/content/dam/documents/en-new-jeddah-guide.pdf']]
   },
+  islamicArts:{
+    name:['Maison des arts islamiques','دار الفنون الإسلامية'],
+    map:'House of Islamic Arts, Jeddah Park, Jeddah',
+    story:['Ce musée de Djeddah présente des objets d’art issus de plusieurs régions du monde islamique, dont des manuscrits, des céramiques et des textiles. Il permet de découvrir comment les formes et les techniques ont circulé entre ces régions.','يعرض هذا المتحف في جدة قطعًا فنية من مناطق متعددة في العالم الإسلامي، منها مخطوطات وخزف ومنسوجات. وتتيح الزيارة التعرّف إلى انتقال الأشكال والأساليب الفنية بين هذه المناطق.'],
+    visit:['Le musée se trouve à Jeddah Park. Prévoyez cette halte sur une sortie en voiture et vérifiez les horaires auprès du musée.','يقع المتحف في جدة بارك. اجعلوه محطة في جولة بالسيارة، وتحققوا من ساعات الزيارة لدى المتحف.'],
+    sources:[[['Musée sur Visit Saudi','المتحف على روح السعودية'],'https://www.visitsaudi.com/en/jeddah/attractions/house-of-islamic-art'],[['Collections sur Saudipedia','المجموعات على سعوديبيديا'],'https://saudipedia.com/en/house-of-islamic-arts-in-jeddah']]
+  },
   corniche:{
     name:['Corniche et front de mer de Djeddah','كورنيش جدة والواجهة البحرية'],
     map:'Jeddah Waterfront, Jeddah',
@@ -239,8 +302,18 @@ const travelRoutes = {
   },
   medinaCenter:{
     title:['Centre de Médine à pied','وسط المدينة سيرًا'],
-    intro:['Après avoir stationné, associez la mosquée du Prophète au musée de la Sîra. Organisez l’heure de la Rawda selon votre créneau Nusuk.','بعد ركن السيارة، اجمعوا بين المسجد النبوي ومتحف السيرة. رتّبوا وقت الروضة وفق الموعد المحجوز في نسك.'],
-    mode:'walking',stops:['nabawi','sira']
+    intro:['Après avoir stationné, reliez la mosquée du Prophète, Al-Ghamamah et le musée de la Sîra. Organisez la visite de la Rawda selon votre créneau Nusuk.','بعد ركن السيارة، زوروا المسجد النبوي ثم الغمامة ومتحف السيرة. رتّبوا زيارة الروضة وفق الموعد المحجوز في نسك.'],
+    mode:'walking',stops:['nabawi','ghamama','sira']
+  },
+  medinaQubaFriday:{
+    title:['Centre → Quba → Al-Jumu‘ah','وسط المدينة ← قباء ← مسجد الجمعة'],
+    intro:['Retrouvez dans l’ordre deux haltes de l’arrivée du Prophète ﷺ à Médine, de Quba au lieu de la prière du vendredi.','زوروا بالترتيب محطتين من وصول النبي ﷺ إلى المدينة، من قباء إلى موضع صلاة الجمعة.'],
+    mode:'driving',stops:['nabawi','quba','jumua']
+  },
+  medinaUhud:{
+    title:['Al-Jumu‘ah → Deux Qiblas → Fossé → Uhud','مسجد الجمعة ← القبلتان ← الخندق ← أُحد'],
+    intro:['Continuez par les Deux Qiblas et le secteur du Fossé. Le dernier arrêt vous mène aux abords des martyrs d’Uhud.','تابعوا إلى مسجد القبلتين ومنطقة الخندق، ثم اختتموا الجولة عند موقع شهداء أُحد.'],
+    mode:'driving',stops:['jumua','qiblatayn','trench','baniHaram','uhud']
   },
   medinaBadr:{
     title:['Aller-retour Médine → Badr','المدينة ← بدر والعودة'],
@@ -258,15 +331,20 @@ const travelRoutes = {
     mode:'driving',stops:['fairmont','mina','arafat','muzdalifah']
   },
   globalHira:{
-    title:['Fairmont → exposition de la Révélation','فيرمونت ← معرض الوحي'],
+    title:['Fairmont → quartier culturel de Hira en voiture','فيرمونت ← حي حراء الثقافي بالسيارة'],
     mode:'driving',stops:['fairmont','hira']
   },
+  globalThawr:{
+    title:['Fairmont → secteur du Jabal Thawr en voiture','فيرمونت ← محيط جبل ثور بالسيارة'],
+    mode:'driving',stops:['fairmont','thawr']
+  },
   globalHolySites:{
-    title:['Fairmont → Arafat → Muzdalifah → Mina','فيرمونت ← عرفات ← مزدلفة ← منى'],
-    mode:'driving',stops:['fairmont','arafat','muzdalifah','mina']
+    title:['Fairmont → Arafat → Muzdalifah → Mina et Al-Bay‘ah','فيرمونت ← عرفات ← مزدلفة ← منى ومسجد البيعة'],
+    mode:'driving',stops:['fairmont','arafat','muzdalifah','mina','bayah']
   },
   globalHolySitesThawr:{
     title:['Variante avec le Jabal Thawr','المسار مع جبل ثور'],
+    intro:['Rejoignez le secteur du Jabal Thawr, puis continuez vers Arafat, Muzdalifah et Mina.','توجّهوا إلى محيط جبل ثور، ثم تابعوا نحو عرفات ومزدلفة ومنى.'],
     mode:'driving',stops:['fairmont','thawr','arafat','muzdalifah','mina']
   },
   globalHaramWalk:{
@@ -282,6 +360,11 @@ const travelRoutes = {
     title:['Musée et corniche en voiture','المتحف والكورنيش بالسيارة'],
     intro:['Reliez Al-Tayebat, l’aquarium, le front de mer et la mosquée flottante. Les étapes en bord de mer peuvent se faire séparément.','اربطوا بين متحف الطيبات والأكواريوم والواجهة البحرية ومسجد الرحمة. ويمكن زيارة محطات الساحل كلٌّ على حدة.'],
     mode:'driving',stops:['tayebat','aquarium','corniche','rahma']
+  },
+  jeddahArts:{
+    title:['Al-Balad → Maison des arts islamiques','البلد ← دار الفنون الإسلامية'],
+    intro:['Prolongez la visite du vieux Djeddah par les collections du musée à Jeddah Park.','أكملوا زيارة جدة التاريخية بجولة في مجموعات المتحف في جدة بارك.'],
+    mode:'driving',stops:['babMakkah','islamicArts']
   },
   medinaMakkah:{
     title:['Médine → La Mecque par le miqat','المدينة ← مكة عبر الميقات'],
@@ -323,41 +406,45 @@ const travelRoutes = {
 const globalJourney = [
   {
     title:['Arrivée à Médine · le centre spirituel','الوصول إلى المدينة · وسط المدينة'],
-    intro:['Si vous arrivez en avion, rejoignez d’abord votre hôtel ou le quartier de la mosquée du Prophète. Gardez le centre pour la première sortie à pied, avec la Rawda selon votre créneau Nusuk et le musée de la Sîra si le temps le permet.','عند القدوم بالطائرة، توجّهوا أولًا إلى الفندق أو منطقة المسجد النبوي. خصّصوا أول جولة سيرًا لوسط المدينة والروضة وفق موعد نسك، وأضيفوا متحف السيرة إذا سمح الوقت.'],
-    stops:['airport','nabawi','sira'],routes:['medinaAirport','medinaCenter']
+    intro:['Depuis l’aéroport, rejoignez votre hôtel ou le quartier de la mosquée que le Prophète ﷺ a fondée à Médine. Visitez la Rawda selon votre créneau Nusuk, puis Al-Ghamamah et le musée de la Sîra à pied. Gardez Al-Ijabah comme halte supplémentaire au nord.','من المطار توجّهوا إلى الفندق أو منطقة المسجد الذي أسّسه النبي ﷺ في المدينة. زوروا الروضة وفق موعد نسك، ثم الغمامة ومتحف السيرة سيرًا. ويمكن إضافة مسجد الإجابة شمالًا.'],
+    stops:['airport','nabawi','ghamama','sira','ijabah'],routes:['medinaAirport','medinaCenter']
   },{
-    title:['Médine historique · une matinée en voiture','معالم المدينة التاريخية · جولة صباحية بالسيارة'],
-    intro:['Depuis le centre, commencez par Quba au sud. Regroupez ensuite les Deux Qiblas et les Sept Mosquées à l’ouest, puis terminez à Uhud, au nord. Vous laissez ainsi le centre et ses visites à pied pour un autre moment.','من وسط المدينة ابدؤوا بقباء جنوبًا، ثم اجمعوا مسجد القبلتين والمساجد السبعة غربًا، واختتموا عند أُحد شمالًا. يمكن تخصيص وقت آخر لزيارة الوسط سيرًا.'],
-    stops:['quba','qiblatayn','trench','uhud'],routes:['medinaHistory']
+    title:['Médine historique · Quba, le Fossé et Uhud','معالم المدينة التاريخية · قباء والخندق وأُحد'],
+    intro:['Commencez par Quba, fondée par le Prophète ﷺ, puis Al-Jumu‘ah. Regroupez les Deux Qiblas, les Sept Mosquées et Bani Haram dans la partie ouest. Terminez à Uhud, au nord, avec le site des martyrs.','ابدؤوا بقباء الذي أسّسه النبي ﷺ، ثم زُوروا مسجد الجمعة. اجمعوا مسجد القبلتين والمساجد السبعة ومسجد بني حرام غربًا، واختتموا عند أُحد شمالًا بزيارة منطقة الشهداء.'],
+    stops:['quba','jumua','qiblatayn','trench','baniHaram','uhud'],routes:['medinaQubaFriday','medinaUhud']
   },{
     title:['Départ de Médine · le miqat, Badr et le Fairmont','مغادرة المدينة · الميقات وبدر وفندق فيرمونت'],
-    intro:['Partez tôt. Arrêtez-vous à Dhul Hulayfah pour entrer en ihram, puis rendez-vous à la mosquée Al-Arish et au site des martyrs de Badr avant de rejoindre le Fairmont. Le détour prolonge le trajet en ihram. Si vous préférez arriver plus tôt pour votre Omra, prenez la route directe après le miqat.','انطلقوا مبكرًا. توقفوا في ذي الحليفة للإحرام، ثم زوروا مسجد العريش وموقع شهداء بدر قبل الوصول إلى فيرمونت. يطيل المرور ببدر وقت الرحلة في الإحرام. وللوصول مبكرًا لأداء العمرة يمكن اختيار الطريق المباشر بعد الميقات.'],
-    stops:['miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaMakkah']
+    intro:['Partez tôt et arrêtez-vous à Dhul Hulayfah pour entrer en ihram. À Badr, découvrez la mosquée Al-Arish puis le site de la bataille et des martyrs avant le Fairmont. Pour avoir plus de temps à Badr, faites l’aller-retour depuis Médine un autre jour, puis rejoignez le Fairmont directement après le miqat le jour de la Omra.','انطلقوا مبكرًا وتوقفوا في ذي الحليفة للإحرام. وفي بدر زوروا مسجد العريش ثم موقع الغزوة والشهداء قبل الوصول إلى فيرمونت. ولزيارة بدر بتأنٍّ، يمكن الذهاب إليها والعودة إلى المدينة في يوم آخر، ثم التوجه من الميقات مباشرة إلى فيرمونت يوم العمرة.'],
+    stops:['miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaBadr','medinaMakkah']
   },{
     title:['Arrivée à La Mecque · la Omra','الوصول إلى مكة · العمرة'],
     intro:['Depuis le Fairmont, rejoignez à pied l’esplanade puis une porte ouverte du Haram. Faites le tawaf à la Kaaba, priez les deux rak‘ats, puis faites le sa’i de Safa à Marwa. Le parcours de la Omra vous accompagne pour les rites et les compteurs.','من فيرمونت توجّهوا سيرًا إلى ساحات الحرم ثم إلى أحد الأبواب المفتوحة. طوفوا حول الكعبة وصلّوا الركعتين ثم اسعوا من الصفا إلى المروة. يرافقكم مسار العمرة بالمناسك والعدّادات.'],
     stops:['kingGate','haram','safa','marwa'],routes:['globalHaramWalk'],guide:true
   },{
     title:['La Mecque · Hira et la première Révélation','مكة · حراء ونزول الوحي الأول'],
-    intro:['Gardez une sortie séparée pour le quartier culturel de Hira. Le trajet vous conduit à l’exposition de la Révélation au pied du Jabal al-Nour, un arrêt adapté à la famille.','خصّصوا جولة مستقلة لحي حراء الثقافي. يقود المسار إلى معرض الوحي عند سفح جبل النور، وهي محطة مناسبة للعائلة.'],
-    stops:['hira'],routes:['globalHira']
+    intro:['Depuis le Fairmont, rejoignez le quartier culturel au pied du Jabal al-Nour. Découvrez l’exposition de la Révélation et le Musée du Saint Coran. Le repère de la grotte où est venu Jibril vous indique le lieu en hauteur, accessible à pied selon les conditions du jour.','انطلقوا من فيرمونت إلى حي حراء الثقافي عند سفح جبل النور. زوروا معرض الوحي ومتحف القرآن الكريم. ويحدد موقع الغار الذي نزل فيه جبريل عليه السلام مكانه أعلى الجبل، حيث يكون الوصول إليه سيرًا بحسب ظروف يوم الزيارة.'],
+    stops:['hira','quranMuseum','hiraCave'],routes:['globalHira']
   },{
-    title:['La Mecque · les lieux du Hajj et Thawr','مكة · المشاعر المقدسة وثور'],
-    intro:['Prévoyez une demi-journée pour Arafat, Muzdalifah et Mina. Vous pouvez ajouter un arrêt au pied du Jabal Thawr avant Arafat, pour raconter l’Hégire, puis revenir vers La Mecque par les lieux du Hajj.','خصّصوا نصف يوم لعرفات ومزدلفة ومنى. ويمكن إضافة توقف عند سفح جبل ثور قبل عرفات لشرح قصة الهجرة، ثم العودة باتجاه مكة عبر المشاعر.'],
-    stops:['thawr','arafat','muzdalifah','mina'],routes:['globalHolySites','globalHolySitesThawr']
+    title:['La Mecque · Thawr, le refuge de l’Hégire','مكة · ثور، ملجأ الهجرة'],
+    intro:['Prenez une sortie pour le Jabal Thawr au sud de La Mecque. Retrouvez le lieu où le Prophète ﷺ et Abou Bakr ont trouvé refuge. Le trajet en voiture mène au secteur du mont. Ouvrez le repère de la grotte pour situer la montée à pied.','خصّصوا جولة لجبل ثور جنوب مكة للتعرّف إلى المكان الذي لجأ إليه النبي ﷺ وأبو بكر. يقود مسار السيارة إلى محيط الجبل. افتحوا موقع الغار لتحديد وجهة الصعود سيرًا.'],
+    stops:['thawr','thawrCave'],routes:['globalThawr']
+  },{
+    title:['La Mecque · les lieux du Hajj et les pactes d’Aqaba','مكة · المشاعر المقدسة وبيعتا العقبة'],
+    intro:['Reliez Arafat, Muzdalifah et Mina en voiture. À Mina, la mosquée Al-Bay‘ah rappelle le pacte d’Aqaba qui a précédé l’Hégire.','تنقّلوا بالسيارة بين عرفات ومزدلفة ومنى. وفي منى يذكّر مسجد البيعة ببيعة العقبة التي سبقت الهجرة.'],
+    stops:['arafat','muzdalifah','mina','bayah'],routes:['globalHolySites']
   }
 ];
 
 const travelSections = [
   {id:'medina',name:['Médine','المدينة المنورة'],
     intro:['Combinez le centre spirituel avec une boucle en voiture vers Quba, Al-Qiblatayn, les Sept Mosquées et Uhud.','اجمعوا بين معالم وسط المدينة وجولة بالسيارة إلى قباء والقبلتين والمساجد السبعة وأُحد.'],
-    routes:['medinaHistory','medinaCenter','medinaBadr'],places:['nabawi','sira','quba','qiblatayn','trench','uhud','miqat','badrMosque','badrMartyrs']},
+    routes:['medinaHistory','medinaCenter','medinaQubaFriday','medinaUhud','medinaBadr'],places:['nabawi','sira','ghamama','ijabah','quba','jumua','qiblatayn','trench','baniHaram','uhud','miqat','badrMosque','badrMartyrs']},
   {id:'makkah',name:['La Mecque','مكة المكرمة'],
     intro:['Pour les sorties après la Omra, choisissez la Révélation et l’Hégire, ou une boucle pour comprendre les lieux du Hajj.','بعد العمرة، اختاروا جولة للتعرّف إلى الوحي والهجرة أو جولة لفهم المشاعر المقدسة.'],
-    routes:['makkahHistory','makkahHajj'],places:['fairmont','haram','hira','thawr','mina','arafat','muzdalifah','hudaybiyyah']},
+    routes:['makkahHistory','makkahHajj','globalHolySitesThawr'],places:['fairmont','haram','hira','quranMuseum','hiraCave','thawr','thawrCave','mina','bayah','arafat','muzdalifah','hudaybiyyah']},
   {id:'jeddah',name:['Djeddah','جدة'],
     intro:['Parcourez le vieux Djeddah à pied et utilisez la voiture pour relier le musée, la corniche, l’aquarium et la mosquée Al-Rahma.','تجوّلوا في جدة التاريخية سيرًا، واستخدموا السيارة للتنقل بين المتحف والكورنيش والأكواريوم ومسجد الرحمة.'],
-    routes:['jeddahOld','jeddahCoast'],places:['babMakkah','shafii','nassif','teamlab','tayebat','aquarium','corniche','rahma']},
+    routes:['jeddahOld','jeddahCoast','jeddahArts'],places:['babMakkah','shafii','nassif','teamlab','tayebat','islamicArts','aquarium','corniche','rahma']},
   {id:'road',name:['Entre les villes','بين المدن'],
     intro:['Choisissez le trajet direct, le détour historique par Badr ou une variante par la mer Rouge. Google Maps calcule la route et le temps selon les conditions du jour.','اختاروا الطريق المباشر أو المسار التاريخي عبر بدر أو المسار الساحلي على البحر الأحمر. تحسب خرائط Google الطريق والمدة وفق ظروف يوم السفر.'],
     routes:['medinaMakkah','medinaBadrMakkah','jeddahMedina','jeddahRabighMedina','jeddahYanbuMedina','jeddahBadrMedina','makkahJeddah']}
@@ -400,6 +487,11 @@ const travelPhotos = {
     file:'Jabal_al-Nour_And_cave_Hira.jpg',url:'https://upload.wikimedia.org/wikipedia/commons/7/70/Jabal_al-Nour_And_cave_Hira.jpg',
     caption:['Jabal al-Nour, où se trouve la grotte de Hira','جبل النور حيث يقع غار حراء'],
     by:'Sadath i',version:'4.0'
+  },
+  hiraCave:{
+    file:'Entrance_of_Hira_cave.jpg',url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Entrance_of_Hira_cave.jpg/960px-Entrance_of_Hira_cave.jpg',
+    caption:['Entrée de la grotte de Hira','مدخل غار حراء'],
+    by:'Mardetanha',version:'3.0'
   },
   arafat:{
     file:'Jabal-e-Rehmat_(Mount_of_Mercy)_Mount_Arafat.jpg',
