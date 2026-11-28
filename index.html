@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b30">
+  <meta name="description" content="Suivez votre Omra depuis le Fairmont à La Mecque, avec le trajet à pied, le compte des rites et les invocations.">
+  <title>Compagnon de la Omra · La Mecque</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    :root{color-scheme:light;--paper:#f6f5ee;--white:#fffef9;--ink:#183a30;--muted:#4c6259;--pine:#123b30;--gold:#f3c377;--edge:#d8e0d7;--lime:#e8eee0;--radius:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);font-size:16px;line-height:1.5}
+    button,a{touch-action:manipulation}
+    button{font:inherit;cursor:pointer}
+    a{color:#174f3c;text-underline-offset:.19em}
+    button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #af591d;outline-offset:3px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
+    header{background:var(--pine);color:var(--white);padding:27px 0 24px;border-bottom:4px solid var(--gold)}
+    .header-row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .overline{margin:0;color:var(--gold);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
+    h1,h2,h3{line-height:1.08;text-wrap:balance}
+    h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+    h1{margin:5px 0 4px;font-size:clamp(2.55rem,6vw,4.55rem)}
+    h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:6px 0 12px}
+    h3{margin:0 0 7px;font-size:1.15rem}
+    header p{margin:0;color:#e3eade}
+    main{padding:16px 0 max(32px,env(safe-area-inset-bottom))}
+    .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+    .top{justify-content:space-between;margin-bottom:12px}
+    .panels{display:flex;gap:4px;padding:4px;border-radius:100px;background:#e4eae0}
+    .panels button{background:transparent;border:0;border-radius:100px;padding:8px 15px;min-height:44px;color:var(--ink);font-weight:680}
+    .panels button[aria-pressed="true"]{background:var(--pine);color:white}
+    #offline-state{font-size:.84rem;color:var(--muted)}
+    .steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 13px;padding:0}
+    .steps button{width:100%;min-height:52px;display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--edge);border-radius:9px;padding:8px;background:var(--white);color:#38564b;font-size:.84rem;font-weight:700;line-height:1.2}
+    .steps button[aria-current="step"]{background:#dfeade;border-color:#57816f;color:var(--ink)}
+    .step-number{height:24px;min-width:24px;display:grid;place-items:center;border-radius:50%;background:#e7eee4;color:#254d3f;font-size:.76rem}
+    [aria-current="step"] .step-number{background:var(--pine);color:white}
+    .work{display:grid;grid-template-columns:1.03fr 1fr;gap:13px;align-items:start}
+    .card{background:var(--white);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
+    .guide,.prayers{padding:19px}
+    .guide .overline,.prayers .overline{color:#527264}
+    .guide p.lead{font-size:1.06rem;margin:0 0 12px}
+    .guide ol{margin:0 0 14px;padding-left:1.25rem}
+    .guide li+li{margin-top:7px}
+    .note{padding:10px 12px;background:#eef2e8;border-left:3px solid #7a9d86;margin:12px 0;color:#2f5144;font-size:.9rem}
+    .btn{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:9px 14px;border:1px solid #cfdad0;border-radius:9px;color:var(--ink);font-weight:700;background:var(--white);font-size:.9rem;text-decoration:none;text-align:center}
+    .btn:hover{background:#edf2e8}
+    .primary{background:var(--pine);color:white;border-color:var(--pine)}
+    .primary:hover{background:#225a46}
+    .btn:disabled{opacity:.51;cursor:default}
+    .step-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding-top:13px;margin-top:15px}
+    .visual{padding:13px;background:#173d31;color:white}
+    .visual svg{display:block;width:100%;height:auto}
+    .caption{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:6px 0 0;font-size:.76rem;color:#e2ebe2}
+    .caption a{color:#fff3d4}
+    .gps{padding:13px 14px 15px}
+    .gps p{margin:6px 0;font-size:.85rem;color:var(--muted)}
+    .gps p[role="status"]{font-weight:750;color:var(--ink)}
+    .counter{border:1px solid #cfdbcf;border-radius:13px;background:#f2f5eb;padding:12px;margin:12px 0}
+    .counter label{display:block;font-weight:700}
+    .counter-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #count-value{font-size:1.65rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:#204638}
+    #count-next{margin:7px 0 10px;font-size:.91rem}
+    #count-plus{flex:1;font-size:.98rem;min-height:52px}
+    .track{height:7px;background:#dbe5d7;border-radius:100px;overflow:hidden;margin:10px 0}
+    #count-bar{width:0%;height:100%;background:#327d59}
+    .inline-duas{margin-top:12px}
+    .inline-duas>strong{font-size:.87rem}
+    details.dua{border-top:1px solid var(--edge);padding:5px 0}
+    details.dua:first-of-type{margin-top:5px}
+    summary{cursor:pointer;font-weight:690;padding:9px 0;color:var(--ink)}
+    details p{margin:6px 0}
+    .dua .arabic{font-family:"Traditional Arabic","Noto Naskh Arabic","Geeza Pro",Tahoma,serif;font-weight:500;line-height:1.85;font-size:clamp(1.4rem,3vw,1.9rem)}
+    .dua .pronunciation{font-weight:650}
+    .dua .meaning,.dua .context{color:var(--muted);font-size:.91rem}
+    .dua .source{font-size:.79rem;font-weight:650}
+    .prayers{max-width:740px}
+    .prayers>p{margin:0 0 10px}
+    footer{margin-top:15px;color:var(--muted);font-size:.86rem}
+    footer a{margin-right:9px}
+    .reset{margin-top:11px}
+    @media(max-width:770px){.work{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:16px 0 20px}}
+    @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{width:calc(100% - 18px)}.panels button{padding-inline:11px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap header-row">
+    <div><div class="overline">La Mecque · مكة المكرمة</div><h1>Compagnon de la Omra</h1><p>Du Fairmont au Haram, puis de la Kaaba à Marwa.</p></div>
+    <button class="btn" id="install" hidden>Ajouter à l’écran d’accueil</button>
+  </div></header>
+  <main class="wrap">
+    <div class="row top">
+      <nav class="panels" aria-label="Sections de l’application">
+        <button type="button" id="show-guide" aria-pressed="true">Mon parcours</button>
+        <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
+      </nav>
+      <span id="offline-state" role="status"></span>
+    </div>
+    <section id="guide-panel" aria-label="Mon parcours">
+      <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
+      <div class="work">
+        <aside class="card" aria-label="Repères du parcours">
+          <div class="visual">
+            <svg id="diagram" viewBox="0 0 460 330" role="img" aria-labelledby="diagram-title"></svg>
+            <div class="caption"><span id="diagram-caption">Plan de repérage</span><a id="map-link" href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=21.42165%2C39.82635&amp;zoom=17&amp;basemap=satellite" target="_blank" rel="noopener noreferrer">Vue satellite Google Maps</a></div>
+          </div>
+          <section class="gps" id="gps-panel" aria-label="Position en direct">
+            <div class="row"><button class="btn" type="button" id="gps-toggle">Activer ma position</button></div>
+            <p id="gps-status" role="status">Le GPS est désactivé.</p>
+            <p>Le point de position et la distance à vol d’oiseau servent à vous situer dehors. Votre position reste sur cet appareil.</p>
+          </section>
+        </aside>
+        <article class="card guide">
+          <div class="overline" id="stage-number"></div>
+          <h2 id="stage-title"></h2>
+          <p class="lead" id="stage-lead"></p>
+          <details class="note" id="ihram-reminder" open hidden>
+            <summary>L’ihram se prépare à Médine</summary>
+            <p>Pour votre première Omra depuis Médine, entrez en ihram avec l’intention et la talbiya au plus tard au miqat de Dhul Hulayfah (Abyar Ali). Vous arriverez au Fairmont déjà en ihram.</p>
+            <p>En voiture ou en bus, vous pouvez faire une halte au miqat. En train, préparez-vous à Médine et entrez en ihram avant le départ pour être en état d’ihram au franchissement.</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+Dhul+Hulayfah+Medina" target="_blank" rel="noopener noreferrer">Voir Dhul Hulayfah dans Google Maps</a></p>
+          </details>
+          <ol id="stage-instructions"></ol>
+          <div id="walking-links" class="row" hidden>
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah&amp;travelmode=walking&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Démarrer la marche dans Google Maps</a>
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Makkah+Clock+Royal+Tower%2C+A+Fairmont+Hotel&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">Voir le trajet depuis le Fairmont</a>
+          </div>
+          <p class="note" id="stage-note"></p>
+          <section class="counter" id="counter" aria-label="Compteur du rite" hidden>
+            <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" aria-live="polite">0 / 7</output></div>
+            <div class="track" aria-hidden="true"><div id="count-bar"></div></div>
+            <p id="count-next"></p>
+            <div class="row"><button class="btn primary" type="button" id="count-plus"></button><button class="btn" type="button" id="count-minus">Annuler le dernier</button></div>
+          </section>
+          <section class="inline-duas" id="stage-duas" aria-label="Invocations de cette étape"></section>
+          <div class="step-controls"><button class="btn" type="button" id="previous">Précédent</button><button class="btn primary" type="button" id="next">Étape suivante</button></div>
+        </article>
+      </div>
+    </section>
+    <section id="duas-panel" class="card prayers" hidden>
+      <div class="overline">Arabe · prononciation · sens</div><h2>Prières et douas</h2>
+      <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
+      <div id="all-duas"></div>
+    </section>
+    <footer>
+      <details><summary>Préparer l’application et consulter les sources</summary>
+        <p>Ouvrez le guide une fois avec Internet avant votre départ. Quand il indique qu’il est prêt hors connexion, les étapes, les compteurs et les douas restent disponibles sur cet appareil. L’itinéraire Google Maps dépend de Google Maps et de la carte disponible sur votre téléphone.</p>
+        <p>Pour l’ajouter à votre écran d’accueil, utilisez le menu du navigateur. Sur iPhone, ouvrez-le dans Safari puis utilisez Partager et Sur l’écran d’accueil.</p>
+        <p><a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf" target="_blank" rel="noopener noreferrer">Guide saoudien de la Omra</a> <a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf" target="_blank" rel="noopener noreferrer">Guide de l’ihram</a></p>
+      </details>
+      <details class="reset"><summary>Recommencer un nouveau parcours</summary><p>Cette action remet les deux compteurs à zéro sur cet appareil.</p><button type="button" class="btn" id="reset">Réinitialiser le parcours</button></details>
+    </footer>
+    <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
+  </main>
+  <script>
+    const sources = {
+      ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
+      muslimPilgrimage:['Sahih Muslim 1218a','https://sunnah.com/muslim:1218a']
+    };
+    const duas = {
+      talbiya:{
+        title:'Talbiya, après l’entrée en ihram',
+        arabic:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+        pronunciation:'Labbayka Allâhumma labbayk. Labbayka lâ sharîka laka labbayk. Inna-l-hamda wa-n-ni‘mata laka wa-l-mulk. Lâ sharîka lak.',
+        meaning:'Me voici, ô Allah, me voici. Tu n’as pas d’associé. À Toi la louange, la grâce et la royauté. Tu n’as pas d’associé.',
+        context:'Depuis Médine, entrez en ihram avant de franchir le miqat. Pour la Omra, cessez la talbiya au début du tawaf.',
+        source:sources.ihram
+      },
+      entrance:{
+        title:'En entrant dans la mosquée',
+        arabic:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+        pronunciation:'Allâhumma iftah lî abwâba rahmatik.',
+        meaning:'Ô Allah, ouvre-moi les portes de Ta miséricorde.',
+        source:['Sahih Muslim 713a','https://sunnah.com/muslim:713a']
+      },
+      takbir:{
+        title:'À hauteur de la Pierre Noire',
+        arabic:'اللَّهُ أَكْبَرُ',
+        pronunciation:'Allâhu akbar.',
+        meaning:'Allah est le plus grand.',
+        context:'Prononcez le takbir en passant à hauteur de la Pierre Noire. Restez dans le flux des pèlerins.',
+        source:['Sahih al-Bukhari 1613','https://sunnah.com/bukhari:1613']
+      },
+      rabbana:{
+        title:'Entre le coin yéménite et la Pierre Noire',
+        arabic:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+        pronunciation:'Rabbanâ âtinâ fi-d-dunyâ hasanatan, wa fi-l-âkhirati hasanatan, wa qinâ ‘adhâba-n-nâr.',
+        meaning:'Seigneur, accorde-nous un bien ici-bas et un bien dans l’au-delà, et préserve-nous du châtiment du Feu.',
+        source:['Coran 2:201 et Abû Dâwûd 1892','https://sunnah.com/abudawud:1892']
+      },
+      prayer:{
+        title:'Deux rak‘ats après le tawaf',
+        context:'Dans la première rak‘a, vous pouvez réciter Al-Kâfirûn (109) après Al-Fâtiha. Dans la seconde, vous pouvez réciter Al-Ikhlâs (112) après Al-Fâtiha.',
+        source:sources.muslimPilgrimage
+      },
+      verse:{
+        title:'À la première arrivée à Safa',
+        arabic:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ',
+        pronunciation:'Inna-s-Safâ wal-Marwata min sha‘â’iri-llâh.',
+        meaning:'Safa et Marwa font partie des rites d’Allah.',
+        context:'Début du verset 2:158, récité à la première arrivée à Safa.',
+        source:sources.muslimPilgrimage
+      },
+      dhikr:{
+        title:'Invocation à Safa et à Marwa',
+        arabic:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',
+        pronunciation:'Lâ ilâha illa-llâhu wahdahu lâ sharîka lah. Lahu-l-mulku wa lahu-l-hamd, wa huwa ‘alâ kulli shay’in qadîr. Lâ ilâha illa-llâhu wahdah. Anjaza wa‘dah, wa nasara ‘abdah, wa hazama-l-ahzâba wahdah.',
+        meaning:'Il n’y a de divinité qu’Allah, Seul et sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Il a tenu Sa promesse, secouru Son serviteur et vaincu les coalisés, Lui Seul.',
+        context:'Tournez-vous vers la qibla. Dites Allâhu akbar, puis ce dhikr. Vous pouvez le répéter trois fois et faire vos propres invocations entre les répétitions.',
+        source:sources.muslimPilgrimage
+      }
+    };
+    const stages = [
+      {label:'Fairmont',title:'Partir du Fairmont',lead:'Rejoignez l’esplanade du Haram depuis la tour de l’Horloge.',
+        instructions:['Demandez à la réception quelle sortie piétonne mène directement à l’esplanade.','Repérez la porte King Abdulaziz côté tour de l’Horloge. Si elle est fermée, suivez les accès indiqués par les agents.'],
+        note:'Google Maps vous guide dehors. Sur l’esplanade, utilisez la signalétique pour rejoindre une entrée ouverte.',
+        graphic:'overview',active:'hotel',outside:true,prayers:['talbiya']},
+      {label:'Entrée',title:'Entrer dans le Haram',lead:'Fixez un point de rendez-vous avec votre groupe avant de rejoindre le Mataf.',
+        instructions:['Notez le numéro de la porte ou choisissez un autre repère facile à retrouver.','Suivez les panneaux vers le Mataf, l’espace du tawaf autour de la Kaaba.'],
+        note:'À l’intérieur, les panneaux et les agents vous indiquent les passages et les niveaux accessibles.',
+        graphic:'overview',active:'gate',prayers:['entrance']},
+      {label:'Tawaf',title:'Faire le tawaf',lead:'Alignez-vous à hauteur de la Pierre Noire et gardez la Kaaba à votre gauche.',
+        instructions:['Tournez dans le sens inverse des aiguilles d’une montre, en restant dans le flux des pèlerins.','Chaque retour à la hauteur de la Pierre Noire termine un tour.'],
+        note:'Validez chaque tour après l’avoir terminé. Le GPS ne peut pas compter les tours dans le Haram.',
+        graphic:'tawaf',count:'tawaf',prayers:['takbir','rabbana']},
+      {label:'Prière',title:'Prier deux rak‘ats',lead:'Après le septième tour, cherchez un endroit où vous pouvez prier sans gêner le passage.',
+        instructions:['Si vous le pouvez, priez derrière le Maqam Ibrahim en gardant l’espace de circulation libre.','Rejoignez ensuite Safa en suivant les panneaux du sa’i.'],
+        note:'Si le secteur du Maqam Ibrahim est chargé, priez dans un espace autorisé du Haram.',
+        graphic:'overview',active:'kaaba',prayers:['prayer']},
+      {label:'Sa’i',title:'De Safa à Marwa',lead:'Commencez à Safa et comptez chaque trajet dans un seul sens.',
+        instructions:['Safa vers Marwa compte pour 1. Le retour de Marwa vers Safa compte pour 2.','Le septième trajet se termine à Marwa.'],
+        note:'Validez le trajet à l’arrivée, puis vérifiez à l’écran la direction du prochain trajet.',
+        graphic:'sai',count:'sai',prayers:['verse','dhikr']},
+      {label:'Fin',title:'Terminer la Omra',lead:'Après le dernier trajet à Marwa, passez à la coupe des cheveux pour sortir de l’ihram.',
+        instructions:['Les hommes peuvent raccourcir leurs cheveux ou se raser la tête. Les femmes raccourcissent leurs cheveux.','Retrouvez votre groupe au point fixé en arrivant.'],
+        note:'Pour rejoindre l’hôtel, suivez les sorties ouvertes côté esplanade.',
+        graphic:'overview',active:'marwa',prayers:[]}
+    ];
+    const landmarks = [
+      {id:'hotel',label:'Fairmont',lat:21.41805,lon:39.82557,color:'#0f9d58',dx:15,dy:5},
+      {id:'gate',label:'Porte King Abdulaziz',lat:21.42114,lon:39.82588,color:'#f57c00',dx:-15,dy:5},
+      {id:'kaaba',label:'Kaaba',lat:21.42254,lon:39.82619,color:'#ff5252',dx:-15,dy:-1},
+      {id:'safa',label:'Safa',lat:21.42183,lon:39.82749,color:'#0288d1',dx:16,dy:6},
+      {id:'marwa',label:'Marwa',lat:21.42524,lon:39.82726,color:'#a44de0',dx:16,dy:4}
+    ];
+    const gate = landmarks[1];
+    const byId = id => document.getElementById(id);
+    const storageKey = 'compagnon-omra-v1';
+    const diagram = byId('diagram');
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const screenScale = Math.PI / 180;
+    let locationFix = null;
+    let watch = null;
+    let gpsActive = false;
+    let gpsGeneration = 0;
+    let installPrompt = null;
+    let state = {stage:0,tawaf:0,sai:0,done:false};
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved) {
+        if (Number.isInteger(saved.stage) && saved.stage >= 0 && saved.stage < stages.length) state.stage = saved.stage;
+        for (const rite of ['tawaf','sai']) if (Number.isInteger(saved[rite]) && saved[rite] >= 0 && saved[rite] <= 7) state[rite] = saved[rite];
+        state.done = saved.done === true;
+      }
+    } catch {}
+
+    function save() { try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {} }
+    const jumpButtons = stages.map((stage,index) => {
+      const button = document.createElement('button');
+      const item = document.createElement('li');
+      const number = document.createElement('span');
+      number.className = 'step-number';
+      number.textContent = index + 1;
+      button.type = 'button';
+      button.append(number,stage.label);
+      button.addEventListener('click',() => selectStage(index));
+      item.append(button);
+      byId('steps').append(item);
+      return button;
+    });
+
+    function duaCard(dua) {
+      const details = document.createElement('details');
+      details.className = 'dua';
+      const summary = document.createElement('summary');
+      summary.textContent = dua.title;
+      details.append(summary);
+      for (const key of ['context','arabic','pronunciation','meaning']) {
+        if (!dua[key]) continue;
+        const paragraph = document.createElement('p');
+        paragraph.className = key;
+        paragraph.textContent = dua[key];
+        if (key === 'arabic') { paragraph.dir = 'rtl'; paragraph.lang = 'ar'; }
+        details.append(paragraph);
+      }
+      const link = document.createElement('a');
+      link.className = 'source';
+      link.textContent = dua.source[0];
+      link.href = dua.source[1];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      details.append(link);
+      return details;
+    }
+
+    function setPanel(showGuide) {
+      byId('guide-panel').hidden = !showGuide;
+      byId('duas-panel').hidden = showGuide;
+      byId('show-guide').setAttribute('aria-pressed',String(showGuide));
+      byId('show-duas').setAttribute('aria-pressed',String(!showGuide));
+    }
+
+    function selectStage(index,focusTitle=false) {
+      if (index < 0 || index >= stages.length) return;
+      if (!stages[index].outside) stopGps();
+      state.stage = index;
+      save();
+      render();
+      if (focusTitle) {
+        const title = byId('stage-title');
+        title.setAttribute('tabindex','-1');
+        title.focus();
+      }
+    }
+
+    function render() {
+      const stage = stages[state.stage];
+      jumpButtons.forEach((button,index) => {
+        if (index === state.stage) button.setAttribute('aria-current','step');
+        else button.removeAttribute('aria-current');
+      });
+      byId('stage-number').textContent = 'Étape ' + (state.stage+1) + ' sur ' + stages.length;
+      byId('stage-title').textContent = stage.title;
+      byId('stage-lead').textContent = stage.lead;
+      byId('stage-instructions').replaceChildren(...stage.instructions.map(instruction=>{
+        const item=document.createElement('li');
+        item.textContent=instruction;
+        return item;
+      }));
+      byId('stage-note').textContent = stage.note;
+      byId('gps-panel').hidden = !stage.outside;
+      byId('ihram-reminder').hidden = !stage.outside;
+      byId('walking-links').hidden = !stage.outside;
+      byId('counter').hidden = !stage.count;
+      byId('stage-duas').replaceChildren(...stage.prayers.map(key=>duaCard(duas[key])));
+      byId('previous').disabled = state.stage === 0;
+      const atEnd=state.stage === stages.length-1;
+      byId('next').disabled = atEnd && state.done;
+      byId('next').textContent = atEnd ? (state.done ? 'Parcours terminé' : 'Marquer la Omra terminée') : 'Étape suivante';
+      updateCounter();
+      renderDiagram();
+    }
+
+    function updateCounter() {
+      const rite = stages[state.stage].count;
+      if (!rite) return;
+      const n = state[rite];
+      const isTawaf=rite==='tawaf';
+      const nextLeg=n%2===0 ? 'Safa vers Marwa' : 'Marwa vers Safa';
+      byId('counter-label').textContent = isTawaf ? 'Tours terminés' : 'Trajets terminés';
+      byId('count-value').textContent = n + ' / 7';
+      byId('count-bar').style.width = (n/7*100) + '%';
+      byId('count-next').textContent = n===7
+        ? (isTawaf?'Tawaf terminé. Passez aux deux rak‘ats.':'Sa’i terminé à Marwa. Passez à la coupe des cheveux.')
+        : (isTawaf?'Tour '+(n+1)+' sur 7. Validez à hauteur de la Pierre Noire.':'Trajet '+(n+1)+' sur 7 · '+nextLeg+'.');
+      byId('count-plus').textContent = isTawaf ? 'Valider un tour' : 'Valider un trajet';
+      byId('count-plus').disabled = n === 7;
+      byId('count-minus').disabled = n === 0;
+    }
+
+    function changeCount(delta) {
+      const rite = stages[state.stage].count;
+      if (!rite) return;
+      state[rite] = Math.max(0,Math.min(7,state[rite]+delta));
+      save();
+      updateCounter();
+      renderDiagram();
+    }
+
+    function svg(tag,attrs={},label) {
+      const node=document.createElementNS(svgNs,tag);
+      for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value));
+      if (label) node.textContent=label;
+      diagram.append(node);
+      return node;
+    }
+
+    function mapXY(lat,lon) {
+      return [230+(lon-39.82655)*31660,297-(lat-21.4177)*34000];
+    }
+
+    function textAt(x,y,label,anchor='middle',size=16,fill='#f8f6ec') {
+      svg('text',{x,y,'text-anchor':anchor,fill,'font-size':size,'font-weight':700},label);
+    }
+
+    function renderDiagram() {
+      const stage=stages[state.stage];
+      diagram.replaceChildren();
+      byId('diagram-caption').textContent=stage.graphic==='overview' ? 'Repères géographiques · nord en haut' : 'Schéma du rite · non à l’échelle';
+      svg('title',{id:'diagram-title'},stage.graphic==='overview' ? 'Repères du Fairmont, de la porte, de la Kaaba, de Safa et de Marwa' : stage.title);
+      if (stage.graphic==='overview') {
+        for (let i=30;i<460;i+=40) svg('path',{d:'M'+i+' 0v330',stroke:'#36584b','stroke-width':1});
+        for (let i=15;i<330;i+=40) svg('path',{d:'M0 '+i+'h460',stroke:'#36584b','stroke-width':1});
+        textAt(428,29,'N','middle',13);
+        svg('path',{d:'M428 35v21m-5-16 5-5 5 5',stroke:'#f6d48c','stroke-width':2,fill:'none'});
+        if (locationFix && stage.outside) {
+          const [x,y]=mapXY(locationFix.latitude,locationFix.longitude);
+          if (x>6 && x<454 && y>6 && y<324) {
+            const radius=Math.min(120,locationFix.accuracy*.306);
+            svg('circle',{cx:x,cy:y,r:radius,fill:'#91daff',opacity:.20});
+            svg('circle',{cx:x,cy:y,r:6,fill:'#a9e3ff',stroke:'#fff','stroke-width':2});
+          }
+        }
+        for (const point of landmarks) {
+          const [x,y]=mapXY(point.lat,point.lon);
+          if (stage.active===point.id) svg('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#f1d089','stroke-width':2});
+          svg('circle',{cx:x,cy:y,r:8,fill:point.color,stroke:'#fdf9e7','stroke-width':2});
+          textAt(x+point.dx,y+point.dy,point.label,point.dx<0?'end':'start',15);
+        }
+      } else if (stage.graphic==='tawaf') {
+        svg('ellipse',{cx:213,cy:151,rx:105,ry:79,fill:'none',stroke:'#7a9e83','stroke-width':6,'stroke-dasharray':'5 9'});
+        svg('path',{d:'M224 72h-25m8-8-8 8 8 8M199 230h25m-8-8 8 8-8 8',stroke:'#f6d48c','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});
+        svg('rect',{x:163,y:118,width:100,height:67,rx:4,fill:'#071d18',stroke:'#719282','stroke-width':1});
+        svg('path',{d:'M165 132h96',stroke:'#cda34e','stroke-width':6});
+        textAt(213,160,'Kaaba');
+        svg('circle',{cx:292,cy:203,r:8,fill:'#f5c367',stroke:'#fff','stroke-width':2});
+        svg('path',{d:'M305 206l15 13h8',stroke:'#eacc8b',fill:'none','stroke-width':2});
+        textAt(334,224,'Pierre Noire','start',14);
+        textAt(230,285,state.tawaf+'/7 tours terminés','middle',18);
+      } else {
+        svg('path',{d:'M79 155h302',stroke:'#81a28b','stroke-width':6,'stroke-dasharray':'5 8'});
+        for (const [x,label,color] of [[79,'Safa','#0288d1'],[381,'Marwa','#a44de0']]) {
+          textAt(x,111,label,'middle',24);
+          svg('circle',{cx:x,cy:155,r:10,fill:color,stroke:'#fdf9e7','stroke-width':2});
+        }
+        const towardMarwa=state.sai%2===0;
+        if (state.sai<7) svg('path',{d:towardMarwa?'M171 197h118m-13-9 13 9-13 9':'M289 197H171m13-9-13 9 13 9',stroke:'#f6d48c','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});
+        textAt(230,247,state.sai===7?'Arrivée à Marwa':(towardMarwa?'Safa vers Marwa':'Marwa vers Safa'),'middle',19);
+        textAt(230,274,state.sai+'/7 trajets terminés','middle',15);
+      }
+    }
+
+    function distanceToGate(coords) {
+      const lat1=coords.latitude*screenScale, lat2=gate.lat*screenScale;
+      const dLat=(gate.lat-coords.latitude)*screenScale, dLon=(gate.lon-coords.longitude)*screenScale;
+      const a=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
+      return 12742000*Math.asin(Math.min(1,Math.sqrt(a)));
+    }
+
+    function stopGps(message='Le GPS est désactivé.') {
+      gpsGeneration+=1;
+      if (watch!==null) navigator.geolocation.clearWatch(watch);
+      watch=null;
+      gpsActive=false;
+      locationFix=null;
+      byId('gps-toggle').textContent='Activer ma position';
+      byId('gps-status').textContent=message;
+    }
+
+    function toggleGps() {
+      if (gpsActive) { stopGps(); renderDiagram(); return; }
+      if (!isSecureContext || !navigator.geolocation) {
+        byId('gps-status').textContent='La position nécessite un navigateur compatible et une page HTTPS.';
+        return;
+      }
+      const generation=++gpsGeneration;
+      gpsActive=true;
+      byId('gps-toggle').textContent='Arrêter le GPS';
+      byId('gps-status').textContent='Recherche de votre position…';
+      watch=navigator.geolocation.watchPosition(position=>{
+        if (generation!==gpsGeneration) return;
+        const coords=position.coords;
+        locationFix=coords;
+        const meters=distanceToGate(coords);
+        const distance=meters>=1000 ? (meters/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km' : Math.round(meters/10)*10+' m';
+        byId('gps-status').textContent='Porte King Abdulaziz à '+distance+' à vol d’oiseau · précision ± '+Math.round(coords.accuracy)+' m.';
+        renderDiagram();
+      },error=>{
+        if (generation!==gpsGeneration) return;
+        if (error.code===1) stopGps('Position non autorisée. Vous pouvez continuer avec Google Maps ou les repères.');
+        else {
+          locationFix=null;
+          byId('gps-status').textContent='Position indisponible pour le moment. Restez à l’extérieur et suivez les panneaux.';
+        }
+        renderDiagram();
+      },{enableHighAccuracy:true,timeout:16000,maximumAge:4000});
+    }
+
+    byId('all-duas').replaceChildren(...Object.values(duas).map(duaCard));
+    byId('show-guide').addEventListener('click',()=>setPanel(true));
+    byId('show-duas').addEventListener('click',()=>setPanel(false));
+    byId('previous').addEventListener('click',()=>selectStage(state.stage-1,true));
+    byId('next').addEventListener('click',()=>{
+      if (state.stage<stages.length-1) selectStage(state.stage+1,true);
+      else { state.done=true; save(); render(); }
+    });
+    byId('count-plus').addEventListener('click',()=>changeCount(1));
+    byId('count-minus').addEventListener('click',()=>changeCount(-1));
+    byId('gps-toggle').addEventListener('click',toggleGps);
+    byId('reset').addEventListener('click',()=>{
+      if (!confirm('Remettre les deux compteurs à zéro et revenir au Fairmont ?')) return;
+      stopGps();
+      state={stage:0,tawaf:0,sai:0,done:false};
+      selectStage(0,true);
+      setPanel(true);
+    });
+    window.addEventListener('beforeinstallprompt',event=>{
+      event.preventDefault();
+      installPrompt=event;
+      byId('install').hidden=false;
+    });
+    byId('install').addEventListener('click',async ()=>{
+      if (!installPrompt) return;
+      await installPrompt.prompt();
+      installPrompt=null;
+      byId('install').hidden=true;
+    });
+    window.addEventListener('appinstalled',()=>{byId('install').hidden=true;});
+    if ('serviceWorker' in navigator && location.protocol==='https:') {
+      navigator.serviceWorker.register('./sw.js')
+        .then(()=>navigator.serviceWorker.ready)
+        .then(()=>{byId('offline-state').textContent='Guide prêt hors connexion';})
+        .catch(()=>{byId('offline-state').textContent='Mode hors connexion indisponible';});
+    }
+    render();
+  </script>
+</body>
+</html>
