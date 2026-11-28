@@ -20,6 +20,9 @@
     .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
     header{background:var(--pine);color:var(--white);padding:27px 0 24px;border-bottom:4px solid var(--gold)}
     .header-row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+    #language-toggle{border-color:#9cb5a5;color:#fff;background:#235043}
+    #language-toggle:hover{background:#32614f}
     .overline{margin:0;color:var(--gold);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
     h1,h2,h3{line-height:1.08;text-wrap:balance}
     h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
@@ -30,12 +33,12 @@
     main{padding:16px 0 max(32px,env(safe-area-inset-bottom))}
     .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
     .top{justify-content:space-between;margin-bottom:12px}
-    .panels{display:flex;gap:4px;padding:4px;border-radius:100px;background:#e4eae0}
+    .panels{display:flex;gap:4px;padding:4px;border-radius:100px;background:#e4eae0;max-width:100%}
     .panels button{background:transparent;border:0;border-radius:100px;padding:8px 15px;min-height:44px;color:var(--ink);font-weight:680}
     .panels button[aria-pressed="true"]{background:var(--pine);color:white}
     #offline-state{font-size:.84rem;color:var(--muted)}
     .steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 13px;padding:0}
-    .steps button{width:100%;min-height:52px;display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--edge);border-radius:9px;padding:8px;background:var(--white);color:#38564b;font-size:.84rem;font-weight:700;line-height:1.2}
+    .steps button{width:100%;min-height:52px;display:flex;align-items:center;gap:7px;text-align:start;border:1px solid var(--edge);border-radius:9px;padding:8px;background:var(--white);color:#38564b;font-size:.84rem;font-weight:700;line-height:1.2}
     .steps button[aria-current="step"]{background:#dfeade;border-color:#57816f;color:var(--ink)}
     .step-number{height:24px;min-width:24px;display:grid;place-items:center;border-radius:50%;background:#e7eee4;color:#254d3f;font-size:.76rem}
     [aria-current="step"] .step-number{background:var(--pine);color:white}
@@ -44,9 +47,9 @@
     .guide,.prayers{padding:19px}
     .guide .overline,.prayers .overline{color:#527264}
     .guide p.lead{font-size:1.06rem;margin:0 0 12px}
-    .guide ol{margin:0 0 14px;padding-left:1.25rem}
+    .guide ol{margin:0 0 14px;padding-inline-start:1.25rem}
     .guide li+li{margin-top:7px}
-    .note{padding:10px 12px;background:#eef2e8;border-left:3px solid #7a9d86;margin:12px 0;color:#2f5144;font-size:.9rem}
+    .note{padding:10px 12px;background:#eef2e8;border-inline-start:3px solid #7a9d86;margin:12px 0;color:#2f5144;font-size:.9rem}
     .btn{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:9px 14px;border:1px solid #cfdad0;border-radius:9px;color:var(--ink);font-weight:700;background:var(--white);font-size:.9rem;text-decoration:none;text-align:center}
     .btn:hover{background:#edf2e8}
     .primary{background:var(--pine);color:white;border-color:var(--pine)}
@@ -54,7 +57,7 @@
     .btn:disabled{opacity:.51;cursor:default}
     .step-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding-top:13px;margin-top:15px}
     .visual{padding:13px;background:#173d31;color:white}
-    .visual svg{display:block;width:100%;height:auto}
+    .visual svg{display:block;width:100%;height:auto;direction:ltr}
     .caption{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:6px 0 0;font-size:.76rem;color:#e2ebe2}
     .caption a{color:#fff3d4}
     .gps{padding:13px 14px 15px}
@@ -81,22 +84,37 @@
     .prayers{max-width:740px}
     .prayers>p{margin:0 0 10px}
     footer{margin-top:15px;color:var(--muted);font-size:.86rem}
-    footer a{margin-right:9px}
+    footer a{margin-inline-end:9px}
+    .visits{padding:19px}
+    .visits>p,.visit-intro{margin:0 0 14px;color:var(--muted)}
+    .visit-cities{margin:0 0 15px}
+    .visit-cities [aria-pressed="true"]{color:#fff;background:var(--pine);border-color:var(--pine)}
+    .visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .visit-site{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:12px;padding:15px}
+    .visit-site p{margin:0 0 13px}
+    .visit-actions{margin-top:auto}
+    .visit-actions .btn{min-height:44px;font-size:.83rem;padding-inline:9px}
+    .visit-sources{gap:10px;margin-top:9px;font-size:.8rem}
+    html[lang="ar"]{font-family:system-ui,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.65}
+    html[lang="ar"] h1,html[lang="ar"] h2{font-family:inherit;letter-spacing:normal;line-height:1.3;font-weight:700}
+    html[lang="ar"] .overline{letter-spacing:normal}
     .reset{margin-top:11px}
-    @media(max-width:770px){.work{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:16px 0 20px}}
-    @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{width:calc(100% - 18px)}.panels button{padding-inline:11px}}
+    @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:16px 0 20px}}
+    @media(max-width:420px){.panels button{font-size:.84rem;padding-inline:9px}}
+    @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{width:calc(100% - 18px)}}
   </style>
 </head>
 <body>
   <header><div class="wrap header-row">
     <div><div class="overline">La Mecque · مكة المكرمة</div><h1>Compagnon de la Omra</h1><p>Du Fairmont au Haram, puis de la Kaaba à Marwa.</p></div>
-    <button class="btn" id="install" hidden>Ajouter à l’écran d’accueil</button>
+    <div class="header-actions"><button class="btn" type="button" id="language-toggle" lang="ar">العربية</button><button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button></div>
   </div></header>
   <main class="wrap">
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
         <button type="button" id="show-guide" aria-pressed="true">Mon parcours</button>
         <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
+        <button type="button" id="show-visits" aria-pressed="false">Visites</button>
       </nav>
       <span id="offline-state" role="status"></span>
     </div>
@@ -131,7 +149,7 @@
           </div>
           <p class="note" id="stage-note"></p>
           <section class="counter" id="counter" aria-label="Compteur du rite" hidden>
-            <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" aria-live="polite">0 / 7</output></div>
+            <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" dir="ltr" aria-live="polite">0 / 7</output></div>
             <div class="track" aria-hidden="true"><div id="count-bar"></div></div>
             <p id="count-next"></p>
             <div class="row"><button class="btn primary" type="button" id="count-plus"></button><button class="btn" type="button" id="count-minus">Annuler le dernier</button></div>
@@ -146,9 +164,16 @@
       <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
       <div id="all-duas"></div>
     </section>
+    <section id="visits-panel" class="card visits" hidden>
+      <h2>Visiter Médine, La Mecque et Djeddah</h2>
+      <p>Les grandes étapes spirituelles, les lieux historiques et quelques sorties en famille.</p>
+      <div class="row visit-cities" id="visits-cities" aria-label="Villes à visiter"></div>
+      <p class="visit-intro" id="visit-intro"></p>
+      <div class="visit-grid" id="visit-sites"></div>
+    </section>
     <footer>
       <details><summary>Préparer l’application et consulter les sources</summary>
-        <p>Ouvrez le guide une fois avec Internet avant votre départ. Quand il indique qu’il est prêt hors connexion, les étapes, les compteurs et les douas restent disponibles sur cet appareil. L’itinéraire Google Maps dépend de Google Maps et de la carte disponible sur votre téléphone.</p>
+        <p>Ouvrez le guide une fois avec Internet avant votre départ. Quand il indique qu’il est prêt hors connexion, les étapes, les compteurs, les douas et les visites restent disponibles sur cet appareil. L’itinéraire Google Maps dépend de Google Maps et de la carte disponible sur votre téléphone.</p>
         <p>Pour l’ajouter à votre écran d’accueil, utilisez le menu du navigateur. Sur iPhone, ouvrez-le dans Safari puis utilisez Partager et Sur l’écran d’accueil.</p>
         <p><a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf" target="_blank" rel="noopener noreferrer">Guide saoudien de la Omra</a> <a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf" target="_blank" rel="noopener noreferrer">Guide de l’ihram</a></p>
       </details>
@@ -156,6 +181,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
+  <script src="./content.js"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -250,6 +276,30 @@
     const gate = landmarks[1];
     const byId = id => document.getElementById(id);
     const storageKey = 'compagnon-omra-v1';
+    const languageKey = 'compagnon-omra-language';
+    const frenchDynamic = {
+      next:'Étape suivante',finish:'Marquer la Omra terminée',done:'Parcours terminé',
+      turns:'Tours terminés',legs:'Trajets terminés',toMarwa:'Safa vers Marwa',toSafa:'Marwa vers Safa',
+      tawafDone:'Tawaf terminé. Passez aux deux rak‘ats.',saiDone:'Sa’i terminé à Marwa. Passez à la coupe des cheveux.',
+      plusTurn:'Valider un tour',plusLeg:'Valider un trajet',
+      overview:'Repères géographiques · nord en haut',schematic:'Schéma du rite · non à l’échelle',
+      diagramTitle:'Repères du Fairmont, de la porte, de la Kaaba, de Safa et de Marwa',
+      north:'N',stone:'Pierre Noire',arrived:'Arrivée à Marwa',
+      gpsOn:'Activer ma position',gpsOff:'Arrêter le GPS',gpsIdle:'Le GPS est désactivé.',
+      gpsSearch:'Recherche de votre position…',gpsSecure:'La position nécessite un navigateur compatible et une page HTTPS.',
+      gpsDenied:'Position non autorisée. Vous pouvez continuer avec Google Maps ou les repères.',
+      gpsUnavailable:'Position indisponible pour le moment. Suivez les panneaux à l’extérieur.',
+      offlineReady:'Guide prêt hors connexion',offlineUnavailable:'Mode hors connexion indisponible',
+      resetConfirm:'Remettre les deux compteurs à zéro et revenir au Fairmont ?'
+    };
+    const staticTexts = Object.entries(arabicContent.static).map(([selector,ar])=>{
+      const el=document.querySelector(selector);
+      return {el,ar,fr:el.textContent};
+    });
+    const ariaTexts = Object.entries(arabicContent.aria).map(([selector,ar])=>{
+      const el=document.querySelector(selector);
+      return {el,ar,fr:el.getAttribute('aria-label')};
+    });
     const diagram = byId('diagram');
     const svgNs = 'http://www.w3.org/2000/svg';
     const screenScale = Math.PI / 180;
@@ -257,9 +307,14 @@
     let watch = null;
     let gpsActive = false;
     let gpsGeneration = 0;
+    let gpsStatus = 'gpsIdle';
+    let offlineStatus = '';
+    let lang = 'fr';
+    let visitCity = visitCities[0].id;
     let installPrompt = null;
     let state = {stage:0,tawaf:0,sai:0,done:false};
     try {
+      if (localStorage.getItem(languageKey)==='ar') lang='ar';
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved) {
         if (Number.isInteger(saved.stage) && saved.stage >= 0 && saved.stage < stages.length) state.stage = saved.stage;
@@ -269,21 +324,29 @@
     } catch {}
 
     function save() { try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {} }
+    const tr = key => (lang==='ar' ? arabicContent.dynamic : frenchDynamic)[key];
+    const bilingual = pair => pair[lang==='ar' ? 1 : 0];
+    const numeral = value => value.toLocaleString(lang==='ar' ? 'ar-SA' : 'fr-FR',{maximumFractionDigits:1});
+    const stageAt = index => lang==='ar' ? {...stages[index],...arabicContent.stages[index]} : stages[index];
+    const landmarkText = point => lang==='ar' ? arabicContent.landmarks[point.id] : point.label;
+
     const jumpButtons = stages.map((stage,index) => {
       const button = document.createElement('button');
       const item = document.createElement('li');
       const number = document.createElement('span');
+      const label = document.createElement('span');
       number.className = 'step-number';
-      number.textContent = index + 1;
       button.type = 'button';
-      button.append(number,stage.label);
+      button.append(number,label);
       button.addEventListener('click',() => selectStage(index));
       item.append(button);
       byId('steps').append(item);
-      return button;
+      return {button,number,label};
     });
 
-    function duaCard(dua) {
+    function duaCard(id) {
+      const original = duas[id];
+      const dua = lang==='ar' ? {...original,...arabicContent.duas[id],pronunciation:null,meaning:null} : original;
       const details = document.createElement('details');
       details.className = 'dua';
       const summary = document.createElement('summary');
@@ -299,7 +362,7 @@
       }
       const link = document.createElement('a');
       link.className = 'source';
-      link.textContent = dua.source[0];
+      link.textContent = dua.ref ?? dua.source[0];
       link.href = dua.source[1];
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -307,11 +370,94 @@
       return details;
     }
 
-    function setPanel(showGuide) {
-      byId('guide-panel').hidden = !showGuide;
-      byId('duas-panel').hidden = showGuide;
-      byId('show-guide').setAttribute('aria-pressed',String(showGuide));
-      byId('show-duas').setAttribute('aria-pressed',String(!showGuide));
+    const panels = ['guide','duas','visits'];
+    function setPanel(panel) {
+      for (const name of panels) {
+        byId(name+'-panel').hidden = name!==panel;
+        byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
+      }
+    }
+
+    const cityButtons = visitCities.map(city=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn';
+      button.addEventListener('click',()=>{visitCity=city.id;renderVisits();});
+      byId('visits-cities').append(button);
+      return button;
+    });
+
+    function visitLink(label,url,button=false) {
+      const link=document.createElement('a');
+      link.textContent=bilingual(label);
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      if (button) link.className='btn';
+      return link;
+    }
+
+    function renderVisits() {
+      const city=visitCities.find(city=>city.id===visitCity);
+      cityButtons.forEach((button,index)=>{
+        button.textContent=bilingual(visitCities[index].name);
+        button.setAttribute('aria-pressed',String(visitCities[index]===city));
+      });
+      byId('visit-intro').textContent=bilingual(city.intro);
+      byId('visit-sites').replaceChildren(...city.sites.map(site=>{
+        const article=document.createElement('article');
+        const title=document.createElement('h3');
+        const body=document.createElement('p');
+        const actions=document.createElement('div');
+        article.className='visit-site';
+        actions.className='row visit-actions';
+        title.textContent=bilingual(site.title);
+        body.textContent=bilingual(site.body);
+        for (const [label,query] of site.maps) {
+          const args=new URLSearchParams({api:'1',query,hl:lang});
+          actions.append(visitLink(label,'https://www.google.com/maps/search/?'+args,true));
+        }
+        if (site.guide) {
+          const button=document.createElement('button');
+          button.className='btn';
+          button.type='button';
+          button.textContent=bilingual(['Ouvrir le parcours de la Omra','فتح مسار العمرة']);
+          button.addEventListener('click',()=>{
+            setPanel('guide');
+            byId('show-guide').focus();
+          });
+          actions.append(button);
+        }
+        article.append(title,body,actions);
+        if (site.links?.length) {
+          const links=document.createElement('div');
+          links.className='row visit-sources';
+          for (const [label,url] of site.links) links.append(visitLink(label,url));
+          article.append(links);
+        }
+        return article;
+      }));
+    }
+
+    function applyLanguage() {
+      const ar=lang==='ar';
+      document.documentElement.lang=lang;
+      document.documentElement.dir=ar?'rtl':'ltr';
+      document.title=ar?'رفيق العمرة · مكة المكرمة':'Compagnon de la Omra · La Mecque';
+      const toggle=byId('language-toggle');
+      toggle.lang=ar?'fr':'ar';
+      toggle.textContent=ar?'Français':'العربية';
+      for (const item of staticTexts) item.el.textContent=item[lang];
+      for (const item of ariaTexts) item.el.setAttribute('aria-label',item[lang]);
+      jumpButtons.forEach(({number,label},index)=>{
+        number.textContent=numeral(index+1);
+        label.textContent=stageAt(index).label;
+      });
+      byId('all-duas').replaceChildren(...Object.keys(duas).map(duaCard));
+      byId('offline-state').textContent=offlineStatus?tr(offlineStatus):'';
+      renderVisits();
+      renderGps();
+      render();
     }
 
     function selectStage(index,focusTitle=false) {
@@ -328,12 +474,13 @@
     }
 
     function render() {
-      const stage = stages[state.stage];
-      jumpButtons.forEach((button,index) => {
+      const stage = stageAt(state.stage);
+      jumpButtons.forEach(({button},index) => {
         if (index === state.stage) button.setAttribute('aria-current','step');
         else button.removeAttribute('aria-current');
       });
-      byId('stage-number').textContent = 'Étape ' + (state.stage+1) + ' sur ' + stages.length;
+      const position=numeral(state.stage+1), total=numeral(stages.length);
+      byId('stage-number').textContent = lang==='ar'?'الخطوة '+position+' من '+total:'Étape '+position+' sur '+total;
       byId('stage-title').textContent = stage.title;
       byId('stage-lead').textContent = stage.lead;
       byId('stage-instructions').replaceChildren(...stage.instructions.map(instruction=>{
@@ -346,11 +493,11 @@
       byId('ihram-reminder').hidden = !stage.outside;
       byId('walking-links').hidden = !stage.outside;
       byId('counter').hidden = !stage.count;
-      byId('stage-duas').replaceChildren(...stage.prayers.map(key=>duaCard(duas[key])));
+      byId('stage-duas').replaceChildren(...stage.prayers.map(duaCard));
       byId('previous').disabled = state.stage === 0;
       const atEnd=state.stage === stages.length-1;
       byId('next').disabled = atEnd && state.done;
-      byId('next').textContent = atEnd ? (state.done ? 'Parcours terminé' : 'Marquer la Omra terminée') : 'Étape suivante';
+      byId('next').textContent = tr(atEnd?(state.done?'done':'finish'):'next');
       updateCounter();
       renderDiagram();
     }
@@ -360,14 +507,16 @@
       if (!rite) return;
       const n = state[rite];
       const isTawaf=rite==='tawaf';
-      const nextLeg=n%2===0 ? 'Safa vers Marwa' : 'Marwa vers Safa';
-      byId('counter-label').textContent = isTawaf ? 'Tours terminés' : 'Trajets terminés';
-      byId('count-value').textContent = n + ' / 7';
+      const nextLeg=tr(n%2===0?'toMarwa':'toSafa');
+      const nextNumber=numeral(n+1), total=numeral(7);
+      byId('counter-label').textContent = tr(isTawaf?'turns':'legs');
+      byId('count-value').textContent = numeral(n)+' / '+total;
       byId('count-bar').style.width = (n/7*100) + '%';
-      byId('count-next').textContent = n===7
-        ? (isTawaf?'Tawaf terminé. Passez aux deux rak‘ats.':'Sa’i terminé à Marwa. Passez à la coupe des cheveux.')
-        : (isTawaf?'Tour '+(n+1)+' sur 7. Validez à hauteur de la Pierre Noire.':'Trajet '+(n+1)+' sur 7 · '+nextLeg+'.');
-      byId('count-plus').textContent = isTawaf ? 'Valider un tour' : 'Valider un trajet';
+      byId('count-next').textContent = n===7 ? tr(isTawaf?'tawafDone':'saiDone')
+        : lang==='ar'
+          ? 'الشوط '+nextNumber+' من '+total+' · '+(isTawaf?'سجّله عند محاذاة الحجر الأسود.':nextLeg)
+          : (isTawaf?'Tour '+nextNumber+' sur '+total+'. Validez à hauteur de la Pierre Noire.':'Trajet '+nextNumber+' sur '+total+' · '+nextLeg+'.');
+      byId('count-plus').textContent = tr(isTawaf?'plusTurn':'plusLeg');
       byId('count-plus').disabled = n === 7;
       byId('count-minus').disabled = n === 0;
     }
@@ -398,14 +547,14 @@
     }
 
     function renderDiagram() {
-      const stage=stages[state.stage];
+      const stage=stageAt(state.stage);
       diagram.replaceChildren();
-      byId('diagram-caption').textContent=stage.graphic==='overview' ? 'Repères géographiques · nord en haut' : 'Schéma du rite · non à l’échelle';
-      svg('title',{id:'diagram-title'},stage.graphic==='overview' ? 'Repères du Fairmont, de la porte, de la Kaaba, de Safa et de Marwa' : stage.title);
+      byId('diagram-caption').textContent=tr(stage.graphic==='overview'?'overview':'schematic');
+      svg('title',{id:'diagram-title'},stage.graphic==='overview'?tr('diagramTitle'):stage.title);
       if (stage.graphic==='overview') {
         for (let i=30;i<460;i+=40) svg('path',{d:'M'+i+' 0v330',stroke:'#36584b','stroke-width':1});
         for (let i=15;i<330;i+=40) svg('path',{d:'M0 '+i+'h460',stroke:'#36584b','stroke-width':1});
-        textAt(428,29,'N','middle',13);
+        textAt(428,29,tr('north'),'middle',13);
         svg('path',{d:'M428 35v21m-5-16 5-5 5 5',stroke:'#f6d48c','stroke-width':2,fill:'none'});
         if (locationFix && stage.outside) {
           const [x,y]=mapXY(locationFix.latitude,locationFix.longitude);
@@ -419,28 +568,28 @@
           const [x,y]=mapXY(point.lat,point.lon);
           if (stage.active===point.id) svg('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#f1d089','stroke-width':2});
           svg('circle',{cx:x,cy:y,r:8,fill:point.color,stroke:'#fdf9e7','stroke-width':2});
-          textAt(x+point.dx,y+point.dy,point.label,point.dx<0?'end':'start',15);
+          textAt(x+point.dx,y+point.dy,landmarkText(point),point.dx<0?'end':'start',15);
         }
       } else if (stage.graphic==='tawaf') {
         svg('ellipse',{cx:213,cy:151,rx:105,ry:79,fill:'none',stroke:'#7a9e83','stroke-width':6,'stroke-dasharray':'5 9'});
         svg('path',{d:'M224 72h-25m8-8-8 8 8 8M199 230h25m-8-8 8 8-8 8',stroke:'#f6d48c','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});
         svg('rect',{x:163,y:118,width:100,height:67,rx:4,fill:'#071d18',stroke:'#719282','stroke-width':1});
         svg('path',{d:'M165 132h96',stroke:'#cda34e','stroke-width':6});
-        textAt(213,160,'Kaaba');
+        textAt(213,160,landmarkText(landmarks[2]));
         svg('circle',{cx:292,cy:203,r:8,fill:'#f5c367',stroke:'#fff','stroke-width':2});
         svg('path',{d:'M305 206l15 13h8',stroke:'#eacc8b',fill:'none','stroke-width':2});
-        textAt(334,224,'Pierre Noire','start',14);
-        textAt(230,285,state.tawaf+'/7 tours terminés','middle',18);
+        textAt(334,224,tr('stone'),'start',14);
+        textAt(230,285,numeral(state.tawaf)+' / '+numeral(7)+' · '+tr('turns'),'middle',17);
       } else {
         svg('path',{d:'M79 155h302',stroke:'#81a28b','stroke-width':6,'stroke-dasharray':'5 8'});
-        for (const [x,label,color] of [[79,'Safa','#0288d1'],[381,'Marwa','#a44de0']]) {
-          textAt(x,111,label,'middle',24);
-          svg('circle',{cx:x,cy:155,r:10,fill:color,stroke:'#fdf9e7','stroke-width':2});
+        for (const [x,point] of [[79,landmarks[3]],[381,landmarks[4]]]) {
+          textAt(x,111,landmarkText(point),'middle',24);
+          svg('circle',{cx:x,cy:155,r:10,fill:point.color,stroke:'#fdf9e7','stroke-width':2});
         }
         const towardMarwa=state.sai%2===0;
         if (state.sai<7) svg('path',{d:towardMarwa?'M171 197h118m-13-9 13 9-13 9':'M289 197H171m13-9-13 9 13 9',stroke:'#f6d48c','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});
-        textAt(230,247,state.sai===7?'Arrivée à Marwa':(towardMarwa?'Safa vers Marwa':'Marwa vers Safa'),'middle',19);
-        textAt(230,274,state.sai+'/7 trajets terminés','middle',15);
+        textAt(230,247,tr(state.sai===7?'arrived':towardMarwa?'toMarwa':'toSafa'),'middle',19);
+        textAt(230,274,numeral(state.sai)+' / '+numeral(7)+' · '+tr('legs'),'middle',15);
       }
     }
 
@@ -451,48 +600,66 @@
       return 12742000*Math.asin(Math.min(1,Math.sqrt(a)));
     }
 
-    function stopGps(message='Le GPS est désactivé.') {
+    function renderGps() {
+      byId('gps-toggle').textContent=tr(gpsActive?'gpsOff':'gpsOn');
+      if (!locationFix) {
+        byId('gps-status').textContent=tr(gpsStatus);
+        return;
+      }
+      const meters=distanceToGate(locationFix);
+      const distance=meters>=1000
+        ? numeral(meters/1000)+(lang==='ar'?' كم':' km')
+        : numeral(Math.round(meters/10)*10)+(lang==='ar'?' م':' m');
+      const accuracy=numeral(Math.round(locationFix.accuracy));
+      byId('gps-status').textContent=lang==='ar'
+        ? 'باب الملك عبد العزيز على بُعد '+distance+' بخط مستقيم · دقة الموقع ± '+accuracy+' م.'
+        : 'Porte King Abdulaziz à '+distance+' à vol d’oiseau · précision ± '+accuracy+' m.';
+    }
+
+    function stopGps(message='gpsIdle') {
       gpsGeneration+=1;
       if (watch!==null) navigator.geolocation.clearWatch(watch);
       watch=null;
       gpsActive=false;
       locationFix=null;
-      byId('gps-toggle').textContent='Activer ma position';
-      byId('gps-status').textContent=message;
+      gpsStatus=message;
+      renderGps();
     }
 
     function toggleGps() {
       if (gpsActive) { stopGps(); renderDiagram(); return; }
       if (!isSecureContext || !navigator.geolocation) {
-        byId('gps-status').textContent='La position nécessite un navigateur compatible et une page HTTPS.';
+        gpsStatus='gpsSecure';
+        renderGps();
         return;
       }
       const generation=++gpsGeneration;
       gpsActive=true;
-      byId('gps-toggle').textContent='Arrêter le GPS';
-      byId('gps-status').textContent='Recherche de votre position…';
+      gpsStatus='gpsSearch';
+      renderGps();
       watch=navigator.geolocation.watchPosition(position=>{
         if (generation!==gpsGeneration) return;
-        const coords=position.coords;
-        locationFix=coords;
-        const meters=distanceToGate(coords);
-        const distance=meters>=1000 ? (meters/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km' : Math.round(meters/10)*10+' m';
-        byId('gps-status').textContent='Porte King Abdulaziz à '+distance+' à vol d’oiseau · précision ± '+Math.round(coords.accuracy)+' m.';
+        locationFix=position.coords;
+        renderGps();
         renderDiagram();
       },error=>{
         if (generation!==gpsGeneration) return;
-        if (error.code===1) stopGps('Position non autorisée. Vous pouvez continuer avec Google Maps ou les repères.');
+        if (error.code===1) stopGps('gpsDenied');
         else {
           locationFix=null;
-          byId('gps-status').textContent='Position indisponible pour le moment. Restez à l’extérieur et suivez les panneaux.';
+          gpsStatus='gpsUnavailable';
+          renderGps();
         }
         renderDiagram();
       },{enableHighAccuracy:true,timeout:16000,maximumAge:4000});
     }
 
-    byId('all-duas').replaceChildren(...Object.values(duas).map(duaCard));
-    byId('show-guide').addEventListener('click',()=>setPanel(true));
-    byId('show-duas').addEventListener('click',()=>setPanel(false));
+    for (const panel of panels) byId('show-'+panel).addEventListener('click',()=>setPanel(panel));
+    byId('language-toggle').addEventListener('click',()=>{
+      lang=lang==='ar'?'fr':'ar';
+      try { localStorage.setItem(languageKey,lang); } catch {}
+      applyLanguage();
+    });
     byId('previous').addEventListener('click',()=>selectStage(state.stage-1,true));
     byId('next').addEventListener('click',()=>{
       if (state.stage<stages.length-1) selectStage(state.stage+1,true);
@@ -502,11 +669,11 @@
     byId('count-minus').addEventListener('click',()=>changeCount(-1));
     byId('gps-toggle').addEventListener('click',toggleGps);
     byId('reset').addEventListener('click',()=>{
-      if (!confirm('Remettre les deux compteurs à zéro et revenir au Fairmont ?')) return;
+      if (!confirm(tr('resetConfirm'))) return;
       stopGps();
       state={stage:0,tawaf:0,sai:0,done:false};
       selectStage(0,true);
-      setPanel(true);
+      setPanel('guide');
     });
     window.addEventListener('beforeinstallprompt',event=>{
       event.preventDefault();
@@ -523,10 +690,10 @@
     if ('serviceWorker' in navigator && location.protocol==='https:') {
       navigator.serviceWorker.register('./sw.js')
         .then(()=>navigator.serviceWorker.ready)
-        .then(()=>{byId('offline-state').textContent='Guide prêt hors connexion';})
-        .catch(()=>{byId('offline-state').textContent='Mode hors connexion indisponible';});
+        .then(()=>{offlineStatus='offlineReady';byId('offline-state').textContent=tr(offlineStatus);})
+        .catch(()=>{offlineStatus='offlineUnavailable';byId('offline-state').textContent=tr(offlineStatus);});
     }
-    render();
+    applyLanguage();
   </script>
 </body>
 </html>

@@ -1,11 +1,13 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const cacheName = prefix + 'v1';
-const offlineFiles = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png']
+const cacheName = prefix + 'v2';
+const offlineFiles = ['./', './content.js', './manifest.webmanifest', './icon-192.png', './icon-512.png']
   .map(path => new URL(path, base).pathname);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(offlineFiles)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(cacheName)
+    .then(cache => cache.addAll(offlineFiles.map(path => new Request(new URL(path,base),{cache:'reload'}))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
