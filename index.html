@@ -89,9 +89,23 @@
     .visits>p,.visit-intro{margin:0 0 14px;color:var(--muted)}
     .visit-cities{margin:0 0 15px}
     .visit-cities [aria-pressed="true"]{color:#fff;background:var(--pine);border-color:var(--pine)}
+    .route-card{background:#edf2e8;border:1px solid var(--edge);border-radius:13px;padding:15px;margin:0 0 20px}
+    .route-card label{display:block;font-weight:700}
+    .route-card select{margin:5px 0 13px;min-height:44px;width:min(100%,580px);padding:6px 11px;border:1px solid #a4b7a6;border-radius:8px;background:var(--white);color:var(--ink);font:inherit}
+    .route-card p{margin:5px 0 10px;color:var(--muted)}
+    .route-stops{margin:9px 0 12px;padding-inline-start:1.35rem}
+    .route-stops button{background:none;border:0;padding:4px 2px;text-align:start;color:var(--green,#174f3c);text-decoration:underline;text-underline-offset:3px}
+    .route-mode{font-size:.85rem;font-weight:700}
     .visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .visit-site{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:12px;padding:15px}
+    .visit-site{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:12px;padding:15px;scroll-margin:12px}
+    .visit-site:focus{outline:2px solid #3a6a57;outline-offset:2px}
+    .visit-site h4{margin:0 0 8px;font-size:1.06rem;line-height:1.25}
     .visit-site p{margin:0 0 13px}
+    .visit-site figure{margin:4px 0 11px}
+    .visit-site img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:8px;background:#e4ece2}
+    .visit-site figcaption{font-size:.77rem;color:var(--muted);margin-top:4px}
+    .visit-site details{margin:0 0 11px;border-top:1px solid var(--edge)}
+    .visit-site details p{margin:0;color:var(--muted)}
     .visit-actions{margin-top:auto}
     .visit-actions .btn{min-height:44px;font-size:.83rem;padding-inline:9px}
     .visit-sources{gap:10px;margin-top:9px;font-size:.8rem}
@@ -165,15 +179,25 @@
       <div id="all-duas"></div>
     </section>
     <section id="visits-panel" class="card visits" hidden>
-      <h2>Visiter Médine, La Mecque et Djeddah</h2>
-      <p>Les grandes étapes spirituelles, les lieux historiques et quelques sorties en famille.</p>
-      <div class="row visit-cities" id="visits-cities" aria-label="Villes à visiter"></div>
+      <h2>Visites et trajets</h2>
+      <p>Explorez Médine, La Mecque et Djeddah, ainsi que les lieux à découvrir entre les villes.</p>
+      <div class="row visit-cities" id="visits-cities" aria-label="Villes et trajets"></div>
       <p class="visit-intro" id="visit-intro"></p>
+      <section class="route-card" aria-labelledby="route-title">
+        <label for="visit-route" id="route-picker-label">Choisir un circuit</label>
+        <select id="visit-route"></select>
+        <h3 id="route-title"></h3>
+        <p class="route-mode" id="route-mode"></p>
+        <p id="route-intro"></p>
+        <ol class="route-stops" id="route-stops"></ol>
+        <a class="btn primary" id="route-maps" target="_blank" rel="noopener noreferrer">Ouvrir le circuit dans Google Maps</a>
+      </section>
+      <h3 id="visit-place-heading">Fiches des lieux</h3>
       <div class="visit-grid" id="visit-sites"></div>
     </section>
     <footer>
       <details><summary>Préparer l’application et consulter les sources</summary>
-        <p>Ouvrez le guide une fois avec Internet avant votre départ. Quand il indique qu’il est prêt hors connexion, les étapes, les compteurs, les douas et les visites restent disponibles sur cet appareil. L’itinéraire Google Maps dépend de Google Maps et de la carte disponible sur votre téléphone.</p>
+        <p>Ouvrez le guide une fois avec Internet avant votre départ. Quand il indique qu’il est prêt hors connexion, les étapes, les compteurs, les douas et les fiches restent disponibles sur cet appareil. Les photos externes et les itinéraires Google Maps dépendent de votre connexion et des cartes disponibles sur votre téléphone.</p>
         <p>Pour l’ajouter à votre écran d’accueil, utilisez le menu du navigateur. Sur iPhone, ouvrez-le dans Safari puis utilisez Partager et Sur l’écran d’accueil.</p>
         <p><a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf" target="_blank" rel="noopener noreferrer">Guide saoudien de la Omra</a> <a href="https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf" target="_blank" rel="noopener noreferrer">Guide de l’ihram</a></p>
       </details>
@@ -181,7 +205,8 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js"></script>
+  <script src="./content.js?v=3"></script>
+  <script src="./travel.js?v=3"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -310,7 +335,8 @@
     let gpsStatus = 'gpsIdle';
     let offlineStatus = '';
     let lang = 'fr';
-    let visitCity = visitCities[0].id;
+    let visitCity = travelSections[0].id;
+    let visitRoute = travelSections[0].routes[0];
     let installPrompt = null;
     let state = {stage:0,tawaf:0,sai:0,done:false};
     try {
@@ -378,13 +404,21 @@
       }
     }
 
-    const cityButtons = visitCities.map(city=>{
+    const cityButtons = travelSections.map(city=>{
       const button=document.createElement('button');
       button.type='button';
       button.className='btn';
-      button.addEventListener('click',()=>{visitCity=city.id;renderVisits();});
+      button.addEventListener('click',()=>{
+        visitCity=city.id;
+        if (!city.routes.includes(visitRoute)) visitRoute=city.routes[0];
+        renderVisits();
+      });
       byId('visits-cities').append(button);
       return button;
+    });
+    byId('visit-route').addEventListener('change',event=>{
+      visitRoute=event.currentTarget.value;
+      renderVisits();
     });
 
     function visitLink(label,url,button=false) {
@@ -397,46 +431,107 @@
       return link;
     }
 
+    function directionsFor(route) {
+      const stops=route.stops.map(id=>travelPlaces[id].map);
+      const args=new URLSearchParams({api:'1',origin:stops[0],destination:stops.at(-1),travelmode:route.mode,hl:lang});
+      if (stops.length>2) args.set('waypoints',stops.slice(1,-1).join('|'));
+      return 'https://www.google.com/maps/dir/?'+args;
+    }
+
+    function travelPhoto(photo) {
+      const figure=document.createElement('figure');
+      const image=document.createElement('img');
+      image.loading='lazy';
+      image.decoding='async';
+      image.referrerPolicy='no-referrer';
+      image.alt=bilingual(photo.caption);
+      image.addEventListener('error',()=>{figure.hidden=true;});
+      image.src=photo.url;
+      const caption=document.createElement('figcaption');
+      const commons='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.file);
+      caption.append(visitLink([photo.by,photo.by],commons),' · ',
+        visitLink(['CC BY-SA '+photo.version,'CC BY-SA '+photo.version],'https://creativecommons.org/licenses/by-sa/'+photo.version+'/'));
+      figure.append(image,caption);
+      return figure;
+    }
+
+    function visitPlace(id) {
+      const site=travelPlaces[id];
+      const article=document.createElement('article');
+      const title=document.createElement('h4');
+      const body=document.createElement('p');
+      const details=document.createElement('details');
+      const summary=document.createElement('summary');
+      const visit=document.createElement('p');
+      const actions=document.createElement('div');
+      article.id='place-'+id;
+      article.tabIndex=-1;
+      article.className='visit-site';
+      actions.className='row visit-actions';
+      title.textContent=bilingual(site.name);
+      body.textContent=bilingual(site.story);
+      summary.textContent=bilingual(['Sur place','عند الزيارة']);
+      visit.textContent=bilingual(site.visit);
+      details.append(summary,visit);
+      const args=new URLSearchParams({api:'1',query:site.map,hl:lang});
+      actions.append(visitLink(['Voir sur Google Maps','الموقع على خرائط Google'],'https://www.google.com/maps/search/?'+args,true));
+      if (site.guide) {
+        const button=document.createElement('button');
+        button.className='btn';
+        button.type='button';
+        button.textContent=bilingual(['Ouvrir le parcours de la Omra','فتح مسار العمرة']);
+        button.addEventListener('click',()=>{
+          setPanel('guide');
+          byId('show-guide').focus();
+        });
+        actions.append(button);
+      }
+      article.append(title);
+      if (travelPhotos[id]) article.append(travelPhoto(travelPhotos[id]));
+      article.append(body,details,actions);
+      const links=document.createElement('div');
+      links.className='row visit-sources';
+      for (const [label,url] of site.sources) links.append(visitLink(label,url));
+      article.append(links);
+      return article;
+    }
+
     function renderVisits() {
-      const city=visitCities.find(city=>city.id===visitCity);
+      const city=travelSections.find(city=>city.id===visitCity);
+      const route=travelRoutes[visitRoute];
       cityButtons.forEach((button,index)=>{
-        button.textContent=bilingual(visitCities[index].name);
-        button.setAttribute('aria-pressed',String(visitCities[index]===city));
+        button.textContent=bilingual(travelSections[index].name);
+        button.setAttribute('aria-pressed',String(travelSections[index]===city));
       });
       byId('visit-intro').textContent=bilingual(city.intro);
-      byId('visit-sites').replaceChildren(...city.sites.map(site=>{
-        const article=document.createElement('article');
-        const title=document.createElement('h3');
-        const body=document.createElement('p');
-        const actions=document.createElement('div');
-        article.className='visit-site';
-        actions.className='row visit-actions';
-        title.textContent=bilingual(site.title);
-        body.textContent=bilingual(site.body);
-        for (const [label,query] of site.maps) {
-          const args=new URLSearchParams({api:'1',query,hl:lang});
-          actions.append(visitLink(label,'https://www.google.com/maps/search/?'+args,true));
-        }
-        if (site.guide) {
-          const button=document.createElement('button');
-          button.className='btn';
-          button.type='button';
-          button.textContent=bilingual(['Ouvrir le parcours de la Omra','فتح مسار العمرة']);
-          button.addEventListener('click',()=>{
-            setPanel('guide');
-            byId('show-guide').focus();
-          });
-          actions.append(button);
-        }
-        article.append(title,body,actions);
-        if (site.links?.length) {
-          const links=document.createElement('div');
-          links.className='row visit-sources';
-          for (const [label,url] of site.links) links.append(visitLink(label,url));
-          article.append(links);
-        }
-        return article;
+      const picker=byId('visit-route');
+      picker.replaceChildren(...city.routes.map(key=>{
+        const option=document.createElement('option');
+        option.value=key;
+        option.textContent=bilingual(travelRoutes[key].title);
+        return option;
       }));
+      picker.value=visitRoute;
+      byId('route-title').textContent=bilingual(route.title);
+      byId('route-intro').textContent=bilingual(route.intro);
+      byId('route-mode').textContent=route.mode==='driving'
+        ? bilingual(['En voiture','بالسيارة']) : bilingual(['À pied','سيرًا على الأقدام']);
+      byId('route-maps').href=directionsFor(route);
+      byId('route-stops').replaceChildren(...route.stops.map(id=>{
+        const item=document.createElement('li');
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=bilingual(travelPlaces[id].name);
+        button.addEventListener('click',()=>{
+          const card=byId('place-'+id);
+          card.scrollIntoView({block:'start'});
+          card.focus({preventScroll:true});
+        });
+        item.append(button);
+        return item;
+      }));
+      const ids=new Set([...(city.places??[]),...route.stops]);
+      byId('visit-sites').replaceChildren(...Array.from(ids,visitPlace));
     }
 
     function applyLanguage() {

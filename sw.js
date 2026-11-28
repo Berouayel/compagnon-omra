@@ -1,8 +1,11 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const cacheName = prefix + 'v2';
-const offlineFiles = ['./', './content.js', './manifest.webmanifest', './icon-192.png', './icon-512.png']
-  .map(path => new URL(path, base).pathname);
+const cacheName = prefix + 'v3';
+const offlineFiles = ['./', './content.js?v=3', './travel.js?v=3', './manifest.webmanifest', './icon-192.png', './icon-512.png']
+  .map(path => {
+    const url = new URL(path,base);
+    return url.pathname + url.search;
+  });
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
@@ -22,7 +25,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate' && [base.pathname, base.pathname + 'index.html'].includes(url.pathname)) {
     event.respondWith(fetch(request).catch(() => caches.match(base.pathname)));
-  } else if (offlineFiles.includes(url.pathname)) {
+  } else if (offlineFiles.includes(url.pathname + url.search)) {
     event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
   }
 });
