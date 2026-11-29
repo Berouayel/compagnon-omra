@@ -245,3 +245,107 @@ const visitAdvice = [
     ]
   }
 ];
+
+const safaMarwaReviews = 'https://www.tripadvisor.com/Attraction_Review-g293993-d4559047-Reviews-Safa_to_Marwa-Mecca_Makkah_Province.html';
+const thawrReviews = 'https://www.tripadvisor.com/Attraction_Review-g293993-d23815655-Reviews-Jabal_Thawr-Mecca_Makkah_Province.html';
+
+const tripadvisorByPlace = {
+  nabawi:['https://www.tripadvisor.com/Attraction_Review-g298551-d319516-Reviews-Al_Masjid_an_Nabawi-Medina_Al_Madinah_Province.html',
+    ['Tripadvisor · mosquée du Prophète','تريب أدفايزر · المسجد النبوي']],
+  sira:['https://www.tripadvisor.com/Attraction_Review-g298551-d24143020-Reviews-The_International_Fair_And_Museum_Of_The_Prophet_s_Biography_And_Islamic_Civiliz.html'],
+  quba:['https://www.tripadvisor.com/Attraction_Review-g298551-d2649200-Reviews-Masjid_Quba-Medina_Al_Madinah_Province.html'],
+  ghamama:['https://www.tripadvisor.com/Attraction_Review-g298551-d11721733-Reviews-Masjid_Al_Ghamamah-Medina_Al_Madinah_Province.html'],
+  qiblatayn:['https://www.tripadvisor.com/Attraction_Review-g298551-d2649199-Reviews-Masjid_Al_Qiblatayn-Medina_Al_Madinah_Province.html'],
+  trench:['https://www.tripadvisor.com/Attraction_Review-g298551-d7148007-Reviews-The_Seven_Mosques-Medina_Al_Madinah_Province.html'],
+  uhud:['https://www.tripadvisor.com/Attraction_Review-g298551-d319509-Reviews-Mount_Uhud-Medina_Al_Madinah_Province.html',
+    ['Tripadvisor · mont Uhud','تريب أدفايزر · جبل أُحد']],
+  badrMosque:['https://www.tripadvisor.com/Attraction_Review-g298551-d319512-Reviews-Mosque_of_Badr-Medina_Al_Madinah_Province.html'],
+  fairmont:['https://www.tripadvisor.com/Hotel_Review-g293993-d1933375-Reviews-Makkah_Clock_Royal_Tower_A_Fairmont_Hotel-Mecca_Makkah_Province.html'],
+  haram:['https://www.tripadvisor.com/Attraction_Review-g293993-d6881993-Reviews-Masjidil_Haram_Mekkah-Mecca_Makkah_Province.html'],
+  safa:[safaMarwaReviews,['Tripadvisor · parcours Safa–Marwa','تريب أدفايزر · مسار الصفا والمروة']],
+  marwa:[safaMarwaReviews,['Tripadvisor · parcours Safa–Marwa','تريب أدفايزر · مسار الصفا والمروة']],
+  hira:['https://www.tripadvisor.com/Attraction_Review-g293993-d26721603-Reviews-Hira_Cultural_District-Mecca_Makkah_Province.html',
+    ['Tripadvisor · quartier de Hira','تريب أدفايزر · حي حراء']],
+  hiraCave:['https://www.tripadvisor.com/Attraction_Review-g293993-d319521-Reviews-Jabal_al_Nour-Mecca_Makkah_Province.html',
+    ['Tripadvisor · Jabal al-Nour','تريب أدفايزر · جبل النور']],
+  thawr:[thawrReviews,['Tripadvisor · mont Thawr','تريب أدفايزر · جبل ثور']],
+  thawrCave:[thawrReviews,['Tripadvisor · randonnée à Thawr','تريب أدفايزر · صعود جبل ثور']],
+  arafat:['https://www.tripadvisor.com/Attraction_Review-g293993-d4701157-Reviews-Jabal_e_Rehmat-Mecca_Makkah_Province.html',
+    ['Tripadvisor · Jabal al-Rahma','تريب أدفايزر · جبل الرحمة']],
+  babMakkah:['https://www.tripadvisor.com/Attraction_Review-g295419-d319501-Reviews-Al_Balad-Jeddah_Makkah_Province.html',
+    ['Tripadvisor · quartier d’Al-Balad','تريب أدفايزر · حي البلد']],
+  nassif:['https://www.tripadvisor.com/Attraction_Review-g295419-d319500-Reviews-Nassif_House_Museum-Jeddah_Makkah_Province.html'],
+  teamlab:['https://www.tripadvisor.com/Attraction_Review-g295419-d33007657-Reviews-TeamLab_Borderless_Jeddah-Jeddah_Makkah_Province.html'],
+  tayebat:['https://www.tripadvisor.com/Attraction_Review-g295419-d4090222-Reviews-Al_Tayebat_International_City-Jeddah_Makkah_Province.html'],
+  corniche:['https://www.tripadvisor.com/Attraction_Review-g295419-d13535062-Reviews-Jeddah_Waterfront_Park-Jeddah_Makkah_Province.html'],
+  rahma:['https://www.tripadvisor.com/Attraction_Review-g295419-d319513-Reviews-Al_Rahma_Mosque-Jeddah_Makkah_Province.html'],
+  aquarium:['https://www.tripadvisor.com/Attraction_Review-g295419-d4020986-Reviews-Fakieh_Aquarium-Jeddah_Makkah_Province.html'],
+  baylasun:['https://www.tripadvisor.com/Hotel_Review-g14951460-d5818966-Reviews-Bay_La_Sun_Hotel_Marina-King_Abdullah_Economic_City_Makkah_Province.html',
+    ['Tripadvisor · hôtel et marina','تريب أدفايزر · الفندق والمارينا']],
+  yanbu:['https://www.tripadvisor.com/Attraction_Review-g298554-d26025535-Reviews-Yanbu_Historic_Area-Yanbu_Al_Madinah_Province.html']
+};
+
+// Coordinates remain the navigation destination for the caves. The review links open the named listings.
+const googleReviewQueries = {
+  hiraCave:'Cave of Hira, Jabal Al Nour, Makkah',
+  thawrCave:'Ghar Thawr, Jabal Thawr, Makkah'
+};
+
+const visitsOnSite = {
+  nabawi:{
+    note:['Pour la Rawda, vérifiez le statut du créneau et la porte dans votre permis le jour même. Gardez Nusuk ouvert sur un téléphone chargé et fixez un point de rencontre après les parcours séparés.',
+      'للروضة، تحقّقوا من حالة الموعد والباب المحدد في التصريح في يوم الزيارة. أبقوا نسك مفتوحًا على هاتف مشحون وحدّدوا نقطة لقاء بعد المسارات المنفصلة.'],
+    source:[['Retour de pèlerins · Reddit','تجربة معتمرين · ريديت'],'https://www.reddit.com/r/Umrah/comments/1xjsykr/5_things_i_wish_i_knew_before_my_first_umrah/']
+  },
+  sira:{
+    note:['Choisissez la langue avant le paiement. Évitez de coller le départ de la visite guidée à votre rendez-vous de la Rawda, où l’attente peut varier.',
+      'اختاروا اللغة قبل الدفع. اتركوا وقتًا بين موعد الروضة وبداية الجولة، لأن مدة الانتظار قد تختلف.'],
+    source:[['Langues et départs du musée','لغات المتحف ومواعيد الجولات'],'https://med.ethaf.com/en/faqs']
+  },
+  fairmont:{
+    note:['Des clients décrivent une correspondance entre ascenseurs et un passage par le centre commercial. Demandez à la réception quel ascenseur et quelle sortie piétonne prendre vers le Haram. Photographiez ce repère pour le retour.',
+      'يذكر نزلاء أنهم بدّلوا المصعد ومرّوا بالمركز التجاري. اسألوا الاستقبال عن المصعد ومخرج المشاة المناسبين للحرم، وصوّروا معلمًا يسهل تحديده عند العودة.'],
+    source:[['Retour de clients · Tripadvisor','تجربة نزلاء · تريب أدفايزر'],'https://www.tripadvisor.com/Hotel_Review-g293993-d1933375-Reviews-or80-Makkah_Clock_Royal_Tower_A_Fairmont_Hotel-Mecca_Makkah_Province.html']
+  },
+  haram:{
+    note:['Avant de descendre du Fairmont, consultez l’affluence du tawaf et du sa’i. Convenez d’une porte de sortie ou d’un repère extérieur, surtout si le groupe se répartit entre plusieurs niveaux.',
+      'قبل النزول من فيرمونت راجعوا كثافة الطواف والسعي. اتفقوا على باب خروج أو معلم خارج الحرم إذا توزّعت المجموعة على طوابق مختلفة.'],
+    source:[['Indicateur officiel d’affluence','مؤشر الكثافة الرسمي'],'https://alharamain.gov.sa/public/?module=mataf_say_en']
+  },
+  hira:{
+    note:['Pour un groupe partagé entre marcheurs et visiteurs du musée, fixez le rendez-vous au pied du Jabal al-Nour, dans le quartier culturel. Gardez des horaires distincts pour le sentier et les expositions.',
+      'إذا انقسمت المجموعة بين الصعود وزيارة المتحف، حدّدوا اللقاء عند سفح جبل النور في الحي الثقافي. خصّصوا أوقاتًا منفصلة للمسار والمعارض.']
+  },
+  hiraCave:{
+    note:['Des visiteurs signalent un passage étroit près de la grotte et des marches glissantes par temps de pluie. Emportez de l’eau, portez des chaussures adhérentes et gardez la visite du quartier culturel si le sentier est impraticable.',
+      'يشير زوار إلى ضيق الممر قرب الغار وإلى انزلاق الدرج عند المطر. خذوا ماءً وارتدوا حذاءً ثابتًا، واكتفوا بزيارة الحي الثقافي إذا تعذّر الصعود.'],
+    source:[['Retour sur le sentier · Reddit','تجربة صعود حراء · ريديت'],'https://www.reddit.com/r/Umrah/comments/1x8xwsr/jabal_noor_hike_experience_and_tips_for_novice/']
+  },
+  thawrCave:{
+    note:['Les avis décrivent une montée soutenue. Prévoyez de l’eau, du temps pour redescendre et une option au pied du mont si certains préfèrent ne pas monter. Évitez de caler Hira le même jour.',
+      'تصف الآراء صعودًا مجهدًا. خذوا ماءً واتركوا وقتًا للنزول، واتفقوا على بديل عند السفح لمن يفضّل عدم الصعود. من الأفضل تخصيص يوم آخر لحراء.']
+  },
+  uhud:{
+    note:['Le repère mène au secteur des martyrs. Les personnes qui évitent les pentes peuvent voir le mont des Archers depuis le bas. Si vous montez, le sol est irrégulier et exposé au soleil.',
+      'يؤدي المعلم إلى منطقة الشهداء. يمكن لمن يتفادى المنحدرات رؤية جبل الرماة من الأسفل. الأرض في الصعود غير مستوية ومكشوفة للشمس.'],
+    source:[['Site de la bataille · Visit Madinah','موقع الغزوة · روح المدينة'],'https://visitmadinahsa.com/en/destinations/the-battle-of-uhud-site']
+  },
+  badrMartyrs:{
+    note:['Enregistrez séparément la mosquée Al-Arish et le site des martyrs. Confirmez avec le chauffeur les arrêts réellement prévus et la durée sur place avant de quitter Médine.',
+      'احفظوا موقع مسجد العريش وموقع الشهداء كلًا على حدة. أكّدوا مع السائق المحطات ومدة التوقف قبل مغادرة المدينة.'],
+    source:[['Trajet filmé vers Badr · YouTube','الطريق إلى بدر بالفيديو · يوتيوب'],'https://www.youtube.com/watch?v=UYjrX_95_m4']
+  },
+  babMakkah:{
+    note:['Des voyageurs trouvent les souks plus animés en fin d’après-midi. Déposez le groupe près de Bab Makkah puis poursuivez à pied vers la mosquée Al-Shafi‘i et la maison Nassif.',
+      'يجد بعض الزوار الأسواق أكثر نشاطًا آخر العصر. اختاروا نقطة نزول قرب باب مكة، ثم تابعوا سيرًا نحو مسجد الشافعي وبيت نصيف.']
+  },
+  nassif:{
+    note:['Des voyageurs ont trouvé la maison fermée à leur arrivée. Gardez un itinéraire à pied qui passe par la place et la façade si la visite intérieure n’est pas possible.',
+      'وجد بعض الزوار البيت مغلقًا عند وصولهم. احتفظوا بمسار مشي يمر بالساحة والواجهة إذا تعذّرت زيارة الداخل.']
+  },
+  aquarium:{
+    note:['Si le spectacle des dauphins vous intéresse, caler l’heure du spectacle d’abord vous évite d’attendre entre les deux visites. Vérifiez les deux accès avant de payer.',
+      'إذا أردتم عرض الدلافين، حدّدوا موعده أولًا لتقليل الانتظار بين الزيارتين. تحقّقوا من تذكرتَي الدخول والعرض قبل الدفع.'],
+    source:[['Horaires et billets de l’aquarium','مواعيد وتذاكر الأكواريوم'],'https://fakiehaquarium.com//en/campaign']
+  }
+};

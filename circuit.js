@@ -106,7 +106,7 @@ const travelSafety = {
   ]
 };
 
-function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace}) {
+function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace,visitAccessCard,visitReviews,visitOnSite}) {
   const tabs=byId('circuit-map-tabs');
   const mapElement=byId('circuit-map');
   const status=byId('circuit-map-status');
@@ -161,7 +161,6 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
     const popup=document.createElement('div');
     const title=document.createElement('strong');
     const read=document.createElement('button');
-    const language=document.documentElement.lang;
     popup.dir=document.documentElement.dir;
     popup.className='circuit-popup';
     title.textContent=bilingual(site.name);
@@ -172,15 +171,19 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       map.closePopup();
       openPlace(id);
     });
-    const query=new URLSearchParams({api:'1',query:site.map,hl:language});
-    popup.append(title,visitLink(['Voir sur Google Maps','الموقع على خرائط Google'],
-      'https://www.google.com/maps/search/?'+query),read);
+    popup.append(title,visitReviews(id,true),visitAccessCard(id),visitOnSite(id),read);
     return popup;
   }
 
   function drawMarkers() {
     if (!map) return;
     markers.clearLayers();
+    const mapSize=map.getSize();
+    const popupWidth=Math.max(160,Math.min(312,mapSize.x-56));
+    const popupOptions={
+      className:'circuit-place-popup',minWidth:Math.min(225,popupWidth),maxWidth:popupWidth,
+      maxHeight:Math.max(116,mapSize.y-86),autoPanPadding:[10,16]
+    };
     const overview=selection===-1&&map.getZoom()<12;
     const ids=overview?Object.keys(circuitOverview):selection===-1?
       [...points.keys()]:[...new Set([...circuitStages[selection].stops,
@@ -200,7 +203,7 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
           html:badge,iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2]
         })
       }).addTo(markers);
-      marker.bindPopup(()=>placePopup(id));
+      marker.bindPopup(()=>placePopup(id),popupOptions);
       if (overview) marker.bindTooltip(bilingual(circuitOverview[id]),{permanent:true,direction:'bottom',offset:[0,size/2]});
     }
   }
