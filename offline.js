@@ -6,6 +6,7 @@ function createOfflinePackage({byId,bilingual,numeral}) {
   let cached=0;
   let total=0;
   let inProgress=false;
+  let controllerChanged=false;
 
   const descriptions={
     idle:['Vérifiez le téléchargement avant de partir.','تحقّقوا من اكتمال التنزيل قبل الانطلاق.'],
@@ -40,7 +41,13 @@ function createOfflinePackage({byId,bilingual,numeral}) {
         if (data?.version===version&&Number.isInteger(data.total)&&data.total>0) resolve(data);
         else reject(Error('Unexpected offline version'));
       };
-      worker.controller.postMessage({action,version},[channel.port2]);
+      try {
+        worker.controller.postMessage({action,version},[channel.port2]);
+      } catch (error) {
+        clearTimeout(timer);
+        channel.port1.close();
+        reject(error);
+      }
     });
   }
 
@@ -59,6 +66,10 @@ function createOfflinePackage({byId,bilingual,numeral}) {
     } finally {
       inProgress=false;
       render();
+      if (controllerChanged) {
+        controllerChanged=false;
+        check();
+      }
     }
   }
 
@@ -68,7 +79,10 @@ function createOfflinePackage({byId,bilingual,numeral}) {
       render();
       return;
     }
-    worker.addEventListener('controllerchange',()=>check());
+    worker.addEventListener('controllerchange',()=>{
+      if (inProgress) controllerChanged=true;
+      else check();
+    });
     button.addEventListener('click',()=>{
       if (worker.controller) check(true);
       else {
@@ -76,8 +90,8 @@ function createOfflinePackage({byId,bilingual,numeral}) {
         render();
       }
     });
-    worker.register('./sw.js',{updateViaCache:'none'}).then(()=>{
-      if (worker.controller) check();
+    worker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+      if (worker.controller&&!registration.installing&&!registration.waiting) check();
     }).catch(()=>{
       status='unavailable';
       render();

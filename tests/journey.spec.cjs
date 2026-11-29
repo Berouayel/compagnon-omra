@@ -8,6 +8,8 @@ test('le circuit, les repères, la recherche bilingue et les favoris',async({pag
   await page.goto(site+'#circuit');
   await expect(page.locator('#trip-list')).toContainText('Djeddah · la corniche et le départ');
   await expect(page.locator('.leaflet-marker-icon').first()).toBeVisible();
+  await page.getByRole('button',{name:'Afficher le trajet direct sur la carte'}).click();
+  await expect(page.getByRole('button',{name:'Afficher le trajet via Badr sur la carte'})).toBeVisible();
   await page.locator('.leaflet-marker-icon[title*="Badr"]').click();
   await expect(page.locator('.leaflet-popup')).toContainText('Dépose et début de marche');
   await page.locator('#show-explore').click();
@@ -39,12 +41,11 @@ test('les compteurs conservent leur valeur et demandent une confirmation',async(
   await expect(page.locator('#next')).toBeEnabled();
 });
 
-test('le guide et le plan de repérage restent accessibles hors connexion',async({page,context,browserName})=>{
+test('le guide et le plan de repérage restent accessibles hors connexion',async({page,context})=>{
   await page.goto(site);
   await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
   await page.locator('#prepare-offline').click();
   await expect(page.locator('#offline-package-status')).toContainText('Guide complet');
-  test.skip(browserName==='webkit','Le mode avion est vérifié sur Chromium. Tester Safari sur l’appareil.');
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('#today-title')).toBeVisible();
