@@ -8,6 +8,7 @@
   <title>Compagnon de la Omra · La Mecque</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
   <style>
     :root{color-scheme:light;--paper:#f6f5ee;--white:#fffef9;--ink:#183a30;--muted:#4c6259;--pine:#123b30;--gold:#f3c377;--edge:#d8e0d7;--lime:#e8eee0;--radius:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
     *{box-sizing:border-box}
@@ -123,6 +124,29 @@
     .trip-places li>details>summary{padding:3px 0}
     .trip-places .visit-site{margin:8px 0 12px}
     .trip-links .btn{font-size:.85rem;text-align:start}
+    .circuit-map-card{margin:17px 0 14px;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#f5f7ee}
+    .circuit-map-head{padding:13px 14px 12px}
+    .circuit-map-head h3{margin:0 0 9px}
+    .circuit-map-tabs{display:flex;gap:5px;flex-wrap:wrap}
+    .circuit-map-tabs button{min-height:38px;display:inline-flex;gap:6px;align-items:center;padding:5px 8px;border:1px solid var(--edge);border-radius:7px;background:var(--white);color:var(--ink);font-size:.78rem;font-weight:680}
+    .circuit-map-tabs button[aria-pressed="true"]{background:var(--pine);color:white;border-color:var(--pine)}
+    .circuit-swatch{width:11px;height:11px;flex:none;border-radius:50%;background:var(--marker);border:1px solid #fff;box-shadow:0 0 0 1px #32483c50}
+    #circuit-map{height:clamp(320px,49vh,460px);position:relative;z-index:0;background:#e8ede0;border-block:1px solid var(--edge);font-family:inherit}
+    .circuit-pin{background:var(--marker);border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #132f2e75;color:white;font-weight:800;font-size:13px;display:grid;place-items:center}
+    .circuit-pin.priority{box-shadow:0 0 0 2px var(--marker),0 2px 8px #132f2e80}
+    .circuit-popup strong{display:block;color:var(--ink);margin:0 0 6px;font-size:1rem;line-height:1.22}
+    .circuit-popup a{display:block;padding:3px 0;font-size:.88rem}
+    .circuit-map-foot{padding:10px 14px 13px}
+    .circuit-map-foot p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+    .circuit-map-actions .btn{font-size:.81rem;padding:6px 10px}
+    .travel-safety{margin:0 0 23px;padding:13px 15px;border:1px solid #e7d8bf;border-radius:13px;background:#f9f3e7}
+    .travel-safety h3{margin:0 0 5px}
+    .travel-safety p,.travel-safety li{font-size:.89rem}
+    .travel-safety p{margin:0 0 6px}
+    .travel-safety ul{padding-inline-start:1.2rem;margin:0 0 9px}
+    .travel-safety li{margin:0 0 6px}
+    .travel-safety time{font-weight:750;white-space:nowrap}
+    .travel-safety .row{gap:8px 15px;font-size:.84rem}
     html[lang="ar"]{font-family:system-ui,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.65}
     html[lang="ar"] h1,html[lang="ar"] h2{font-family:inherit;letter-spacing:normal;line-height:1.3;font-weight:700}
     html[lang="ar"] .overline{letter-spacing:normal}
@@ -213,6 +237,28 @@
     <section id="global-panel" class="card global" aria-labelledby="global-title" hidden>
       <h2 id="global-title">De Médine à La Mecque par Badr</h2>
       <p>Sept étapes depuis Médine, avec quatre visites prioritaires. Retrouvez Uhud à Médine, Badr sur la route et les grottes de Hira et de Thawr depuis le Fairmont. Touchez un lieu pour ouvrir sa fiche et son repère Google Maps.</p>
+      <section class="circuit-map-card" aria-labelledby="circuit-map-title">
+        <div class="circuit-map-head">
+          <h3 id="circuit-map-title">Carte du circuit</h3>
+          <div class="circuit-map-tabs" id="circuit-map-tabs" aria-label="Zones de la carte"></div>
+        </div>
+        <div id="circuit-map" dir="ltr" aria-label="Carte interactive du circuit"></div>
+        <div class="circuit-map-foot">
+          <p id="circuit-map-help">Les pointillés relient les étapes dans l’ordre proposé. Ouvrez Google Maps pour suivre les routes et les accès à pied.</p>
+          <p id="circuit-map-status" role="status" hidden></p>
+          <div class="row circuit-map-actions" id="circuit-map-actions"></div>
+        </div>
+      </section>
+      <aside class="travel-safety" aria-labelledby="travel-safety-title">
+        <h3 id="travel-safety-title">Sécurité du trajet</h3>
+        <p id="travel-safety-intro"></p>
+        <details>
+          <summary id="travel-safety-toggle">Incidents documentés et avis aux voyageurs</summary>
+          <ul id="travel-safety-events"></ul>
+          <p id="travel-safety-advice"></p>
+          <div class="row" id="travel-safety-links"></div>
+        </details>
+      </aside>
       <ol class="trip-list" id="trip-list"></ol>
     </section>
     <footer>
@@ -225,8 +271,10 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=5"></script>
+  <script src="./content.js?v=6"></script>
   <script src="./travel.js?v=5"></script>
+  <script src="./vendor/leaflet.js"></script>
+  <script src="./circuit.js?v=6"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -422,6 +470,7 @@
         byId(name+'-panel').hidden = name!==panel;
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
       }
+      if (panel==='global') circuitMap.show();
     }
 
     const cityButtons = travelSections.map(city=>{
@@ -575,6 +624,7 @@
         for (const id of stage.stops) {
           const stop=document.createElement('li');
           const details=document.createElement('details');
+          details.id='trip-stop-'+id;
           const label=document.createElement('summary');
           label.textContent=bilingual(travelPlaces[id].name);
           details.append(label,visitPlace(id,true));
@@ -619,6 +669,7 @@
       byId('offline-state').textContent=offlineStatus?tr(offlineStatus):'';
       renderVisits();
       renderGlobal();
+      circuitMap.translate();
       renderGps();
       render();
     }
@@ -817,6 +868,25 @@
       },{enableHighAccuracy:true,timeout:16000,maximumAge:4000});
     }
 
+    const circuitMap=createCircuitMap({
+      byId,bilingual,numeral,visitLink,directionsFor,
+      openPlace:id=>{
+        const stop=byId('trip-stop-'+id);
+        if (stop) {
+          stop.open=true;
+          stop.scrollIntoView({block:'start'});
+          stop.querySelector('summary').focus({preventScroll:true});
+        } else {
+          visitCity=id==='hudaybiyyah'?'makkah':'jeddah';
+          visitRoute=id==='hudaybiyyah'?'makkahHistory':'jeddahArts';
+          renderVisits();
+          setPanel('visits');
+          const card=byId('place-'+id);
+          card.focus({preventScroll:true});
+          card.scrollIntoView({block:'start'});
+        }
+      }
+    });
     for (const panel of panels) byId('show-'+panel).addEventListener('click',()=>setPanel(panel));
     byId('language-toggle').addEventListener('click',()=>{
       lang=lang==='ar'?'fr':'ar';
