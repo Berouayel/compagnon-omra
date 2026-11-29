@@ -303,7 +303,7 @@
   <script src="./travel.js?v=10"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script src="./circuit.js?v=11"></script>
+  <script src="./circuit.js?v=12"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -1009,8 +1009,11 @@
           stop.scrollIntoView({block:'start'});
           stop.querySelector('summary').focus({preventScroll:true});
         } else {
-          visitCity=id==='hudaybiyyah'?'makkah':'jeddah';
-          visitRoute=id==='hudaybiyyah'?'makkahHistory':'jeddahArts';
+          const hasPlace=route=>travelRoutes[route].stops.includes(id);
+          const city=travelSections.find(section=>section.places?.includes(id)) ??
+            travelSections.find(section=>section.routes.some(hasPlace));
+          visitCity=city.id;
+          visitRoute=city.routes.find(hasPlace)??city.routes[0];
           renderVisits();
           setPanel('visits');
           const card=byId('place-'+id);

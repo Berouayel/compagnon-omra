@@ -32,7 +32,14 @@ const circuitPositions = {
   shafii:[21.48670,39.18860],
   nassif:[21.48470,39.18750],
   teamlab:[21.49480,39.18325],
-  islamicArts:[21.55619,39.18479]
+  islamicArts:[21.55619,39.18479],
+  tayebat:[21.58063,39.17655],
+  aquarium:[21.57229,39.10937],
+  corniche:[21.59554,39.10554],
+  rahma:[21.64871,39.10083],
+  baylasun:[22.40200,39.08100],
+  rabigh:[22.79736,38.94978],
+  yanbu:[24.07899,38.05997]
 };
 
 const circuitStages = [
@@ -45,9 +52,17 @@ const circuitStages = [
   {name:['Mina et Arafat','منى وعرفات'],color:'#8b3c69'}
 ].map((stage,index)=>({...globalJourney[index],...stage}));
 circuitStages.push({
-  name:['Djeddah · extension','جدة · جولة إضافية'],color:'#136b73',traceCount:3,
+  name:['Djeddah · Al-Balad','جدة · البلد'],color:'#136b73',traceCount:3,
   stops:['hudaybiyyah','babMakkah','shafii','nassif','teamlab','islamicArts'],
   routes:['makkahJeddah','jeddahOld','jeddahArts']
+},{
+  name:['Djeddah · Corniche','جدة · الكورنيش'],color:'#346d5d',
+  stops:travelRoutes.jeddahCoast.stops,
+  routes:['jeddahCoast']
+},{
+  name:['Détours côtiers','محطات ساحلية إضافية'],color:'#69552a',
+  stops:['baylasun','rabigh','yanbu'],
+  routes:['jeddahYanbuMedina','jeddahRabighMedina']
 });
 
 const circuitOverview = {
