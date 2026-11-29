@@ -121,10 +121,15 @@ const travelSafety = {
   ]
 };
 
-function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace,visitAccessCard,visitReviews,visitOnSite}) {
+function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace,
+  visitAccessCard,visitReviews,visitOnSite,addressCard,nearbyAddressButton,openAddresses}) {
   const tabs=byId('circuit-map-tabs');
   const mapElement=byId('circuit-map');
   const status=byId('circuit-map-status');
+  const stages=[...circuitStages,...Object.entries(guideCities).map(([id,city])=>({
+    addressCity:id,name:city.map,color:city.color,addresses:goodAddresses.filter(address=>address.city===id)
+  }))];
+  const addressPins=new Map();
   const points=new Map();
   for (const stage of circuitStages) {
     for (const id of stage.stops) points.set(id,{number:points.size+1,color:stage.color});
@@ -153,8 +158,19 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
   }
 
   function renderActions() {
-    const ids=selection===-1?['medinaBadrMakkah','makkahJeddah']:circuitStages[selection].routes;
-    byId('circuit-map-actions').replaceChildren(...ids.map(id=>{
+    const stage=stages[selection];
+    const actions=byId('circuit-map-actions');
+    if (stage?.addressCity) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn';
+      button.textContent=bilingual(['Voir la liste des bonnes adresses','عرض قائمة العناوين']);
+      button.addEventListener('click',()=>openAddresses(stage.addressCity));
+      actions.replaceChildren(button);
+      return;
+    }
+    const ids=stage?.routes??['medinaBadrMakkah','makkahJeddah'];
+    actions.replaceChildren(...ids.map(id=>{
       const route=travelRoutes[id];
       return visitLink(route.title,directionsFor(route),true);
     }));
@@ -187,22 +203,42 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       openPlace(id);
     });
     popup.append(title,visitReviews(id,true),visitAccessCard(id),visitOnSite(id),read);
+    const nearby=nearbyAddressButton(id);
+    if (nearby) popup.append(' ',nearby);
     return popup;
   }
 
   function drawMarkers() {
     if (!map) return;
     markers.clearLayers();
+    addressPins.clear();
     const mapSize=map.getSize();
     const popupWidth=Math.max(160,Math.min(312,mapSize.x-56));
     const popupOptions={
       className:'circuit-place-popup',minWidth:Math.min(225,popupWidth),maxWidth:popupWidth,
       maxHeight:Math.max(116,mapSize.y-86),autoPanPadding:[10,16]
     };
+    const stage=stages[selection];
+    if (stage?.addressCity) {
+      for (const address of stage.addresses) {
+        const kind=guideKinds[address.kinds[0]];
+        const badge=document.createElement('span');
+        badge.textContent=kind.mark;
+        badge.style.setProperty('--marker',kind.color);
+        const name=bilingual(address.name);
+        const marker=L.marker(address.position,{
+          title:name,alt:name,icon:L.divIcon({
+            className:'circuit-pin address-pin',html:badge,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]
+          })
+        }).addTo(markers);
+        marker.bindPopup(()=>addressCard(address,true),popupOptions);
+        addressPins.set(address.id,marker);
+      }
+      return;
+    }
     const overview=selection===-1&&map.getZoom()<12;
     const ids=overview?Object.keys(circuitOverview):selection===-1?
-      [...points.keys()]:[...new Set([...circuitStages[selection].stops,
-        ...circuitStages[selection].routes.flatMap(id=>travelRoutes[id].stops)])];
+      [...points.keys()]:[...new Set([...stage.stops,...stage.routes.flatMap(id=>travelRoutes[id].stops)])];
     for (const id of ids) {
       const point=points.get(id);
       const name=bilingual(travelPlaces[id].name);
@@ -224,9 +260,15 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
   }
 
   function drawRoutes() {
-    const stage=circuitStages[selection];
-    const ids=stage?stage.routes.slice(0,stage.traceCount??1):['medinaBadrMakkah','makkahJeddah'];
+    const stage=stages[selection];
     paths.clearLayers();
+    if (stage?.addressCity) {
+      map.fitBounds(L.latLngBounds(stage.addresses.map(address=>address.position)),
+        {padding:[31,31],maxZoom:17,animate:false});
+      drawMarkers();
+      return;
+    }
+    const ids=stage?stage.routes.slice(0,stage.traceCount??1):['medinaBadrMakkah','makkahJeddah'];
     const bounds=L.latLngBounds(stage?stage.stops.map(id=>circuitPositions[id]):Object.keys(circuitOverview).map(id=>circuitPositions[id]));
     for (const id of ids) {
       const stops=travelRoutes[id].stops.map(stop=>circuitPositions[stop]);
@@ -247,9 +289,18 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
     if (map) drawRoutes();
   }
 
+  function showAddresses(city,id) {
+    selectStage(stages.findIndex(stage=>stage.addressCity===city));
+    const address=goodAddresses.find(entry=>entry.id===id);
+    if (map&&address) {
+      map.setView(address.position,17,{animate:false});
+      addressPins.get(id)?.openPopup();
+    }
+  }
+
   function translate() {
     const all={name:['Vue d’ensemble','نظرة عامة']};
-    tabs.replaceChildren(...[all,...circuitStages].map((stage,index)=>{
+    tabs.replaceChildren(...[all,...stages].map((stage,index)=>{
       const button=document.createElement('button');
       button.type='button';
       button.setAttribute('aria-pressed',String(index===selection+1));
@@ -299,5 +350,5 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
     map.on('zoomend',drawMarkers);
   }
 
-  return {show,translate};
+  return {show,translate,showAddresses};
 }

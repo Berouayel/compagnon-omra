@@ -162,6 +162,24 @@
     .circuit-popup .access-chip{font-size:.71rem}
     .circuit-popup .btn{min-height:36px;font-size:.81rem}
     .circuit-place-popup .leaflet-popup-scrolled{overscroll-behavior:contain}
+    .address-panel{max-width:1000px;padding:18px}
+    .address-panel>p{margin:0 0 12px;color:var(--muted)}
+    .address-controls{margin-bottom:10px}
+    .address-controls .btn[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+    .address-controls .btn,.address-actions .btn{min-height:40px;font-size:.83rem}
+    .address-plan{margin:12px 0;padding:9px 12px;border-inline-start:3px solid #688d76;background:#f0f4ec;font-size:.91rem}
+    .address-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .address-card{border:1px solid var(--edge);border-radius:11px;padding:12px;background:#fffefa;display:flex;flex-direction:column}
+    .address-card h3{margin:0 0 7px}
+    .address-kinds{margin:0 0 7px;gap:5px}
+    .address-kind{color:var(--ink);font-size:.74rem;font-weight:690;border:1px solid var(--edge);border-inline-start:3px solid var(--kind);border-radius:6px;padding:2px 6px}
+    .address-card p,.address-summary p{margin:0 0 7px;font-size:.88rem}
+    .address-tip{color:var(--muted)}
+    .address-actions{margin-top:auto;font-size:.8rem;gap:5px 9px}
+    .address-buying{margin-top:14px;border-top:1px solid var(--edge)}
+    .address-buying li{margin:0 0 6px}
+    .circuit-pin.address-pin>span{font-size:15px}
+    @media(max-width:690px){.address-panel{padding:13px}.address-grid{grid-template-columns:1fr}}
     .circuit-map-foot{padding:10px 14px 13px}
     .circuit-map-foot p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
     .circuit-map-actions .btn{font-size:.81rem;padding:6px 10px}
@@ -194,6 +212,7 @@
         <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
         <button type="button" id="show-visits" aria-pressed="false">Visites</button>
         <button type="button" id="show-global" aria-pressed="false">Circuit global</button>
+        <button type="button" id="show-addresses" aria-pressed="false">Bons plans</button>
       </nav>
       <span id="offline-state" role="status"></span>
     </div>
@@ -261,6 +280,15 @@
       <h3 id="visit-place-heading">Fiches des lieux</h3>
       <div class="visit-grid" id="visit-sites"></div>
     </section>
+    <section id="addresses-panel" class="card address-panel" aria-labelledby="addresses-title" hidden>
+      <h2 id="addresses-title">Bons plans et bonnes adresses</h2>
+      <p>Restaurants, marchés et pauses autour de vos étapes. Chaque adresse indique quoi commander, quoi chercher ou comment organiser la halte.</p>
+      <div id="address-cities" class="row address-controls" aria-label="Villes"></div>
+      <p id="address-plan" class="address-plan"></p>
+      <div id="address-filters" class="row address-controls" aria-label="Types d’adresses"></div>
+      <div id="address-grid" class="address-grid"></div>
+      <details class="address-buying"><summary id="buying-title">Vérifier le prix avant d’acheter</summary><ul id="buying-tips"></ul></details>
+    </section>
     <section id="global-panel" class="card global" aria-labelledby="global-title" hidden>
       <h2 id="global-title">De Médine à La Mecque par Badr</h2>
       <p>Sept étapes depuis Médine, avec quatre visites prioritaires. Retrouvez Uhud, Badr et les grottes de Hira et de Thawr. Touchez un repère pour afficher les billets, les conditions d’accès et les avis du lieu directement sur la carte.</p>
@@ -299,11 +327,12 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=11"></script>
+  <script src="./content.js?v=13"></script>
   <script src="./travel.js?v=10"></script>
   <script src="./visits-access.js?v=11"></script>
+  <script src="./bons-plans.js?v=13"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script src="./circuit.js?v=12"></script>
+  <script src="./circuit.js?v=13"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -495,13 +524,126 @@
       return details;
     }
 
-    const panels = ['guide','duas','visits','global'];
+    const panels = ['guide','duas','visits','global','addresses'];
     function setPanel(panel) {
       for (const name of panels) {
         byId(name+'-panel').hidden = name!==panel;
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
       }
       if (panel==='global') circuitMap.show();
+    }
+
+    let addressCity='medina';
+    let addressFilter='all';
+    let addressNear=null;
+
+    function addressCard(address,onMap=false) {
+      const card=document.createElement(onMap?'div':'article');
+      const title=document.createElement(onMap?'strong':'h3');
+      const tags=document.createElement('div');
+      const what=document.createElement('p');
+      const tip=document.createElement('p');
+      const actions=document.createElement('div');
+      card.className=onMap?'circuit-popup address-summary':'address-card';
+      card.dir=document.documentElement.dir;
+      title.textContent=bilingual(address.name);
+      tags.className='row address-kinds';
+      for (const kindId of address.kinds) {
+        const kind=guideKinds[kindId];
+        const tag=document.createElement('span');
+        tag.className='address-kind';
+        tag.style.setProperty('--kind',kind.color);
+        tag.textContent=bilingual(kind.name);
+        tags.append(tag);
+      }
+      what.textContent=bilingual(address.find);
+      tip.className='address-tip';
+      tip.textContent=bilingual(address.tip);
+      actions.className='row address-actions';
+      const args=new URLSearchParams({api:'1',query:address.map,hl:lang});
+      if (address.placeId) args.set('query_place_id',address.placeId);
+      actions.append(visitLink(['Google Maps · lieu et avis','خرائط Google · الموقع والتقييمات'],
+        'https://www.google.com/maps/search/?'+args,true));
+      if (!onMap) {
+        const pin=document.createElement('button');
+        pin.className='btn';
+        pin.type='button';
+        pin.textContent=bilingual(['Sur la carte du circuit','على خريطة المسار']);
+        pin.addEventListener('click',()=>{
+          setPanel('global');
+          circuitMap.showAddresses(address.city,address.id);
+          byId('circuit-map-title').scrollIntoView({block:'start'});
+        });
+        actions.append(pin);
+      }
+      if (address.booking) actions.append(visitLink(['Réserver une table','حجز طاولة'],address.booking));
+      if (address.reviews) actions.append(visitLink(address.reviewArea?
+        ['Tripadvisor · avis du quartier','تريب أدفايزر · آراء عن الحي']:
+        ['Avis Tripadvisor','آراء تريب أدفايزر'],address.reviews));
+      actions.append(visitLink(['Source de l’adresse','مصدر العنوان'],address.source));
+      card.append(title,tags,what,tip,actions);
+      return card;
+    }
+
+    function renderAddresses() {
+      const city=guideCities[addressCity];
+      const toggle=(name,active,action)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='btn';
+        button.textContent=bilingual(name);
+        button.setAttribute('aria-pressed',String(active));
+        button.addEventListener('click',action);
+        return button;
+      };
+      byId('address-cities').replaceChildren(...Object.entries(guideCities).map(([id,area])=>
+        toggle(area.name,id===addressCity,()=>{
+          addressCity=id;
+          addressFilter='all';
+          addressNear=null;
+          renderAddresses();
+        })));
+      byId('address-plan').textContent=addressNear?
+        bilingual(['Autour de ','بالقرب من '])+bilingual(travelPlaces[addressNear].name):bilingual(city.plan);
+      const filters=[['all',{name:['Toutes','الكل']}],...Object.entries(guideKinds)];
+      byId('address-filters').replaceChildren(...filters.map(([id,kind])=>
+        toggle(kind.name,id===addressFilter&&!addressNear,()=>{
+          addressFilter=id;
+          addressNear=null;
+          renderAddresses();
+        })));
+      const entries=goodAddresses.filter(address=>address.city===addressCity&&(addressNear?
+        addressesNearPlace[addressNear].includes(address.id):
+        addressFilter==='all'||address.kinds.includes(addressFilter)));
+      byId('address-grid').replaceChildren(...entries.map(address=>addressCard(address)));
+      byId('buying-tips').replaceChildren(...buyingTips.map(([fr,ar,frTip,arTip])=>{
+        const item=document.createElement('li');
+        const product=document.createElement('strong');
+        product.textContent=bilingual([fr,ar]);
+        item.append(product,' · ',bilingual([frTip,arTip]));
+        return item;
+      }));
+    }
+
+    function openAddresses(city,near=null) {
+      addressCity=city;
+      addressFilter='all';
+      addressNear=near;
+      renderAddresses();
+      setPanel('addresses');
+      byId('addresses-title').scrollIntoView({block:'start'});
+    }
+
+    function nearbyAddressButton(id) {
+      const ids=addressesNearPlace[id];
+      if (!ids) return null;
+      const city=goodAddresses.find(address=>address.id===ids[0]).city;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn';
+      button.textContent=bilingual(['Adresses à proximité','عناوين قريبة']);
+      button.addEventListener('click',()=>openAddresses(city,id));
+      return button;
     }
 
     const cityButtons = travelSections.map(city=>{
@@ -669,6 +811,8 @@
       visit.textContent=bilingual(site.visit);
       details.append(summary,visit);
       actions.append(visitMapLocation(id,true));
+      const nearby=nearbyAddressButton(id);
+      if (nearby) actions.append(nearby);
       if (site.guide) {
         const button=document.createElement('button');
         button.className='btn';
@@ -793,6 +937,7 @@
       byId('offline-state').textContent=offlineStatus?tr(offlineStatus):'';
       renderVisits();
       renderGlobal();
+      renderAddresses();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
@@ -1002,6 +1147,7 @@
     const circuitMap=createCircuitMap({
       byId,bilingual,numeral,visitLink,directionsFor,
       visitAccessCard,visitReviews,visitOnSite,
+      addressCard,nearbyAddressButton,openAddresses,
       openPlace:id=>{
         const stop=byId('trip-stop-'+id);
         if (stop) {
@@ -1063,6 +1209,7 @@
     }
     applyLanguage();
     if (location.hash==='#circuit') setPanel('global');
+    if (location.hash==='#bons-plans') setPanel('addresses');
   </script>
 </body>
 </html>
