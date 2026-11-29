@@ -1,7 +1,6 @@
 const arabicContent = {
   static: {
     'header .overline':'مكة المكرمة',
-    'header h1':'رفيق العمرة',
     'header p':'من فندق فيرمونت إلى المسجد الحرام، ومن الكعبة إلى المروة.',
     '#install':'إضافة إلى الشاشة الرئيسية',
     '#show-guide':'مسار العمرة',

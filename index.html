@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123b30">
   <meta name="description" content="Suivez votre Omra depuis le Fairmont à La Mecque, avec le trajet à pied, le compte des rites et les invocations.">
-  <title>Compagnon de la Omra · La Mecque</title>
+  <title>Rafik el omra</title>
   <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Rafik el omra">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <style>
@@ -158,7 +159,7 @@
 </head>
 <body>
   <header><div class="wrap header-row">
-    <div><div class="overline">La Mecque · مكة المكرمة</div><h1>Compagnon de la Omra</h1><p>Du Fairmont au Haram, puis de la Kaaba à Marwa.</p></div>
+    <div><div class="overline">La Mecque · مكة المكرمة</div><h1 lang="fr" dir="ltr">Rafik el omra</h1><p>Du Fairmont au Haram, puis de la Kaaba à Marwa.</p></div>
     <div class="header-actions"><button class="btn" type="button" id="language-toggle" lang="ar">العربية</button><button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button></div>
   </div></header>
   <main class="wrap">
@@ -271,7 +272,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=8"></script>
+  <script src="./content.js?v=9"></script>
   <script src="./travel.js?v=8"></script>
   <script src="./vendor/leaflet.js"></script>
   <script src="./circuit.js?v=8"></script>
@@ -657,7 +658,6 @@
       const ar=lang==='ar';
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
-      document.title=ar?'رفيق العمرة · مكة المكرمة':'Compagnon de la Omra · La Mecque';
       const toggle=byId('language-toggle');
       toggle.lang=ar?'fr':'ar';
       toggle.textContent=ar?'Français':'العربية';
