@@ -111,6 +111,21 @@
     .visit-actions{margin-top:auto}
     .visit-actions .btn{min-height:44px;font-size:.83rem;padding-inline:9px}
     .visit-sources{gap:10px;margin-top:9px;font-size:.8rem}
+    .visit-access{margin:0 0 12px;padding:10px 11px;border:1px solid #d8e4d6;border-radius:10px;background:#f2f6ee}
+    .visit-access strong{display:block;margin:0 0 7px;font-size:.88rem}
+    .visit-access .row{gap:5px}
+    .access-chip{padding:3px 8px;border-radius:6px;background:#e1ebdd;color:#244336;font-size:.76rem;font-weight:700}
+    .access-chip.is-action{background:#f3e6ca;color:#604016}
+    .access-chip.is-closed{background:#f1ded8;color:#74392d}
+    .visit-access p{margin:7px 0 0;font-size:.87rem}
+    .visit-access-links,.visit-advice-sources{font-size:.8rem}
+    .visit-access-links{margin-top:8px}
+    .visit-advice{margin:12px 0 15px;border:1px solid var(--edge);border-radius:12px;padding:0 13px;background:#f5f7ee}
+    .visit-advice p{margin:0 0 11px;font-size:.87rem;color:var(--muted)}
+    .visit-advice-group{border-top:1px solid var(--edge);padding:11px 0}
+    .visit-advice-group h4{margin:0 0 4px;font-size:.98rem}
+    .visit-advice-group ul{padding-inline-start:1.2rem;margin:0 0 6px;font-size:.88rem}
+    .visit-advice-group li{margin:0 0 4px}
     .global{max-width:900px;padding:19px}
     .global>p{margin:0 0 15px;color:var(--muted)}
     .trip-list{list-style:none;margin:0;padding:0}
@@ -220,7 +235,8 @@
     </section>
     <section id="visits-panel" class="card visits" hidden>
       <h2>Visites et trajets</h2>
-      <p>Explorez Médine, La Mecque et Djeddah, ainsi que les lieux à découvrir entre les villes.</p>
+      <p>Explorez Médine, La Mecque et Djeddah. Chaque fiche indique le billet, la réservation et ce qu’il faut préparer.</p>
+      <div id="visits-advice"></div>
       <div class="row visit-cities" id="visits-cities" aria-label="Villes et trajets"></div>
       <p class="visit-intro" id="visit-intro"></p>
       <section class="route-card" aria-labelledby="route-title">
@@ -237,7 +253,7 @@
     </section>
     <section id="global-panel" class="card global" aria-labelledby="global-title" hidden>
       <h2 id="global-title">De Médine à La Mecque par Badr</h2>
-      <p>Sept étapes depuis Médine, avec quatre visites prioritaires. Retrouvez Uhud à Médine, Badr sur la route et les grottes de Hira et de Thawr depuis le Fairmont. Touchez un lieu pour ouvrir sa fiche et son repère Google Maps.</p>
+      <p>Sept étapes depuis Médine, avec quatre visites prioritaires. Retrouvez Uhud, Badr et les grottes de Hira et de Thawr. Touchez un lieu pour ses billets, ses conditions d’accès et son repère Google Maps.</p>
       <section class="circuit-map-card" aria-labelledby="circuit-map-title">
         <div class="circuit-map-head">
           <h3 id="circuit-map-title">Carte du circuit</h3>
@@ -250,6 +266,7 @@
           <div class="row circuit-map-actions" id="circuit-map-actions"></div>
         </div>
       </section>
+      <div id="circuit-advice"></div>
       <aside class="travel-safety" aria-labelledby="travel-safety-title">
         <h3 id="travel-safety-title">Sécurité du trajet</h3>
         <p id="travel-safety-intro"></p>
@@ -272,8 +289,9 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=9"></script>
-  <script src="./travel.js?v=8"></script>
+  <script src="./content.js?v=10"></script>
+  <script src="./travel.js?v=10"></script>
+  <script src="./visits-access.js?v=10"></script>
   <script src="./vendor/leaflet.js"></script>
   <script src="./circuit.js?v=8"></script>
   <script>
@@ -527,6 +545,65 @@
       return figure;
     }
 
+    function visitAccessCard(id) {
+      const access=visitAccess[id];
+      const block=document.createElement('div');
+      const heading=document.createElement('strong');
+      const badges=document.createElement('div');
+      const note=document.createElement('p');
+      block.className='visit-access';
+      heading.textContent=bilingual(['Billets et accès','التذاكر والدخول']);
+      badges.className='row';
+      for (const field of ['ticket','booking']) {
+        const status=access[field];
+        const badge=document.createElement('span');
+        badge.className=status==='closed'?'access-chip is-closed':
+          status==='no'?'access-chip':'access-chip is-action';
+        badge.textContent=bilingual(accessLabels[field][status]);
+        badges.append(badge);
+      }
+      note.textContent=bilingual(access.note);
+      block.append(heading,badges,note);
+      if (access.links.length) {
+        const links=document.createElement('div');
+        links.className='row visit-access-links';
+        links.append(...access.links.map(link=>visitLink(...link)));
+        block.append(links);
+      }
+      return block;
+    }
+
+    function visitAdviceCard() {
+      const details=document.createElement('details');
+      const summary=document.createElement('summary');
+      const intro=document.createElement('p');
+      details.className='visit-advice';
+      summary.textContent=bilingual(['Préparer les visites · retours de voyageurs','الاستعداد للزيارات · تجارب المسافرين']);
+      intro.textContent=bilingual([
+        'Conditions et tarifs vérifiés le 29 novembre 2026. Confirmez-les pour votre date. Ces conseils recoupent des retours publics de voyageurs et les informations officielles disponibles.',
+        'تمت مراجعة شروط الدخول والأسعار في 29 نوفمبر 2026. أعيدوا التحقق منها حسب تاريخ زيارتكم. تجمع هذه النصائح بين تجارب المسافرين المنشورة والمعلومات الرسمية المتاحة.'
+      ]);
+      details.append(summary,intro);
+      for (const group of visitAdvice) {
+        const section=document.createElement('section');
+        const title=document.createElement('h4');
+        const list=document.createElement('ul');
+        const links=document.createElement('div');
+        section.className='visit-advice-group';
+        title.textContent=bilingual(group.title);
+        for (const tip of group.tips) {
+          const item=document.createElement('li');
+          item.textContent=bilingual(tip);
+          list.append(item);
+        }
+        links.className='row visit-advice-sources';
+        links.append(...group.sources.map(link=>visitLink(...link)));
+        section.append(title,list,links);
+        details.append(section);
+      }
+      return details;
+    }
+
     function visitPlace(id,embedded=false) {
       const site=travelPlaces[id];
       const article=document.createElement('article');
@@ -561,6 +638,7 @@
         });
         actions.append(button);
       }
+      article.append(visitAccessCard(id));
       if (travelPhotos[id]) article.append(travelPhoto(travelPhotos[id]));
       article.append(body,details,actions);
       const links=document.createElement('div');
@@ -671,6 +749,13 @@
       byId('offline-state').textContent=offlineStatus?tr(offlineStatus):'';
       renderVisits();
       renderGlobal();
+      for (const id of ['visits-advice','circuit-advice']) {
+        const target=byId(id);
+        const wasOpen=target.firstElementChild?.open;
+        const card=visitAdviceCard();
+        card.open=Boolean(wasOpen);
+        target.replaceChildren(card);
+      }
       circuitMap.translate();
       renderGps();
       render();

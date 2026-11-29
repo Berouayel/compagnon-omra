@@ -229,8 +229,8 @@ const travelPlaces = {
     name:['teamLab Borderless, Al-Balad','تيم لاب بوردرلس في البلد'],
     map:'teamLab Borderless Jeddah, Culture Square, Historic Jeddah',
     story:['Installée à Culture Square, cette exposition d’art numérique propose des projections et des installations immersives. Elle constitue un complément contemporain à une visite de l’architecture et des ruelles anciennes d’Al-Balad.','يقع معرض الفن الرقمي في ساحة الثقافة، ويقدّم عروضًا ضوئية وتجارب غامرة. وهو محطة معاصرة تكمل زيارة عمارة البلد وأزقته القديمة.'],
-    visit:['Si vous choisissez cette activité avec les enfants, consultez la billetterie et les consignes de visite de l’exploitant. Vous pouvez la placer avant ou après la promenade dans Al-Balad.','إذا اخترتم هذا النشاط مع الأطفال، راجعوا التذاكر وتعليمات الزيارة على موقع المعرض. يمكن ترتيب المحطة قبل التجوّل في البلد أو بعده.'],
-    sources:[[['Billets et informations teamLab','تذاكر ومعلومات تيم لاب'],'https://www.teamlab.art/e/jeddah/']]
+    visit:['Pendant la fermeture du musée, Culture Square reste un repère pour terminer la promenade dans Al-Balad. Reconsultez l’annonce officielle à l’approche de votre voyage.','خلال إغلاق المتحف، تبقى ساحة الثقافة معلمًا لاختتام جولة البلد. راجعوا الإعلان الرسمي عند اقتراب موعد السفر.'],
+    sources:[[['Statut officiel de teamLab','الحالة الرسمية لتيم لاب'],'https://teamlab-jeddah.com/en']]
   },
   tayebat:{
     name:['Musée international Al-Tayebat','متحف مدينة الطيبات العالمية'],
@@ -353,7 +353,7 @@ const travelRoutes = {
   },
   jeddahOld:{
     title:['Al-Balad à pied depuis Bab Makkah','جولة البلد سيرًا من باب مكة'],
-    intro:['Laissez la voiture près du quartier historique. Traversez les ruelles et les sites patrimoniaux à pied jusqu’à Culture Square.','اتركوا السيارة قرب جدة التاريخية. وتجولوا في الأزقة والمعالم سيرًا حتى ساحة الثقافة.'],
+    intro:['Laissez la voiture près du quartier historique. Traversez les ruelles à pied jusqu’à Culture Square. Consultez la fiche teamLab pour vérifier sa réouverture.','اتركوا السيارة قرب جدة التاريخية. تجولوا في الأزقة سيرًا حتى ساحة الثقافة، وراجعوا بطاقة تيم لاب للتحقق من إعادة افتتاحه.'],
     mode:'walking',stops:['babMakkah','shafii','nassif','teamlab']
   },
   jeddahCoast:{
