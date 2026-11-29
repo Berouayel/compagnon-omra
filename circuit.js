@@ -192,6 +192,7 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       const size=priority||overview?32:27;
       const badge=document.createElement('span');
       badge.textContent=numeral(point.number);
+      badge.style.setProperty('--marker',point.color);
       const marker=L.marker(circuitPositions[id],{
         title:name,alt:name,zIndexOffset:priority?100:0,
         icon:L.divIcon({
@@ -199,7 +200,6 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
           html:badge,iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2]
         })
       }).addTo(markers);
-      marker.getElement().style.setProperty('--marker',point.color);
       marker.bindPopup(()=>placePopup(id));
       if (overview) marker.bindTooltip(bilingual(circuitOverview[id]),{permanent:true,direction:'bottom',offset:[0,size/2]});
     }
@@ -277,8 +277,8 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
     }).addTo(map);
     paths=L.layerGroup().addTo(map);
     markers=L.layerGroup().addTo(map);
-    map.on('zoomend',drawMarkers);
     drawRoutes();
+    map.on('zoomend',drawMarkers);
   }
 
   return {show,translate};

@@ -132,8 +132,8 @@
     .circuit-map-tabs button[aria-pressed="true"]{background:var(--pine);color:white;border-color:var(--pine)}
     .circuit-swatch{width:11px;height:11px;flex:none;border-radius:50%;background:var(--marker);border:1px solid #fff;box-shadow:0 0 0 1px #32483c50}
     #circuit-map{height:clamp(320px,49vh,460px);position:relative;z-index:0;background:#e8ede0;border-block:1px solid var(--edge);font-family:inherit}
-    .circuit-pin{background:var(--marker);border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #132f2e75;color:white;font-weight:800;font-size:13px;display:grid;place-items:center}
-    .circuit-pin.priority{box-shadow:0 0 0 2px var(--marker),0 2px 8px #132f2e80}
+    .circuit-pin>span{width:100%;height:100%;background:var(--marker);border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #132f2e75;color:white;font-weight:800;font-size:13px;display:grid;place-items:center}
+    .circuit-pin.priority>span{box-shadow:0 0 0 2px var(--marker),0 2px 8px #132f2e80}
     .circuit-popup strong{display:block;color:var(--ink);margin:0 0 6px;font-size:1rem;line-height:1.22}
     .circuit-popup a{display:block;padding:3px 0;font-size:.88rem}
     .circuit-map-foot{padding:10px 14px 13px}
@@ -274,7 +274,7 @@
   <script src="./content.js?v=6"></script>
   <script src="./travel.js?v=5"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script src="./circuit.js?v=6"></script>
+  <script src="./circuit.js?v=7"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
