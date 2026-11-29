@@ -37,6 +37,7 @@ const circuitPositions = {
   aquarium:[21.57229,39.10937],
   corniche:[21.59554,39.10554],
   rahma:[21.64871,39.10083],
+  jeddahAirport:[21.670232,39.150579],
   baylasun:[22.40200,39.08100],
   rabigh:[22.79736,38.94978],
   yanbu:[24.07899,38.05997]
@@ -49,17 +50,11 @@ const circuitStages = [
   {name:['Fairmont et Haram','فيرمونت والحرم'],color:'#276049'},
   {name:['Hira','حراء'],color:'#71509e'},
   {name:['Thawr','ثور'],color:'#3b4b82'},
-  {name:['Mina et Arafat','منى وعرفات'],color:'#8b3c69'}
+  {name:['Mina et Arafat','منى وعرفات'],color:'#8b3c69'},
+  {name:['Djeddah · Al-Balad','جدة · البلد'],color:'#136b73',traceCount:3},
+  {name:['Djeddah · Corniche et aéroport','جدة · الكورنيش والمطار'],color:'#346d5d',traceCount:2}
 ].map((stage,index)=>({...globalJourney[index],...stage}));
 circuitStages.push({
-  name:['Djeddah · Al-Balad','جدة · البلد'],color:'#136b73',traceCount:3,
-  stops:['hudaybiyyah','babMakkah','shafii','nassif','teamlab','islamicArts'],
-  routes:['makkahJeddah','jeddahOld','jeddahArts']
-},{
-  name:['Djeddah · Corniche','جدة · الكورنيش'],color:'#346d5d',
-  stops:travelRoutes.jeddahCoast.stops,
-  routes:['jeddahCoast']
-},{
   name:['Détours côtiers','محطات ساحلية إضافية'],color:'#69552a',
   stops:['baylasun','rabigh','yanbu'],
   routes:['jeddahYanbuMedina','jeddahRabighMedina']
@@ -69,7 +64,8 @@ const circuitOverview = {
   nabawi:['Médine','المدينة'],
   badrMartyrs:['Badr','بدر'],
   fairmont:['La Mecque','مكة'],
-  babMakkah:['Djeddah','جدة']
+  babMakkah:['Djeddah','جدة'],
+  jeddahAirport:['Aéroport JED','مطار جدة']
 };
 
 const circuitPriorities = new Set(['uhud','badrMartyrs','hiraCave','thawrCave']);
@@ -122,7 +118,7 @@ const travelSafety = {
 };
 
 function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace,
-  visitAccessCard,reviewCard,visitReviews,visitOnSite,addressCard,nearbyAddressButton,openAddresses}) {
+  visitAccessCard,arrivalCard,reviewCard,visitReviews,visitOnSite,addressCard,nearbyAddressButton,openAddresses}) {
   const tabs=byId('circuit-map-tabs');
   const mapElement=byId('circuit-map');
   const status=byId('circuit-map-status');
@@ -132,7 +128,9 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
   const addressPins=new Map();
   const points=new Map();
   for (const stage of circuitStages) {
-    for (const id of stage.stops) points.set(id,{number:points.size+1,color:stage.color});
+    for (const id of stage.stops) {
+      if (!points.has(id)) points.set(id,{number:points.size+1,color:stage.color});
+    }
   }
   // The hotel is the anchor for the Haram visit as well as the arrival point.
   points.get('fairmont').color=circuitStages[3].color;
@@ -142,6 +140,7 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
   let markers;
   let tilesUnavailable=false;
   let mapUnavailable=false;
+  let viaBadr=true;
 
   function renderSafety() {
     byId('travel-safety-intro').textContent=bilingual(travelSafety.intro);
@@ -169,11 +168,28 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       actions.replaceChildren(button);
       return;
     }
-    const ids=stage?.routes??['medinaBadrMakkah','makkahJeddah'];
-    actions.replaceChildren(...ids.map(id=>{
+    const ids=stage?.routes??['medinaBadrMakkah','makkahJeddah','jeddahAirport'];
+    const links=ids.map(id=>{
       const route=travelRoutes[id];
       return visitLink(route.title,directionsFor(route),true);
-    }));
+    });
+    if (!stage||stage.routes.includes('medinaMakkah')) {
+      const option=document.createElement('button');
+      option.type='button';
+      option.className='btn';
+      function updateOption() {
+        option.textContent=bilingual(viaBadr?['Afficher le trajet direct sur la carte','عرض المسار المباشر على الخريطة']:
+          ['Afficher le trajet via Badr sur la carte','عرض المسار عبر بدر على الخريطة']);
+      }
+      option.addEventListener('click',()=>{
+        viaBadr=!viaBadr;
+        updateOption();
+        if (map) drawRoutes();
+      });
+      updateOption();
+      links.unshift(option);
+    }
+    actions.replaceChildren(...links);
   }
 
   function renderStatus() {
@@ -202,7 +218,10 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       map.closePopup();
       openPlace(id);
     });
-    popup.append(title,reviewCard(id),visitReviews(id,true),visitAccessCard(id),visitOnSite(id),read);
+    popup.append(title,visitAccessCard(id));
+    const arrival=arrivalCard(id);
+    if (arrival) popup.append(arrival);
+    popup.append(reviewCard(id),visitReviews(id,true),visitOnSite(id),read);
     const nearby=nearbyAddressButton(id);
     if (nearby) popup.append(' ',nearby);
     return popup;
@@ -268,15 +287,17 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       drawMarkers();
       return;
     }
-    const ids=stage?stage.routes.slice(0,stage.traceCount??1):['medinaBadrMakkah','makkahJeddah'];
+    const ids=stage?stage.routes.slice(0,stage.traceCount??1):['medinaBadrMakkah','makkahJeddah','jeddahAirport'];
     const bounds=L.latLngBounds(stage?stage.stops.map(id=>circuitPositions[id]):Object.keys(circuitOverview).map(id=>circuitPositions[id]));
     for (const id of ids) {
-      const stops=travelRoutes[id].stops.map(stop=>circuitPositions[stop]);
-      L.polyline(stops,{
+      const variant=id==='medinaBadrMakkah'&&!viaBadr?'medinaMakkah':id;
+      const stops=travelRoutes[variant].stops.map(stop=>circuitPositions[stop]);
+      const trace=roadTraces[variant]?.points;
+      L.polyline(trace??stops,{
         color:stage?.color??(id==='makkahJeddah'?'#136b73':'#9a5313'),
-        weight:4,dashArray:'6 7',opacity:0.92,interactive:false
+        weight:4,dashArray:trace?undefined:'6 7',opacity:0.92,interactive:false
       }).addTo(paths);
-      for (const stop of stops) bounds.extend(stop);
+      for (const point of trace??stops) bounds.extend(point);
     }
     map.fitBounds(bounds,{padding:[31,31],maxZoom:17,animate:false});
     drawMarkers();
@@ -333,6 +354,7 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       return;
     }
     map=L.map(mapElement,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:19});
+    map.attributionControl.addAttribution('Tracés <a href="https://valhalla.openstreetmap.de/">Valhalla</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>');
     L.control.zoom({zoomInTitle:'Zoom avant / تكبير',zoomOutTitle:'Zoom arrière / تصغير'}).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

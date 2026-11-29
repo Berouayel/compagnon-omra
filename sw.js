@@ -1,22 +1,47 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const cacheName = prefix + 'v14';
-const offlineFiles = ['./', './content.js?v=13', './travel.js?v=10', './visits-access.js?v=11', './bons-plans.js?v=13', './reviews.js?v=14', './circuit.js?v=14', './vendor/leaflet.css', './vendor/leaflet.js', './manifest.webmanifest', './icon-192.png', './icon-512.png']
-  .map(path => {
-    const url = new URL(path,base);
-    return url.pathname + url.search;
-  });
+const version = 'v15';
+const cacheName = prefix + version;
+const previousCache = prefix + 'v14';
+const offlineFiles = [
+  './', './content.js?v=15', './travel.js?v=15', './visits-access.js?v=11',
+  './bons-plans.js?v=13', './reviews.js?v=14', './circuit.js?v=15', './road-traces.js?v=15',
+  './trip.js?v=15', './trip-ui.js?v=15', './offline.js?v=15',
+  './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
+  './manifest.webmanifest', './icon-192.png', './icon-512.png'
+].map(path=>new URL(path,base).href);
+const appAssets = new Set(offlineFiles);
+
+async function cacheGuide() {
+  const cache=await caches.open(cacheName);
+  await cache.addAll(offlineFiles.map(file=>new Request(file,{cache:'reload'})));
+}
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName)
-    .then(cache => cache.addAll(offlineFiles.map(path => new Request(new URL(path,base),{cache:'reload'}))))
-    .then(() => self.skipWaiting()));
+  event.waitUntil(cacheGuide().then(()=>self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key))))
+    .then(keys => Promise.all(keys.filter(key=>key.startsWith(prefix)&&key!==cacheName&&key!==previousCache)
+      .map(key=>caches.delete(key))))
     .then(() => self.clients.claim()));
+});
+
+self.addEventListener('message',event=>{
+  const {action,version:requested}=event.data??{};
+  const channel=event.ports[0];
+  if (!channel||requested!==version||!['check-guide','prepare-guide'].includes(action)) return;
+  event.waitUntil((async()=>{
+    const cache=await caches.open(cacheName);
+    let matches=await Promise.all(offlineFiles.map(file=>cache.match(file)));
+    if (action==='prepare-guide') {
+      const missing=offlineFiles.filter((_,index)=>!matches[index]);
+      await Promise.allSettled(missing.map(file=>cache.add(new Request(file,{cache:'reload'}))));
+      matches=await Promise.all(offlineFiles.map(file=>cache.match(file)));
+    }
+    channel.postMessage({version,cached:matches.filter(Boolean).length,total:offlineFiles.length});
+  })());
 });
 
 self.addEventListener('fetch', event => {
@@ -24,8 +49,15 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate' && [base.pathname, base.pathname + 'index.html'].includes(url.pathname)) {
-    event.respondWith(fetch(request).catch(() => caches.match(base.pathname)));
-  } else if (offlineFiles.includes(url.pathname + url.search)) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+    event.respondWith((async()=>{
+      try {
+        const response=await fetch(request);
+        if (response.ok) return response;
+      } catch {}
+      return await caches.match(base.href,{cacheName})??Response.error();
+    })());
+  } else if (appAssets.has(url.href)||url.pathname.startsWith(base.pathname)&&url.search&&/\.(js|css)$/.test(url.pathname)) {
+    event.respondWith((async()=>await caches.match(request,{cacheName})??
+      await caches.match(request,{cacheName:previousCache})??fetch(request))());
   }
 });

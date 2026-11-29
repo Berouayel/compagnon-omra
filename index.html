@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123b30">
-  <meta name="description" content="Suivez votre Omra depuis le Fairmont à La Mecque, avec le trajet à pied, le compte des rites et les invocations.">
+  <meta name="description" content="Préparez votre Omra de Médine à Djeddah via La Mecque. Circuit, accès, compteurs et invocations disponibles hors connexion.">
   <title>Rafik el omra</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Rafik el omra">
@@ -205,25 +205,81 @@
     @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits,.global{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:16px 0 20px}}
     @media(max-width:420px){.panels button{font-size:.84rem;padding-inline:9px}}
     @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{width:calc(100% - 18px)}}
+    .trip-dashboard{padding:clamp(15px,3vw,26px);margin-block-end:14px}
+    .trip-dashboard>p{color:var(--muted);max-width:70ch}
+    .trip-dashboard .row{row-gap:8px}
+    .trip-field{display:grid;gap:5px;flex:1 1 220px;min-width:0;font-weight:650}
+    .trip-field :is(input,select){font:inherit;width:100%;min-height:46px;padding:8px 10px;border:1px solid #96a89e;border-radius:9px;color:var(--ink);background:var(--white)}
+    .trip-field :is(input,select):focus-visible{outline:3px solid #af591d;outline-offset:2px}
+    .trip-next{margin-block:15px;padding:14px;border:1px solid var(--edge);border-radius:12px;background:var(--lime)}
+    .trip-next p,.trip-stop-list{margin:6px 0}
+    .trip-stop-list{padding-inline-start:1.36rem}
+    .trip-stop-list li{padding:5px 0}
+    .trip-stop-list a{font-weight:650}
+    .trip-budget{color:var(--muted)}
+    .trip-mini-plan{margin-block:12px;padding:12px;border:1px solid var(--edge);border-radius:12px}
+    .trip-mini-plan svg{width:100%;max-width:530px;display:block;margin-block:12px;background:#e8eee0;border-radius:9px}
+    #offline-plan-tabs .btn[aria-pressed="true"]{background:var(--pine);color:#fff}
+    .trip-mini-plan p{margin:6px 0;color:var(--muted);font-size:.86rem}
+    .trip-mini-legend{margin:0;padding-inline-start:1.5rem;display:flex;flex-wrap:wrap;gap:5px 23px;font-size:.87rem}
+    .trip-mini-legend li::marker{font-weight:800}
+    .trip-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;list-style:none;margin:10px 0;padding:0}
+    .trip-directory-list li{padding:6px;border:1px solid var(--edge);border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:7px}
+    .trip-directory-list a{padding:6px;overflow-wrap:anywhere;min-width:0}
+    .trip-entry-detail{margin-block-start:12px}
+    .favorite-toggle[aria-pressed="true"],#trip-favorites[aria-pressed="true"]{background:var(--lime);border-color:#7b9d85}
+    .trip-directory-list .favorite-toggle{min-width:44px;min-height:44px;padding:4px}
+    .arrival-facts{margin-block:8px;padding:10px;background:var(--lime);border-radius:8px;font-size:.9rem}
+    .arrival-facts p,.circuit-popup .arrival-facts p{margin-block:5px}
+    .trip-counters-alert{margin-block:8px}
   </style>
 </head>
 <body>
   <header><div class="wrap header-row">
-    <div><div class="overline">La Mecque · مكة المكرمة</div><h1 lang="fr" dir="ltr">Rafik el omra</h1><p>Du Fairmont au Haram, puis de la Kaaba à Marwa.</p></div>
+    <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 lang="fr" dir="ltr">Rafik el omra</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
     <div class="header-actions"><button class="btn" type="button" id="language-toggle" lang="ar">العربية</button><button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button></div>
   </div></header>
   <main class="wrap">
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
-        <button type="button" id="show-guide" aria-pressed="true">Mon parcours</button>
+        <button type="button" id="show-today" aria-pressed="true">Aujourd’hui</button>
+        <button type="button" id="show-guide" aria-pressed="false">Mon parcours</button>
         <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
         <button type="button" id="show-visits" aria-pressed="false">Visites</button>
         <button type="button" id="show-global" aria-pressed="false">Circuit global</button>
         <button type="button" id="show-addresses" aria-pressed="false">Bons plans</button>
+        <button type="button" id="show-explore" aria-pressed="false">Recherche et favoris</button>
       </nav>
       <span id="offline-state" role="status"></span>
     </div>
-    <section id="guide-panel" aria-label="Mon parcours">
+    <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
+      <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
+      <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
+      <div class="row">
+        <label class="trip-field"><span id="trip-start-label">Date d’arrivée à Médine (facultative)</span><input id="trip-start" type="date" lang="en-GB" dir="ltr"></label>
+        <label class="trip-field"><span id="trip-day-label">Étape du voyage</span><select id="trip-day"></select></label>
+      </div>
+      <div id="today-detail"></div>
+      <section class="trip-mini-plan" aria-labelledby="offline-plan-title">
+        <h3 id="offline-plan-title" tabindex="-1">Repères hors connexion</h3>
+        <div class="row" id="offline-plan-tabs"></div>
+        <div id="offline-plan"></div>
+        <p id="offline-package-info">Le guide peut conserver le circuit, les fiches, les douas et les compteurs sur cet appareil.</p>
+        <button class="btn" type="button" id="prepare-offline">Préparer mon voyage hors connexion</button>
+        <p id="offline-package-status" role="status"></p>
+      </section>
+    </section>
+    <section id="explore-panel" class="card trip-dashboard" aria-labelledby="explore-title" hidden>
+      <h2 id="explore-title" tabindex="-1">Recherche et favoris</h2>
+      <div class="row">
+        <label class="trip-field"><span id="trip-search-label">Chercher un lieu ou une adresse</span><input id="trip-search" type="search" placeholder="Hira, Fairmont, تمر" autocomplete="off"></label>
+        <button class="btn" type="button" id="trip-favorites" aria-pressed="false">Mes favoris</button>
+      </div>
+      <p id="trip-results-status" role="status"></p>
+      <div id="trip-entry-detail" class="trip-entry-detail" hidden></div>
+      <ul id="trip-results" class="trip-directory-list"></ul>
+    </section>
+    <section id="guide-panel" aria-label="Mon parcours" hidden>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
         <aside class="card" aria-label="Repères du parcours">
@@ -252,6 +308,7 @@
             <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah&amp;travelmode=walking&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Démarrer la marche dans Google Maps</a>
             <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Makkah+Clock+Royal+Tower%2C+A+Fairmont+Hotel&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">Voir le trajet depuis le Fairmont</a>
           </div>
+          <div id="guide-arrival"></div>
           <p class="note" id="stage-note"></p>
           <section class="counter" id="counter" aria-label="Compteur du rite" hidden>
             <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" dir="ltr" aria-live="polite">0 / 7</output></div>
@@ -261,6 +318,7 @@
           </section>
           <section class="inline-duas" id="stage-duas" aria-label="Invocations de cette étape"></section>
           <div class="step-controls"><button class="btn" type="button" id="previous">Précédent</button><button class="btn primary" type="button" id="next">Étape suivante</button></div>
+          <p id="completion-status" class="trip-counters-alert" role="status" hidden></p>
         </article>
       </div>
     </section>
@@ -297,8 +355,8 @@
       <details class="address-buying"><summary id="buying-title">Vérifier le prix avant d’acheter</summary><ul id="buying-tips"></ul></details>
     </section>
     <section id="global-panel" class="card global" aria-labelledby="global-title" hidden>
-      <h2 id="global-title">De Médine à La Mecque par Badr</h2>
-      <p>Sept étapes depuis Médine, avec quatre visites prioritaires. Retrouvez Uhud, Badr et les grottes de Hira et de Thawr. Touchez un repère pour afficher les billets, les conditions d’accès et les avis du lieu directement sur la carte.</p>
+      <h2 id="global-title">De Médine à Djeddah via La Mecque</h2>
+      <p>Suivez le circuit depuis Médine, via Badr et le Fairmont, jusqu’à Al-Balad, la corniche et l’aéroport. Touchez un repère pour voir les accès, les billets et les avis.</p>
       <section class="circuit-map-card" aria-labelledby="circuit-map-title">
         <div class="circuit-map-head">
           <h3 id="circuit-map-title">Carte du circuit</h3>
@@ -306,9 +364,10 @@
         </div>
         <div id="circuit-map" dir="ltr" aria-label="Carte interactive du circuit"></div>
         <div class="circuit-map-foot">
-          <p id="circuit-map-help">Les pointillés relient les étapes dans l’ordre proposé. Ouvrez Google Maps pour suivre les routes et les accès à pied.</p>
+          <p id="circuit-map-help">Traits pleins · aperçus routiers de Valhalla et OpenStreetMap. Pointillés · ordre des étapes. Ouvrez Google Maps pour suivre l’itinéraire du jour.</p>
           <p id="circuit-map-status" role="status" hidden></p>
           <div class="row circuit-map-actions" id="circuit-map-actions"></div>
+          <button class="btn" type="button" id="circuit-offline-plan">Voir les repères hors connexion</button>
         </div>
       </section>
       <div id="circuit-advice"></div>
@@ -334,13 +393,18 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=13"></script>
-  <script src="./travel.js?v=10"></script>
+  <script src="./content.js?v=15"></script>
+  <script src="./travel.js?v=15"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
   <script src="./reviews.js?v=14"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script src="./circuit.js?v=14"></script>
+  <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
+  <script src="./road-traces.js?v=15"></script>
+  <script src="./circuit.js?v=15"></script>
+  <script src="./trip.js?v=15"></script>
+  <script src="./trip-ui.js?v=15"></script>
+  <script src="./offline.js?v=15"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -467,7 +531,6 @@
     let gpsActive = false;
     let gpsGeneration = 0;
     let gpsStatus = 'gpsIdle';
-    let offlineStatus = '';
     let lang = 'fr';
     let visitCity = travelSections[0].id;
     let visitRoute = travelSections[0].routes[0];
@@ -532,13 +595,40 @@
       return details;
     }
 
-    const panels = ['guide','duas','visits','global','addresses'];
-    function setPanel(panel) {
+    const panelHashes = {today:'#aujourdhui',guide:'#omra',duas:'#douas',visits:'#visites',global:'#circuit',
+      addresses:'#bons-plans',explore:'#recherche'};
+    const panels = Object.keys(panelHashes);
+    let activePanel;
+    function setPanel(panel,hash=panelHashes[panel]) {
+      if (activePanel==='guide'&&panel!=='guide'&&gpsActive) {
+        stopGps();
+        renderDiagram();
+      }
+      activePanel=panel;
       for (const name of panels) {
         byId(name+'-panel').hidden = name!==panel;
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
       }
+      if (hash&&location.hash!==hash) history.pushState(null,'',hash);
       if (panel==='global') circuitMap.show();
+    }
+
+    function openTripEntry(id,focus=true) {
+      if (!tripDirectoryById.has(id)) return;
+      setPanel('explore',tripUI.entryHash(id));
+      tripUI.showEntry(id,focus);
+    }
+
+    function restoreLocation() {
+      const id=location.hash.match(/^#(?:lieu|adresse)\/([\w-]+)$/)?.[1];
+      if (id&&tripDirectoryById.has(id)) {
+        setPanel('explore',null);
+        tripUI.showEntry(id);
+        return;
+      }
+      const panel=panels.find(key=>panelHashes[key]===location.hash)??'today';
+      if (panel==='explore') tripUI.showEntry(null);
+      setPanel(panel,null);
     }
 
     let addressCity='medina';
@@ -572,6 +662,10 @@
       if (address.placeId) args.set('query_place_id',address.placeId);
       actions.append(visitLink(['Google Maps · lieu et avis','خرائط Google · الموقع والتقييمات'],
         'https://www.google.com/maps/search/?'+args,true));
+      if (verifiedBranches[address.id]) {
+        actions.append(visitLink(['Repère de la succursale officielle','موقع الفرع الرسمي'],
+          'https://www.google.com/maps?q='+encodeURIComponent(verifiedBranches[address.id])));
+      }
       if (!onMap) {
         const pin=document.createElement('button');
         pin.className='btn';
@@ -589,7 +683,7 @@
         ['Tripadvisor · avis du quartier','تريب أدفايزر · آراء عن الحي']:
         ['Avis Tripadvisor','آراء تريب أدفايزر'],address.reviews));
       actions.append(visitLink(['Source de l’adresse','مصدر العنوان'],address.source));
-      card.append(title,tags,what,tip,reviewCard(address.id),actions);
+      card.append(title,tags,what,tip,reviewCard(address.id),actions,tripUI.entryActions(address.id));
       return card;
     }
 
@@ -723,13 +817,51 @@
         badges.append(badge);
       }
       note.textContent=bilingual(access.note);
-      block.append(heading,badges,note);
+      const date=document.createElement('p');
+      date.className='review-meta';
+      date.textContent=bilingual(['Billets et conditions · relevé du 29 novembre 2026',
+        'التذاكر وشروط الدخول · مراجعة 29 نوفمبر 2026']);
+      block.append(heading,badges,note,date);
+      const hours=tripHours[id];
+      if (hours) {
+        const schedule=document.createElement('p');
+        const checked=document.createElement('p');
+        schedule.textContent=bilingual(hours[0]);
+        checked.className='review-meta';
+        checked.append(bilingual(['Horaires vérifiés le 29 novembre 2026. ','مراجعة الأوقات في 29 نوفمبر 2026. ']),
+          visitLink(['Horaires officiels','الأوقات الرسمية'],hours[1]));
+        block.append(schedule,checked);
+      }
       if (access.links.length) {
         const links=document.createElement('div');
         links.className='row visit-access-links';
         links.append(...access.links.map(link=>visitLink(...link)));
         block.append(links);
       }
+      return block;
+    }
+
+    function arrivalCard(id) {
+      const key={kingGate:'haram',hira:'hiraCave',thawr:'thawrCave'}[id]??id;
+      const guide=arrivalGuides[key];
+      if (!guide) return null;
+      const block=document.createElement('div');
+      const title=document.createElement('strong');
+      const arrival=document.createElement('p');
+      const walk=document.createElement('p');
+      const links=document.createElement('div');
+      block.className='arrival-facts';
+      links.className='row';
+      title.textContent=bilingual(['Dépose et début de marche','نقطة النزول وبداية المشي']);
+      arrival.textContent=bilingual(guide.arrival);
+      walk.textContent=bilingual(guide.walk);
+      if (guide.query) {
+        const query=new URLSearchParams({api:'1',query:guide.query,hl:lang});
+        links.append(visitLink(['Ouvrir le point d’accès','فتح نقطة الوصول'],'https://www.google.com/maps/search/?'+query));
+      }
+      if (guide.map) links.append(visitLink(guide.map,bilingual(shrineMap)));
+      if (guide.source) links.append(visitLink(...guide.source));
+      block.append(title,arrival,walk,links);
       return block;
     }
 
@@ -913,11 +1045,13 @@
         actions.append(button);
       }
       article.append(visitAccessCard(id));
+      const arrival=arrivalCard(id);
+      if (arrival) article.append(arrival);
       article.append(reviewCard(id));
       article.append(visitReviews(id));
       if (visitsOnSite[id]) article.append(visitOnSite(id));
       if (travelPhotos[id]) article.append(travelPhoto(travelPhotos[id]));
-      article.append(body,details,actions);
+      article.append(body,details,actions,tripUI.entryActions(id));
       const links=document.createElement('div');
       links.className='row visit-sources';
       for (const [label,url] of site.sources) links.append(visitLink(label,url));
@@ -1023,10 +1157,11 @@
         label.textContent=stageAt(index).label;
       });
       byId('all-duas').replaceChildren(...Object.keys(duas).map(duaCard));
-      byId('offline-state').textContent=offlineStatus?tr(offlineStatus):'';
       renderVisits();
       renderGlobal();
       renderAddresses();
+      tripUI.render();
+      offlinePackage.render();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
@@ -1071,12 +1206,18 @@
       byId('gps-panel').hidden = !stage.outside;
       byId('ihram-reminder').hidden = !stage.outside;
       byId('walking-links').hidden = !stage.outside;
+      const access=stage.outside?arrivalCard(stage.active==='hotel'?'fairmont':'haram'):null;
+      byId('guide-arrival').replaceChildren(...(access?[access]:[]));
       byId('counter').hidden = !stage.count;
       byId('stage-duas').replaceChildren(...stage.prayers.map(duaCard));
       byId('previous').disabled = state.stage === 0;
       const atEnd=state.stage === stages.length-1;
       byId('next').disabled = atEnd && state.done;
       byId('next').textContent = tr(atEnd?(state.done?'done':'finish'):'next');
+      const completion=byId('completion-status');
+      completion.hidden=!atEnd||state.done||countsComplete();
+      completion.textContent=bilingual(['Compteurs incomplets sur cet appareil. Vérifiez-les avant de marquer la Omra terminée.',
+        'العدّادات غير مكتملة على هذا الجهاز. تحقّق منها قبل تسجيل انتهاء العمرة.']);
       updateCounter();
       renderDiagram();
     }
@@ -1103,10 +1244,17 @@
     function changeCount(delta) {
       const rite = stages[state.stage].count;
       if (!rite) return;
-      state[rite] = Math.max(0,Math.min(7,state[rite]+delta));
+      const nextCount=Math.max(0,Math.min(7,state[rite]+delta));
+      if (nextCount===state[rite]) return;
+      state[rite]=nextCount;
+      state.done=false;
       save();
       updateCounter();
       renderDiagram();
+    }
+
+    function countsComplete() {
+      return state.tawaf===7&&state.sai===7;
     }
 
     function svg(tag,attrs={},label) {
@@ -1233,31 +1381,34 @@
       },{enableHighAccuracy:true,timeout:16000,maximumAge:4000});
     }
 
+    const tripUI=createTripUI({
+      byId,bilingual,numeral,visitLink,directionsFor,visitPlace,addressCard,openEntry:openTripEntry,
+      openGuide:()=>{setPanel('guide');byId('show-guide').focus();}
+    });
     const circuitMap=createCircuitMap({
       byId,bilingual,numeral,visitLink,directionsFor,
-      visitAccessCard,reviewCard,visitReviews,visitOnSite,
+      visitAccessCard,arrivalCard,reviewCard,visitReviews,visitOnSite,
       addressCard,nearbyAddressButton,openAddresses,
-      openPlace:id=>{
-        const stop=byId('trip-stop-'+id);
-        if (stop) {
-          stop.open=true;
-          stop.scrollIntoView({block:'start'});
-          stop.querySelector('summary').focus({preventScroll:true});
-        } else {
-          const hasPlace=route=>travelRoutes[route].stops.includes(id);
-          const city=travelSections.find(section=>section.places?.includes(id)) ??
-            travelSections.find(section=>section.routes.some(hasPlace));
-          visitCity=city.id;
-          visitRoute=city.routes.find(hasPlace)??city.routes[0];
-          renderVisits();
-          setPanel('visits');
-          const card=byId('place-'+id);
-          card.focus({preventScroll:true});
-          card.scrollIntoView({block:'start'});
-        }
+      openPlace:openTripEntry
+    });
+    for (const panel of panels) byId('show-'+panel).addEventListener('click',()=>{
+      if (panel==='explore') tripUI.showEntry(null);
+      setPanel(panel);
+    });
+    window.addEventListener('popstate',restoreLocation);
+    window.addEventListener('hashchange',restoreLocation);
+    byId('circuit-offline-plan').addEventListener('click',()=>{
+      setPanel('today');
+      const heading=byId('offline-plan-title');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    });
+    document.addEventListener('visibilitychange',()=>{
+      if (document.hidden&&gpsActive) {
+        stopGps();
+        renderDiagram();
       }
     });
-    for (const panel of panels) byId('show-'+panel).addEventListener('click',()=>setPanel(panel));
     byId('language-toggle').addEventListener('click',()=>{
       lang=lang==='ar'?'fr':'ar';
       try { localStorage.setItem(languageKey,lang); } catch {}
@@ -1265,8 +1416,17 @@
     });
     byId('previous').addEventListener('click',()=>selectStage(state.stage-1,true));
     byId('next').addEventListener('click',()=>{
-      if (state.stage<stages.length-1) selectStage(state.stage+1,true);
-      else { state.done=true; save(); render(); }
+      if (state.stage<stages.length-1) {
+        selectStage(state.stage+1,true);
+        return;
+      }
+      if (!countsComplete()&&!confirm(bilingual([
+        'Les compteurs sont incomplets. Si vous avez terminé les rites et compté ailleurs, validez pour marquer votre parcours terminé.',
+        'العدّادات غير مكتملة. إذا أتممت المناسك وعددت الأشواط بطريقة أخرى، أكّد تسجيل انتهاء المسار.'
+      ]))) return;
+      state.done=true;
+      save();
+      render();
     });
     byId('count-plus').addEventListener('click',()=>changeCount(1));
     byId('count-minus').addEventListener('click',()=>changeCount(-1));
@@ -1290,15 +1450,10 @@
       byId('install').hidden=true;
     });
     window.addEventListener('appinstalled',()=>{byId('install').hidden=true;});
-    if ('serviceWorker' in navigator && location.protocol==='https:') {
-      navigator.serviceWorker.register('./sw.js')
-        .then(()=>navigator.serviceWorker.ready)
-        .then(()=>{offlineStatus='offlineReady';byId('offline-state').textContent=tr(offlineStatus);})
-        .catch(()=>{offlineStatus='offlineUnavailable';byId('offline-state').textContent=tr(offlineStatus);});
-    }
+    const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     applyLanguage();
-    if (location.hash==='#circuit') setPanel('global');
-    if (location.hash==='#bons-plans') setPanel('addresses');
+    restoreLocation();
+    offlinePackage.start();
   </script>
 </body>
 </html>

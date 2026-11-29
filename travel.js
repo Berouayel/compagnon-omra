@@ -450,6 +450,33 @@ const travelSections = [
     routes:['medinaMakkah','medinaBadrMakkah','jeddahMedina','jeddahRabighMedina','jeddahYanbuMedina','jeddahBadrMedina','makkahJeddah']}
 ];
 
+travelPlaces.jeddahAirport = {
+  name:['Aéroport de Djeddah (JED)','مطار الملك عبد العزيز الدولي (JED)'],
+  map:'King Abdulaziz International Airport, Jeddah',
+  story:['L’aéroport international King Abdulaziz est au nord de Djeddah. Vérifiez le terminal avec votre numéro de vol avant de choisir votre point d’arrivée.','يقع مطار الملك عبد العزيز الدولي شمال جدة. تحقّقوا من الصالة برقم الرحلة قبل اختيار نقطة الوصول.'],
+  visit:['Si vous rendez la voiture, ouvrez d’abord les instructions du loueur. Gardez une marge entre la restitution du véhicule et l’enregistrement du groupe.','إذا كنتم ستعيدون السيارة، فافتحوا تعليمات شركة التأجير أولًا. اتركوا وقتًا كافيًا بين تسليمها وتسجيل سفر المجموعة.'],
+  sources:[[['Aéroport de Djeddah · informations officielles','مطار جدة · المعلومات الرسمية'],'https://www.kaia.sa/en/FAQ']]
+};
+travelRoutes.jeddahAirport = {
+  title:['Corniche → aéroport de Djeddah','الكورنيش ← مطار جدة'],
+  intro:['Le lien mène à l’aéroport. Choisissez ensuite la dépose Départs de votre terminal ou l’adresse de restitution du loueur.','يقود الرابط إلى المطار. ثم اختاروا نقطة الإنزال عند مغادرة صالتكم أو عنوان إعادة السيارة.'],
+  mode:'driving',stops:['rahma','jeddahAirport']
+};
+globalJourney.push(
+  {
+    title:['La Mecque → Djeddah · Al-Balad','مكة إلى جدة · البلد'],
+    intro:['Depuis le Fairmont, choisissez le détour d’Al-Hudaybiyyah selon votre heure de départ. À Djeddah, déposez la voiture et découvrez Bab Makkah, la mosquée Al-Shafi’i et la maison Nassif à pied.','انطلقوا من فيرمونت وأضيفوا الحديبية حسب وقت المغادرة. في جدة اتركوا السيارة وتجولوا سيرًا بين باب مكة ومسجد الشافعي وبيت نصيف.'],
+    stops:['hudaybiyyah','babMakkah','shafii','nassif','teamlab','islamicArts'],routes:['makkahJeddah','jeddahOld','jeddahArts']
+  },{
+    title:['Djeddah · la corniche et le départ','جدة · الكورنيش والمغادرة'],
+    intro:['Si l’horaire le permet, choisissez une ou deux haltes parmi le musée, l’aquarium, le front de mer et la mosquée Al-Rahma. Gardez une marge pour rejoindre votre terminal.','إذا سمح الوقت، اختاروا محطة أو محطتين من المتحف والأكواريوم والواجهة البحرية ومسجد الرحمة. اتركوا وقتًا كافيًا للوصول إلى الصالة.'],
+    stops:['tayebat','aquarium','corniche','rahma','jeddahAirport'],routes:['jeddahCoast','jeddahAirport']
+  }
+);
+const jeddahVisits = travelSections.find(section=>section.id==='jeddah');
+jeddahVisits.routes.push('jeddahAirport');
+jeddahVisits.places.push('jeddahAirport');
+
 const travelPhotos = {
   nabawi:{
     file:'Outsideofmasjedolnabi3.JPG',

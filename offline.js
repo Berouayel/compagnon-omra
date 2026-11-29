@@ -1,0 +1,88 @@
+function createOfflinePackage({byId,bilingual,numeral}) {
+  const version='v15';
+  const worker=navigator.serviceWorker;
+  const button=byId('prepare-offline');
+  let status='idle';
+  let cached=0;
+  let total=0;
+  let inProgress=false;
+
+  const descriptions={
+    idle:['Vérifiez le téléchargement avant de partir.','تحقّقوا من اكتمال التنزيل قبل الانطلاق.'],
+    checking:['Vérification du guide téléchargé…','جارٍ التحقق من الدليل المحفوظ…'],
+    preparing:['Téléchargement des éléments manquants…','جارٍ تنزيل الملفات الناقصة…'],
+    incomplete:['Téléchargement incomplet. Rouvrez le guide avec Internet, puis réessayez.','التنزيل غير مكتمل. افتحوا الدليل مع الإنترنت وأعيدوا المحاولة.'],
+    unavailable:['Le stockage du guide est indisponible dans ce navigateur.','حفظ الدليل غير متاح في هذا المتصفح.']
+  };
+
+  function render() {
+    button.disabled=inProgress||status==='unavailable';
+    const ready=status==='ready';
+    byId('offline-state').textContent=ready?bilingual(['Guide prêt hors connexion','الدليل جاهز دون اتصال']):'';
+    const detail=byId('offline-package-status');
+    detail.textContent=ready?
+      numeral(cached)+' / '+numeral(total)+' · '+bilingual([
+        'Guide complet sur cet appareil. Les fonds de carte et les photos distantes se chargent avec Internet.',
+        'الدليل كامل على هذا الجهاز. تُحمّل خلفيات الخرائط والصور الخارجية عند الاتصال بالإنترنت.'
+      ]):bilingual(descriptions[status]);
+  }
+
+  function request(action) {
+    return new Promise((resolve,reject)=>{
+      const channel=new MessageChannel();
+      const timer=setTimeout(()=>{
+        channel.port1.close();
+        reject(Error('No offline status response'));
+      },10000);
+      channel.port1.onmessage=({data})=>{
+        clearTimeout(timer);
+        channel.port1.close();
+        if (data?.version===version&&Number.isInteger(data.total)&&data.total>0) resolve(data);
+        else reject(Error('Unexpected offline version'));
+      };
+      worker.controller.postMessage({action,version},[channel.port2]);
+    });
+  }
+
+  async function check(prepare=false) {
+    if (inProgress||!worker?.controller) return;
+    inProgress=true;
+    status=prepare?'preparing':'checking';
+    render();
+    try {
+      const response=await request(prepare?'prepare-guide':'check-guide');
+      cached=response.cached;
+      total=response.total;
+      status=cached===total?'ready':'incomplete';
+    } catch {
+      status='incomplete';
+    } finally {
+      inProgress=false;
+      render();
+    }
+  }
+
+  function start() {
+    if (!worker||!isSecureContext) {
+      status='unavailable';
+      render();
+      return;
+    }
+    worker.addEventListener('controllerchange',()=>check());
+    button.addEventListener('click',()=>{
+      if (worker.controller) check(true);
+      else {
+        status='incomplete';
+        render();
+      }
+    });
+    worker.register('./sw.js',{updateViaCache:'none'}).then(()=>{
+      if (worker.controller) check();
+    }).catch(()=>{
+      status='unavailable';
+      render();
+    });
+  }
+
+  return {render,start};
+}

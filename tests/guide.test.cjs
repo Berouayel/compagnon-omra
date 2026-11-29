@@ -1,0 +1,147 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+
+const root=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const html=read('index.html');
+const scripts=[...html.matchAll(/<script src="\.\/([^"?]+)[^"]*"><\/script>/g)]
+  .map(([,file])=>file).filter(file=>file!=='vendor/leaflet.js');
+const inline=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+
+class Element {
+  constructor(tag) {
+    this.tag=tag;
+    this.attrs={};
+    this.children=[];
+    this.dataset={};
+    this.events={};
+    this.style={setProperty(){}};
+    this.value='';
+    this.textContent='';
+  }
+  append(...children){this.children.push(...children);}
+  replaceChildren(...children){this.children=children;}
+  setAttribute(key,value){this.attrs[key]=value;}
+  getAttribute(key){return this.attrs[key]??null;}
+  removeAttribute(key){delete this.attrs[key];}
+  addEventListener(name,fn){this.events[name]=fn;}
+  click(){this.events.click?.({currentTarget:this,preventDefault(){}});}
+  focus(){}
+  scrollIntoView(){}
+}
+
+function guide(hash='') {
+  const ids=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([,id])=>[id,new Element()]));
+  const document={
+    documentElement:{},
+    querySelector:selector=>ids[selector.slice(1)]??new Element(),
+    querySelectorAll:()=>[],
+    createElement:tag=>new Element(tag),
+    createElementNS:(_,tag)=>new Element(tag),
+    getElementById:id=>ids[id],
+    addEventListener(){}
+  };
+  const start='https://berouayel.github.io/compagnon-omra/'+hash;
+  const location=new URL(start);
+  const storage=new Map([['compagnon-omra-v1','{"stage":0,"tawaf":3,"sai":0,"done":false}']]);
+  let clearCount=0,confirmations=0;
+  const context=vm.createContext({
+    document,window:{addEventListener(){}},location,history:{pushState:(_state,_title,next)=>{location.hash=next;}},
+    navigator:{geolocation:{watchPosition:()=>1,clearWatch:()=>clearCount++}},isSecureContext:true,
+    localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
+    confirm:()=>{confirmations++;return false;},URL,URLSearchParams
+  });
+  const run=code=>vm.runInContext(code,context);
+  scripts.forEach(file=>vm.runInContext(read(file),context,{filename:file}));
+  run(inline);
+  return {ids,run,location,storage,document,cleared:()=>clearCount,confirmed:()=>confirmations};
+}
+
+test('le catalogue, les liens directs, la recherche et les favoris bilingues',()=>{
+  const {ids,run,document,location,storage}=guide('#lieu/hiraCave');
+  assert.equal(ids['explore-panel'].hidden,false);
+  assert.equal(ids['trip-entry-detail'].children[0].id,'selected-hiraCave');
+  assert.equal(run('tripDirectory.length'),66);
+  assert.equal(run('searchTripDirectory("Fermnt")[0]?.id'),'fairmont');
+  assert.equal(run('searchTripDirectory("غَار حِرَاء")[0]?.id'),'hiraCave');
+  run('tripUI.entryActions("hiraCave").children[0].click()');
+  assert.deepEqual(JSON.parse(storage.get('compagnon-omra-travel-v1')).favorites,['hiraCave']);
+  ids['language-toggle'].click();
+  assert.equal(document.documentElement.dir,'rtl');
+  assert.equal(run('numeral(66)'),'66');
+  assert.equal(location.hash,'#lieu/hiraCave');
+});
+
+test('Djeddah clôt le circuit et les trajets Google Maps sont compatibles sur mobile',()=>{
+  const {ids,run,location}=guide();
+  assert.equal(ids['today-panel'].hidden,false);
+  assert.equal(run('globalJourney.at(-1).stops.at(-1)'),'jeddahAirport');
+  assert.ok(run('tripDays.every(day=>day.stops.every(id=>tripDirectoryById.has(id)))'));
+  assert.ok(run('Object.values(travelRoutes).every(route=>route.stops.length<=5)'));
+  ids['show-global'].click();
+  assert.equal(location.hash,'#circuit');
+  assert.equal(ids['global-panel'].hidden,false);
+  ids['circuit-offline-plan'].click();
+  assert.equal(location.hash,'#aujourdhui');
+});
+
+test('les compteurs précédents sont conservés, la fin incomplète est confirmée, et le GPS est arrêté',()=>{
+  const {ids,run,cleared,confirmed}=guide('#omra');
+  assert.equal(run('state.tawaf'),3);
+  ids['gps-toggle'].click();
+  ids['show-today'].click();
+  assert.equal(cleared(),1);
+  ids['show-guide'].click();
+  run('selectStage(stages.length-1)');
+  assert.equal(ids['completion-status'].hidden,false);
+  ids.next.click();
+  assert.equal(confirmed(),1);
+  assert.equal(run('state.done'),false);
+  run('state.tawaf=7; state.sai=7; render()');
+  ids.next.click();
+  assert.equal(confirmed(),1);
+  assert.equal(run('state.done'),true);
+});
+
+test('le service worker signale les fichiers manquants et complète le cache du guide',async()=>{
+  const origin='https://berouayel.github.io';
+  const site=origin+'/compagnon-omra/';
+  const handler={};
+  const cacheFiles=new Map();
+  const cache={
+    addAll:async requests=>{requests.forEach(request=>cacheFiles.set(request.url,'cached'));},
+    add:async request=>cacheFiles.set(request.url,'downloaded'),
+    match:async key=>cacheFiles.get(key)
+  };
+  vm.runInNewContext(read('sw.js'),{
+    URL,Request,Response,fetch:async()=>{throw Error('offline');},
+    caches:{open:async()=>cache,match:async key=>cache.match(key)},
+    self:{location:new URL('sw.js',site),addEventListener:(type,fn)=>{handler[type]=fn;},skipWaiting(){}}
+  });
+  let promise;
+  handler.install({waitUntil:work=>promise=work});
+  await promise;
+  for(const file of scripts) {
+    assert.ok([...cacheFiles.keys()].some(url=>new URL(url).pathname.endsWith('/'+file)),file);
+  }
+  const missing=site+'trip.js?v=15';
+  cacheFiles.delete(missing);
+  async function message(action){
+    let response;
+    handler.message({data:{action,version:'v15'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    await promise;
+    return response;
+  }
+  const initial=await message('check-guide');
+  assert.equal(initial.cached,initial.total-1);
+  const repaired=await message('prepare-guide');
+  assert.equal(repaired.cached,repaired.total);
+  assert.equal(cacheFiles.get(missing),'downloaded');
+  let response;
+  handler.fetch({request:{method:'GET',mode:'navigate',url:site},respondWith:work=>response=work});
+  assert.equal(await response,'cached');
+  handler.fetch({request:{method:'GET',url:'https://tile.openstreetmap.org/8/1/1.png'},respondWith:()=>assert.fail('External tile cached')});
+});

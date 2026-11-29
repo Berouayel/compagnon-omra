@@ -1,0 +1,63 @@
+const {test,expect}=require('@playwright/test');
+const AxeBuilder=require('@axe-core/playwright').default;
+
+const site='/compagnon-omra/';
+
+test('le circuit, les repères, la recherche bilingue et les favoris',async({page})=>{
+  await page.route('https://tile.openstreetmap.org/**',route=>route.abort());
+  await page.goto(site+'#circuit');
+  await expect(page.locator('#trip-list')).toContainText('Djeddah · la corniche et le départ');
+  await expect(page.locator('.leaflet-marker-icon').first()).toBeVisible();
+  await page.locator('.leaflet-marker-icon[title*="Badr"]').click();
+  await expect(page.locator('.leaflet-popup')).toContainText('Dépose et début de marche');
+  await page.locator('#show-explore').click();
+  await page.locator('#trip-search').fill('غار حراء');
+  await page.locator('#trip-results a').first().click();
+  await expect(page).toHaveURL(/#lieu\/hiraCave$/);
+  const card=page.locator('#trip-entry-detail');
+  await expect(card).toContainText('Le départ balisé');
+  await card.getByRole('button',{name:/Ajouter aux favoris/}).click();
+  await page.reload();
+  await expect(card.getByRole('button',{name:/Retirer des favoris/})).toBeVisible();
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(card).toContainText('غار حراء');
+  await expect(card.locator('.review-card')).toContainText('4.8/5');
+});
+
+test('les compteurs conservent leur valeur et demandent une confirmation',async({page})=>{
+  await page.goto(site+'#omra');
+  const steps=page.locator('#steps button');
+  await steps.nth(2).click();
+  await page.locator('#count-plus').click();
+  await page.reload();
+  await expect(page.locator('#count-value')).toHaveText('1 / 7');
+  await steps.last().click();
+  await expect(page.locator('#completion-status')).toBeVisible();
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.locator('#next').click();
+  await expect(page.locator('#next')).toBeEnabled();
+});
+
+test('le guide et le plan de repérage restent accessibles hors connexion',async({page,context,browserName})=>{
+  await page.goto(site);
+  await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
+  await page.locator('#prepare-offline').click();
+  await expect(page.locator('#offline-package-status')).toContainText('Guide complet');
+  test.skip(browserName==='webkit','Le mode avion est vérifié sur Chromium. Tester Safari sur l’appareil.');
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#today-title')).toBeVisible();
+  await page.getByRole('button',{name:'Fairmont–Haram',exact:true}).click();
+  await expect(page.locator('#offline-plan')).toContainText('Porte King Abdulaziz');
+  await page.locator('#show-duas').click();
+  await expect(page.locator('#duas-panel')).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('l’écran Aujourd’hui possède des commandes accessibles',async({page})=>{
+  await page.goto(site);
+  const result=await new AxeBuilder({page}).include('#today-panel')
+    .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});
