@@ -121,6 +121,13 @@
     .visit-access-links,.visit-advice-sources{font-size:.8rem}
     .visit-access-links{margin-top:8px}
     .place-reviews{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;font-size:.8rem}
+    .review-card{padding:10px 12px;margin-block:8px;border:1px solid var(--edge);border-radius:10px;background:var(--white);font-size:.88rem}
+    .review-heading{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+    .review-score{color:var(--pine);font-weight:800;font-variant-numeric:tabular-nums}
+    .review-card p,.circuit-popup .review-card p{margin:6px 0}
+    .review-card ul{margin:6px 0;padding-inline-start:18px}
+    .review-meta{color:var(--muted);font-size:.82em}
+    .circuit-popup .review-card{font-size:inherit}
     .place-on-site{margin:0 0 10px;font-size:.84rem}
     .place-on-site strong{display:block;margin-bottom:3px}
     .place-on-site p{margin:0 0 4px}
@@ -331,8 +338,9 @@
   <script src="./travel.js?v=10"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
+  <script src="./reviews.js?v=14"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script src="./circuit.js?v=13"></script>
+  <script src="./circuit.js?v=14"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -581,7 +589,7 @@
         ['Tripadvisor · avis du quartier','تريب أدفايزر · آراء عن الحي']:
         ['Avis Tripadvisor','آراء تريب أدفايزر'],address.reviews));
       actions.append(visitLink(['Source de l’adresse','مصدر العنوان'],address.source));
-      card.append(title,tags,what,tip,actions);
+      card.append(title,tags,what,tip,reviewCard(address.id),actions);
       return card;
     }
 
@@ -761,6 +769,86 @@
       return visitLink(['Voir sur Google Maps','الموقع على خرائط Google'],'https://www.google.com/maps/search/?'+args,button);
     }
 
+    function reviewScore(value) {
+      const score=document.createElement('bdi');
+      score.dir='ltr';
+      score.textContent=numeral(value)+'/5';
+      return score;
+    }
+
+    function reviewRatingLine([platform,value,url,count]) {
+      const name=reviewPlatforms[platform];
+      const rating=document.createElement('li');
+      const source=visitLink([name,name],url);
+      source.title=bilingual(['Source du relevé','مصدر التقييم'])+' · '+new URL(url).hostname.replace(/^www\./,'');
+      rating.append(source,' · ',reviewScore(value));
+      if (count!==undefined) {
+        const votes=document.createElement('bdi');
+        votes.textContent=(count<0?'≈ ':'')+numeral(Math.abs(count));
+        rating.append(' (',votes,bilingual([' avis',' تقييم']),')');
+      }
+      return rating;
+    }
+
+    function reviewCard(id) {
+      const review=getPlaceReviews(id)??{};
+      const ratings=review.ratings??[];
+      const count=ratings.length;
+      const block=document.createElement('div');
+      const heading=document.createElement('div');
+      const label=document.createElement('strong');
+      const caption=document.createElement('p');
+      block.className='review-card';
+      heading.className='review-heading';
+      label.textContent=bilingual(count>1?['Moyenne des plateformes','متوسط تقييمات المنصات']:
+        count===1?['Note des avis','تقييم الزوار']:['Avis des visiteurs','آراء الزوار']);
+      heading.append(label);
+      if (count) {
+        const score=reviewScore(averageReviewRating(ratings));
+        score.className='review-score';
+        heading.append(score);
+      }
+      block.append(heading);
+      if (review.scope) {
+        const scope=document.createElement('p');
+        scope.className='review-meta';
+        scope.textContent=bilingual(review.scope);
+        block.append(scope);
+      }
+      if (count) {
+        const list=document.createElement('ul');
+        list.append(...ratings.map(reviewRatingLine));
+        block.append(list);
+      } else {
+        const status=document.createElement('p');
+        status.textContent=bilingual(review.status??['Note propre à ce lieu à confirmer.','لم يتأكد تقييم خاص بهذا الموقع.']);
+        block.append(status);
+      }
+      if (review.summary) {
+        const summary=document.createElement('p');
+        summary.textContent=bilingual(review.summary);
+        block.append(summary);
+        if (review.summarySource) block.append(visitLink(['Lire les témoignages','قراءة الشهادات'],review.summarySource));
+      }
+      if (review.related) {
+        const scope=document.createElement('p');
+        const list=document.createElement('ul');
+        scope.className='review-meta';
+        scope.textContent=bilingual(review.relatedScope);
+        list.append(reviewRatingLine(review.related));
+        block.append(scope,list);
+      }
+      if (count || review.related) {
+        caption.className='review-meta';
+        caption.textContent=bilingual(count>1?
+          ['Relevé du 29 novembre 2026. Chaque plateforme compte autant dans la moyenne.',
+            'رُصدت التقييمات في 29 نوفمبر 2026. لكل منصة الوزن نفسه في المتوسط.']:
+          ['Relevé du 29 novembre 2026.','رُصد التقييم في 29 نوفمبر 2026.']);
+        block.append(caption);
+      }
+      return block;
+    }
+
     function visitReviews(id,showExactLocation=false) {
       const links=document.createElement('div');
       links.className='place-reviews';
@@ -825,6 +913,7 @@
         actions.append(button);
       }
       article.append(visitAccessCard(id));
+      article.append(reviewCard(id));
       article.append(visitReviews(id));
       if (visitsOnSite[id]) article.append(visitOnSite(id));
       if (travelPhotos[id]) article.append(travelPhoto(travelPhotos[id]));
@@ -1146,7 +1235,7 @@
 
     const circuitMap=createCircuitMap({
       byId,bilingual,numeral,visitLink,directionsFor,
-      visitAccessCard,visitReviews,visitOnSite,
+      visitAccessCard,reviewCard,visitReviews,visitOnSite,
       addressCard,nearbyAddressButton,openAddresses,
       openPlace:id=>{
         const stop=byId('trip-stop-'+id);
