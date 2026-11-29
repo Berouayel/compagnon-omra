@@ -62,43 +62,43 @@ const circuitPriorities = new Set(['uhud','badrMartyrs','hiraCave','thawrCave'])
 const travelSafety = {
   intro:[
     'Informations vérifiées jusqu’au 28 novembre 2026. Des incidents ont touché les abords de La Mecque, Djeddah et la région de Médine.',
-    'آخر مراجعة للمعلومات في ٢٨ نوفمبر ٢٠٢٦. سُجّلت حوادث في محيط مكة المكرمة وجدة ومنطقة المدينة المنورة.'
+    'آخر مراجعة للمعلومات في 28 نوفمبر 2026. سُجّلت حوادث في محيط مكة المكرمة وجدة ومنطقة المدينة المنورة.'
   ],
   events:[
-    {date:['23 novembre 2020','٢٣ نوفمبر ٢٠٢٠'],text:[
+    {date:['23 novembre 2020','23 نوفمبر 2020'],text:[
       'Une frappe a provoqué un incendie dans un dépôt de carburant à Djeddah, sans victime signalée.',
       'تسبّبت ضربة في حريق في مستودع للوقود بجدة دون تسجيل إصابات.'
     ],sources:[[['Ministère saoudien de l’Énergie','وزارة الطاقة السعودية'],'https://www.spa.gov.sa/2160811']]},
-    {date:['Mars 2022','مارس ٢٠٢٢'],text:[
+    {date:['Mars 2022','مارس 2022'],text:[
       'Une frappe a touché le dépôt d’Aramco à Djeddah et des drones ont également touché la raffinerie de Yanbu.',
       'أصابت ضربة مستودع أرامكو في جدة، وأصابت طائرات مسيّرة أيضًا مصفاة ينبع.'
     ],sources:[
       [['Reuters · Djeddah','رويترز · جدة'],'https://www.euronews.com/2022/03/26/yemen-security-saudi'],
       [['Reuters · Yanbu','رويترز · ينبع'],'https://www.yahoo.com/news/saudi-led-coalition-says-four-235220149.html']
     ]},
-    {date:['15 octobre et 5 novembre 2026','١٥ أكتوبر و٥ نوفمبر ٢٠٢٦'],text:[
+    {date:['15 octobre et 5 novembre 2026','15 أكتوبر و5 نوفمبر 2026'],text:[
       'La coalition a annoncé des interceptions de missiles dans la région de Médine ou en direction de celle-ci.',
       'أعلن التحالف اعتراض صواريخ في منطقة المدينة المنورة أو كانت متجهة نحوها.'
     ],sources:[
-      [['Communiqué du 15 octobre','بيان ١٥ أكتوبر'],'https://www.spa.gov.sa/ar/N2702090'],
-      [['Communiqué du 5 novembre','بيان ٥ نوفمبر'],'https://spa.gov.sa/N2718824']
+      [['Communiqué du 15 octobre','بيان 15 أكتوبر'],'https://www.spa.gov.sa/ar/N2702090'],
+      [['Communiqué du 5 novembre','بيان 5 نوفمبر'],'https://spa.gov.sa/N2718824']
     ]},
-    {date:['24 octobre 2026','٢٤ أكتوبر ٢٠٢٦'],text:[
+    {date:['24 octobre 2026','24 أكتوبر 2026'],text:[
       'Des fragments de missiles interceptés sont tombés au wadi Al-Mughammis près de La Mecque. Des débris sont aussi tombés à Djeddah, à Taïf et à Masturah, dans le secteur de Rabigh.',
       'سقطت أجزاء من صواريخ جرى اعتراضها في وادي المغمّس قرب مكة، وسقطت شظايا أيضًا في جدة والطائف ومستورة بمحافظة رابغ.'
     ],sources:[[['Défense civile saoudienne','الدفاع المدني السعودي'],'https://www.spa.gov.sa/ar/N2709290']]},
-    {date:['9 novembre 2026','٩ نوفمبر ٢٠٢٦'],text:[
+    {date:['9 novembre 2026','9 نوفمبر 2026'],text:[
       'Une attaque attribuée aux Houthis a provoqué un incendie limité sur l’oléoduc Est–Ouest dans la région de Médine. Les autorités n’ont signalé aucune victime.',
       'تسبّب هجوم نُسب إلى الحوثيين في حريق محدود في خط أنابيب شرق–غرب بمنطقة المدينة المنورة. ولم تُبلِغ السلطات عن إصابات أو وفيات.'
     ],sources:[[['Lettre saoudienne au Conseil de sécurité','رسالة سعودية إلى مجلس الأمن'],'https://digitallibrary.un.org/record/4132750']]},
-    {date:['25 novembre 2026','٢٥ نوفمبر ٢٠٢٦'],text:[
+    {date:['25 novembre 2026','25 نوفمبر 2026'],text:[
       'La coalition a annoncé avoir intercepté un drone près du port islamique de Djeddah. Elle n’a signalé aucun blessé civil dû aux débris.',
       'أعلن التحالف اعتراض طائرة مسيّرة قرب ميناء جدة الإسلامي، وأفاد بأن سقوط الشظايا لم يُصب أي مدني.'
     ],sources:[[['Communiqué de la coalition','بيان التحالف'],'https://spa.gov.sa/fr/w2736477']]}
   ],
   advice:[
     'Les sources consultées ne font état d’aucun impact direct confirmé sur le Haram ou la mosquée du Prophète. Le 20 novembre, France Diplomatie recommandait d’éviter les abords des ports de la mer Rouge. Le 25 novembre, la Belgique déconseillait les voyages non essentiels vers l’Arabie saoudite. Consultez les avis actualisés et vérifiez vos vols avant le départ.',
-    'لم تذكر المصادر التي راجعناها أي إصابة مباشرة مؤكّدة للمسجد الحرام أو المسجد النبوي. وفي ٢٠ نوفمبر أوصت الخارجية الفرنسية بتجنّب محيط موانئ البحر الأحمر. وفي ٢٥ نوفمبر نصحت بلجيكا بتجنّب السفر غير الضروري إلى السعودية. راجعوا أحدث الإرشادات وتحقّقوا من رحلاتكم قبل السفر.'
+    'لم تذكر المصادر التي راجعناها أي إصابة مباشرة مؤكّدة للمسجد الحرام أو المسجد النبوي. وفي 20 نوفمبر أوصت الخارجية الفرنسية بتجنّب محيط موانئ البحر الأحمر. وفي 25 نوفمبر نصحت بلجيكا بتجنّب السفر غير الضروري إلى السعودية. راجعوا أحدث الإرشادات وتحقّقوا من رحلاتكم قبل السفر.'
   ],
   sources:[
     [['Avis de France Diplomatie','إرشادات الخارجية الفرنسية'],'https://www.diplomatie.gouv.fr/fr/information-par-pays/arabie-saoudite/dernieres-minutes-et-alertes'],
