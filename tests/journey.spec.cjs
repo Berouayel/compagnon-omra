@@ -12,6 +12,8 @@ test('le circuit, les repères, la recherche bilingue et les favoris',async({pag
   await expect(page.getByRole('button',{name:'Afficher le trajet via Badr sur la carte'})).toBeVisible();
   await page.locator('.leaflet-marker-icon[title*="Badr"]').click();
   await expect(page.locator('.leaflet-popup')).toContainText('Dépose et début de marche');
+  await page.locator('.leaflet-popup .place-prayers > summary').click();
+  await expect(page.locator('.leaflet-popup .place-prayers')).toContainText('Salutation en visitant un cimetière');
   await page.locator('#show-explore').click();
   await page.locator('#trip-search').fill('غار حراء');
   await page.locator('#trip-results a').first().click();
@@ -53,6 +55,9 @@ test('le guide et le plan de repérage restent accessibles hors connexion',async
   await expect(page.locator('#offline-plan')).toContainText('Porte King Abdulaziz');
   await page.locator('#show-duas').click();
   await expect(page.locator('#duas-panel')).toBeVisible();
+  await page.locator('#place-prayer-picker').selectOption('thawrCave');
+  await expect(page.locator('#place-prayer-detail .arabic')).toContainText('لَا تَحْزَنْ');
+  await expect(page.locator('#place-prayer-detail a[href="https://quran.com/9:40"]')).toBeVisible();
   await context.setOffline(false);
 });
 

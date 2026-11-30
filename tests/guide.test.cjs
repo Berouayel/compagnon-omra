@@ -106,6 +106,23 @@ test('les compteurs précédents sont conservés, la fin incomplète est confirm
   assert.equal(run('state.done'),true);
 });
 
+test('les récitations des lieux pointent vers des sources et distinguent les moments du sa’i',()=>{
+  const {ids,run}=guide('#lieu/hiraCave');
+  assert.ok(run('Object.keys(placeDuaIndex).every(id=>Object.hasOwn(travelPlaces,id))'));
+  assert.ok(run('Object.values(placeDuaIndex).every(entry=>entry.items.every(key=>placeRecitations[key]||duas[key]))'));
+  assert.equal(run('placeDuaIndex.safa.items.join()'),'verse,dhikr');
+  assert.equal(run('placeDuaIndex.marwa.items.join()'),'dhikr');
+  assert.equal(run('placeDuaCard("aquarium")'),null);
+  const detail=ids['trip-entry-detail'].children[0].children;
+  const panel=detail.find(el=>el.className==='place-prayers');
+  const card=panel.children.find(el=>el.className==='dua');
+  assert.ok(card.children.some(el=>el.className==='arabic'&&el.textContent.startsWith('اقْرَأْ')));
+  assert.ok(card.children.some(el=>el.href==='https://quran.com/96:1-5'));
+  ids['language-toggle'].click();
+  assert.equal(ids['place-prayer-picker'].value,'haram');
+  assert.ok(run('!placeDuaCard("thawrCave").children.find(el=>el.className==="dua").children.some(el=>el.className==="pronunciation")'));
+});
+
 test('le service worker signale les fichiers manquants et complète le cache du guide',async()=>{
   const origin='https://berouayel.github.io';
   const site=origin+'/compagnon-omra/';
@@ -131,7 +148,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v15'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v16'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

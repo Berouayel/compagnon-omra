@@ -37,6 +37,8 @@ const arabicContent = {
     '#duas-panel .overline':'نصوص الأدعية ومواضعها',
     '#duas-panel h2':'الصلاة والأدعية',
     '#duas-panel > p':'يمكنك أن تدعو الله بما شئت أثناء الطواف والسعي.',
+    '#place-prayer-title':'الأدعية والآيات بحسب المكان',
+    '#place-prayer-label':'اختيار مكان',
     '#visits-panel h2':'الزيارات والمسارات',
     '#visits-panel > p':'اكتشفوا معالم المدينة ومكة وجدة. تبيّن بطاقة كل معلم التذكرة والحجز وما يلزم تحضيره.',
     '#route-picker-label':'اختيار مسار',

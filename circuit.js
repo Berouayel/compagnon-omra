@@ -118,7 +118,7 @@ const travelSafety = {
 };
 
 function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPlace,
-  visitAccessCard,arrivalCard,reviewCard,visitReviews,visitOnSite,addressCard,nearbyAddressButton,openAddresses}) {
+  visitAccessCard,arrivalCard,placeDuaCard,reviewCard,visitReviews,visitOnSite,addressCard,nearbyAddressButton,openAddresses}) {
   const tabs=byId('circuit-map-tabs');
   const mapElement=byId('circuit-map');
   const status=byId('circuit-map-status');
@@ -218,7 +218,10 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       map.closePopup();
       openPlace(id);
     });
-    popup.append(title,visitAccessCard(id));
+    popup.append(title);
+    const placePrayer=placeDuaCard(id,true);
+    if (placePrayer) popup.append(placePrayer);
+    popup.append(visitAccessCard(id));
     const arrival=arrivalCard(id);
     if (arrival) popup.append(arrival);
     popup.append(reviewCard(id),visitReviews(id,true),visitOnSite(id),read);

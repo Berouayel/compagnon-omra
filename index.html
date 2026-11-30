@@ -232,6 +232,14 @@
     .arrival-facts{margin-block:8px;padding:10px;background:var(--lime);border-radius:8px;font-size:.9rem}
     .arrival-facts p,.circuit-popup .arrival-facts p{margin-block:5px}
     .trip-counters-alert{margin-block:8px}
+    .place-prayers{margin-block:10px;padding:10px 12px;background:var(--lime);border:1px solid var(--edge);border-radius:10px;min-width:0}
+    .place-prayers>summary{font-weight:750;cursor:pointer}
+    .place-prayers>.dua{margin-block:7px}
+    .place-prayers .arabic{white-space:pre-line}
+    .recitation-type{font-size:.84rem;color:var(--muted);font-weight:650}
+    .place-prayer-picker{margin-block:14px}
+    .place-prayer-picker .trip-field{max-width:31rem}
+    .circuit-popup .place-prayers .arabic{font-size:1.13rem}
   </style>
 </head>
 <body>
@@ -325,6 +333,11 @@
     <section id="duas-panel" class="card prayers" hidden>
       <div class="overline">Arabe · prononciation · sens</div><h2>Prières et douas</h2>
       <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
+      <section class="place-prayer-picker" aria-labelledby="place-prayer-title">
+        <h3 id="place-prayer-title">Douas et versets par lieu</h3>
+        <label class="trip-field"><span id="place-prayer-label">Choisir un lieu</span><select id="place-prayer-picker"></select></label>
+        <div id="place-prayer-detail"></div>
+      </section>
       <div id="all-duas"></div>
     </section>
     <section id="visits-panel" class="card visits" hidden>
@@ -393,7 +406,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=15"></script>
+  <script src="./content.js?v=16"></script>
   <script src="./travel.js?v=15"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -401,10 +414,11 @@
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
   <script src="./road-traces.js?v=15"></script>
-  <script src="./circuit.js?v=15"></script>
+  <script src="./circuit.js?v=16"></script>
+  <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=15"></script>
   <script src="./trip-ui.js?v=15"></script>
-  <script src="./offline.js?v=15"></script>
+  <script src="./offline.js?v=16"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -569,14 +583,26 @@
       return {button,number,label};
     });
 
-    function duaCard(id) {
+    function duaCard(id,tag=false) {
       const original = duas[id];
-      const dua = lang==='ar' ? {...original,...arabicContent.duas[id],pronunciation:null,meaning:null} : original;
+      const text = lang==='ar' ? {...original,...arabicContent.duas[id],pronunciation:null,meaning:null} : original;
+      const dua={...text,sources:[[[original.source[0],text.ref??original.source[0]],original.source[1]]]};
+      if (tag) dua.kind=id==='prayer'?'rite':'narrated';
+      return renderDua(dua);
+    }
+
+    function renderDua(dua) {
       const details = document.createElement('details');
       details.className = 'dua';
       const summary = document.createElement('summary');
       summary.textContent = dua.title;
       details.append(summary);
+      if (dua.kind) {
+        const badge=document.createElement('p');
+        badge.className='recitation-type';
+        badge.textContent=bilingual(recitationTypes[dua.kind]);
+        details.append(badge);
+      }
       for (const key of ['context','arabic','pronunciation','meaning']) {
         if (!dua[key]) continue;
         const paragraph = document.createElement('p');
@@ -585,14 +611,60 @@
         if (key === 'arabic') { paragraph.dir = 'rtl'; paragraph.lang = 'ar'; }
         details.append(paragraph);
       }
-      const link = document.createElement('a');
-      link.className = 'source';
-      link.textContent = dua.ref ?? dua.source[0];
-      link.href = dua.source[1];
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      details.append(link);
+      for (const [label,url] of dua.sources) {
+        const link=visitLink(label,url);
+        link.className='source';
+        details.append(link,' ');
+      }
       return details;
+    }
+
+    function placeDuaCard(id,compact=false) {
+      const entry=placeDuaIndex[id];
+      if (!entry) return null;
+      const panel=document.createElement('details');
+      const summary=document.createElement('summary');
+      panel.className='place-prayers';
+      panel.open=!compact;
+      summary.textContent=bilingual(['À réciter ou à méditer ici','ما يُقرأ أو يُتدبّر هنا']);
+      panel.append(summary);
+      if (entry.context) {
+        const context=document.createElement('p');
+        context.textContent=bilingual(entry.context);
+        panel.append(context);
+      }
+      for (const [index,key] of entry.items.entries()) {
+        const recitation=placeRecitations[key];
+        const card=recitation?renderDua({
+          ...recitation,title:bilingual(recitation.title),
+          pronunciation:lang==='fr'?recitation.pronunciation:null,
+          meaning:lang==='fr'?recitation.meaning:null
+        }):duaCard(key,true);
+        card.open=index===0;
+        panel.append(card);
+      }
+      for (const [label,url] of entry.sources??[]) panel.append(visitLink(label,url),' ');
+      return panel;
+    }
+
+    let duaPlace='haram';
+    function renderPlaceDuaPicker() {
+      const picker=byId('place-prayer-picker');
+      picker.replaceChildren(...Object.keys(placeDuaIndex).map(id=>{
+        const option=document.createElement('option');
+        option.value=id;
+        option.textContent=bilingual(travelPlaces[id].name);
+        return option;
+      }));
+      picker.value=duaPlace;
+      renderPickedDuas();
+    }
+
+    function renderPickedDuas() {
+      const link=document.createElement('a');
+      link.href=tripUI.entryHash(duaPlace);
+      link.textContent=bilingual(['Ouvrir la fiche du lieu','فتح بطاقة المعلم']);
+      byId('place-prayer-detail').replaceChildren(placeDuaCard(duaPlace),link);
     }
 
     const panelHashes = {today:'#aujourdhui',guide:'#omra',duas:'#douas',visits:'#visites',global:'#circuit',
@@ -1047,6 +1119,8 @@
       article.append(visitAccessCard(id));
       const arrival=arrivalCard(id);
       if (arrival) article.append(arrival);
+      const placePrayer=placeDuaCard(id,embedded);
+      if (placePrayer) article.append(placePrayer);
       article.append(reviewCard(id));
       article.append(visitReviews(id));
       if (visitsOnSite[id]) article.append(visitOnSite(id));
@@ -1156,7 +1230,8 @@
         number.textContent=numeral(index+1);
         label.textContent=stageAt(index).label;
       });
-      byId('all-duas').replaceChildren(...Object.keys(duas).map(duaCard));
+      renderPlaceDuaPicker();
+      byId('all-duas').replaceChildren(...Object.keys(duas).map(id=>duaCard(id)));
       renderVisits();
       renderGlobal();
       renderAddresses();
@@ -1209,7 +1284,7 @@
       const access=stage.outside?arrivalCard(stage.active==='hotel'?'fairmont':'haram'):null;
       byId('guide-arrival').replaceChildren(...(access?[access]:[]));
       byId('counter').hidden = !stage.count;
-      byId('stage-duas').replaceChildren(...stage.prayers.map(duaCard));
+      byId('stage-duas').replaceChildren(...stage.prayers.map(id=>duaCard(id)));
       byId('previous').disabled = state.stage === 0;
       const atEnd=state.stage === stages.length-1;
       byId('next').disabled = atEnd && state.done;
@@ -1387,7 +1462,7 @@
     });
     const circuitMap=createCircuitMap({
       byId,bilingual,numeral,visitLink,directionsFor,
-      visitAccessCard,arrivalCard,reviewCard,visitReviews,visitOnSite,
+      visitAccessCard,arrivalCard,placeDuaCard,reviewCard,visitReviews,visitOnSite,
       addressCard,nearbyAddressButton,openAddresses,
       openPlace:openTripEntry
     });
@@ -1397,6 +1472,10 @@
     });
     window.addEventListener('popstate',restoreLocation);
     window.addEventListener('hashchange',restoreLocation);
+    byId('place-prayer-picker').addEventListener('change',event=>{
+      duaPlace=event.currentTarget.value;
+      renderPickedDuas();
+    });
     byId('circuit-offline-plan').addEventListener('click',()=>{
       setPanel('today');
       const heading=byId('offline-plan-title');

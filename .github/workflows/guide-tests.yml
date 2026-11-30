@@ -2,7 +2,7 @@ name: Tests du guide
 
 on:
   push:
-    branches: [main, rafik-v15-validation]
+    branches: [main, 'rafik-v*-validation']
   pull_request:
 
 permissions:
