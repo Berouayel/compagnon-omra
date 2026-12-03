@@ -256,6 +256,12 @@
     .weather-days small{color:var(--muted);justify-self:end;text-align:end}
     .weather-city summary{cursor:pointer;font-weight:650}
     #today-hub{display:grid;gap:14px;margin:16px 0}.day-box{border:1px solid var(--edge);padding:16px;border-radius:14px}.day-box h3,.day-box h4{margin:0 0 .5rem}.day-box p:empty{display:none}.day-box .btn{margin-block:4px}.day-box li{margin-block:.35rem}.day-box textarea{width:100%;font:inherit}.day-box [hidden]{display:none!important}#family-map{height:280px;position:relative;z-index:0;margin-block:10px}.city-brief{border-top:1px solid var(--edge);padding-block:12px}.city-brief details{margin-block:5px}.brief-item{padding:7px 0}.brief-item small{display:block}.day-box summary{cursor:pointer}
+    .stories-head{padding:clamp(16px,3vw,28px);margin-block-end:14px}
+    .stories-head h2,.stories-head>p{margin-top:0}.stories-head [aria-current="page"]{background:var(--pine);color:white}
+    #story-list h3{margin:1.5em 0 .4em}.story-row{border-bottom:1px solid var(--edge);padding:.7em 0}
+    .story-row summary{font-weight:650;cursor:pointer}.story-row>p{max-width:70ch}.story-path{font-weight:600}
+    .story-row blockquote{margin:1em 0;border-inline-start:3px solid var(--pine);padding-inline-start:1em;font-size:1.25em}
+    .story-sources{margin-block:1em}.story-row a{overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -273,7 +279,7 @@
       <nav class="panels" aria-label="Sections de l’application">
         <button type="button" id="show-today" aria-pressed="true">Aujourd’hui</button>
         <button type="button" id="show-weather" aria-pressed="false">Météo</button>
-        <button type="button" id="show-guide" aria-pressed="false">Mon parcours</button>
+        <button type="button" id="show-guide" aria-pressed="false">Mes parcours</button>
         <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
         <button type="button" id="show-visits" aria-pressed="false">Visites</button>
         <button type="button" id="show-global" aria-pressed="false">Circuit global</button>
@@ -355,7 +361,16 @@
         <a id="weather-official" href="https://www.ncm.gov.sa/en/weather/todays-weather" target="_blank" rel="noopener noreferrer">Bulletin officiel saoudien</a>
       </div>
     </section>
-    <section id="guide-panel" aria-label="Mon parcours" hidden>
+    <section id="guide-panel" aria-label="Mes parcours" hidden>
+      <section class="card stories-head">
+        <h2 id="stories-title">Mes parcours</h2>
+        <div class="row"><a class="btn" id="stories-tab" href="#mes-parcours">Les 10 récits de visite</a><a class="btn" id="rites-tab" href="#omra">Suivre ma Omra</a></div>
+      </section>
+      <div id="stories-view" class="card stories-head" hidden>
+        <p id="stories-intro">Choisissez un parcours pour lire son histoire en famille, le verset à méditer et les hadiths qui racontent la scène.</p>
+        <div id="story-list"></div>
+      </div>
+      <div id="rites-view">
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
         <aside class="card" aria-label="Repères du parcours">
@@ -396,6 +411,7 @@
           <div class="step-controls"><button class="btn" type="button" id="previous">Précédent</button><button class="btn primary" type="button" id="next">Étape suivante</button></div>
           <p id="completion-status" class="trip-counters-alert" role="status" hidden></p>
         </article>
+      </div>
       </div>
     </section>
     <section id="duas-panel" class="card prayers" hidden>
@@ -474,7 +490,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=17"></script>
+  <script src="./content.js?v=20"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -488,7 +504,8 @@
   <script src="./trip-ui.js?v=17"></script>
   <script src="./family.js?v=19"></script>
   <script src="./today-hub.js?v=19"></script>
-  <script src="./offline.js?v=19"></script>
+  <script src="./story-routes.js?v=20"></script>
+  <script src="./offline.js?v=20"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -743,11 +760,18 @@
     const panels = Object.keys(panelHashes);
     let activePanel;
     function setPanel(panel,hash=panelHashes[panel]) {
-      if (activePanel==='guide'&&panel!=='guide'&&gpsActive) {
+      const stories=panel==='guide'&&(hash??location.hash)==='#mes-parcours';
+      if (activePanel==='guide'&&(panel!=='guide'||stories)&&gpsActive) {
         stopGps();
         renderDiagram();
       }
       activePanel=panel;
+      if(panel==='guide'){
+        byId('stories-view').hidden=!stories;
+        byId('rites-view').hidden=stories;
+        byId('stories-tab').setAttribute('aria-current',stories?'page':'false');
+        byId('rites-tab').setAttribute('aria-current',stories?'false':'page');
+      }
       for (const name of panels) {
         byId(name+'-panel').hidden = name!==panel;
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
@@ -771,7 +795,7 @@
         tripUI.showEntry(id);
         return;
       }
-      const panel=panels.find(key=>panelHashes[key]===location.hash)??'today';
+      const panel=location.hash==='#mes-parcours'?'guide':panels.find(key=>panelHashes[key]===location.hash)??'today';
       if (panel==='explore') tripUI.showEntry(null);
       setPanel(panel,null);
     }
@@ -1316,6 +1340,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      renderStoryRoutes();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
@@ -1547,7 +1572,7 @@
     });
     for (const panel of panels) byId('show-'+panel).addEventListener('click',()=>{
       if (panel==='explore') tripUI.showEntry(null);
-      setPanel(panel);
+      setPanel(panel,panel==='guide'?'#mes-parcours':panelHashes[panel]);
     });
     window.addEventListener('popstate',restoreLocation);
     window.addEventListener('hashchange',restoreLocation);

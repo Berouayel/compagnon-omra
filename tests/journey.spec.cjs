@@ -3,6 +3,26 @@ const AxeBuilder=require('@axe-core/playwright').default;
 
 const site='/compagnon-omra/';
 
+test('Mes parcours conserve les récits ouverts en arabe et les anciens liens de la Omra',async({page})=>{
+  await page.goto(site+'#omra');
+  await expect(page.locator('#steps')).toBeVisible();
+  await page.getByRole('button',{name:'Mes parcours',exact:true}).click();
+  await expect(page).toHaveURL(/#mes-parcours$/);
+  await expect(page.locator('#story-list details')).toHaveCount(10);
+  await page.locator('#story-thawr summary').click();
+  await expect(page.locator('#story-thawr')).toContainText('trois nuits');
+  await expect(page.locator('#story-thawr a[href="https://sunnah.com/bukhari:3905"]')).toBeVisible();
+  await expect(page.locator('#story-thawr a[href="https://quran.com/9/40"]')).toBeVisible();
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('#story-thawr summary')).toContainText('9');
+  await expect(page.locator('#story-thawr blockquote')).toBeVisible();
+  await expect(page.locator('#show-guide')).toHaveText('مساراتي');
+  await page.locator('#rites-tab').click();
+  await expect(page.locator('#steps')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#story-thawr blockquote')).toBeVisible();
+});
+
 test('le circuit, les repères, la recherche bilingue et les favoris',async({page})=>{
   await page.route('https://tile.openstreetmap.org/**',route=>route.abort());
   await page.goto(site+'#circuit');
