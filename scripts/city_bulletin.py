@@ -181,7 +181,8 @@ def events(city,url):
             if getattr(self,"collect",False):self.scripts.append(data)
         def handle_endtag(self,tag):
             if tag=="script":self.collect=False
-    parser=Calendar();parser.scripts=[];parser.feed(get(url).decode("utf-8","replace"))
+    page=get(url).decode("utf-8","replace")
+    parser=Calendar();parser.scripts=[];parser.feed(page)
     def walk(obj):
         if isinstance(obj,list):
             for sub in obj:yield from walk(sub)
@@ -205,7 +206,32 @@ def events(city,url):
             if not isinstance(dest,str) or not dest.startswith("https://"):dest=url
             row=dict(city=city,kind="event",source="Details.sa",url=dest,title=str(item.get("name","")),start=start.isoformat(),end=end.isoformat())
             if row["title"] and useful(row):rows.append(row)
-    if not recognized:raise ValueError("no dated event feed")
+    if not recognized:
+        import html
+        hrefs=list(dict.fromkeys(html.unescape(h) for h in re.findall(r"""href=["']([^"'<>]*?/archives/events/[^"'<>]+)["']""",page)))
+        if not hrefs:raise ValueError("no dated event feed")
+        def from_detail(href):
+            uri=up.urljoin(url,href)
+            if up.urlparse(uri).hostname!="details.sa":return None
+            doc=get(uri).decode("utf-8","replace")
+            name=re.search(r"<h1\b[^>]*>(.*?)</h1>",doc,re.I|re.S)
+            cal=re.search(r"""href=["']([^"'<>]*calendar\.google\.com[^"'<>]*)["']""",doc)
+            if not (name and cal):return None
+            arg=up.parse_qs(up.urlparse(html.unescape(cal[1])).query)
+            dates=arg.get("dates",[""])[0].split("/")
+            if len(dates)!=2:return None
+            def when(v):
+                if v.endswith("Z"):return dt.datetime.strptime(v,"%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+                fmt="%Y%m%dT%H%M%S" if "T" in v else "%Y%m%d"
+                return dt.datetime.strptime(v,fmt).replace(tzinfo=SA)
+            try:start,end=map(when,dates)
+            except ValueError:return None
+            return dict(city=city,kind="event",source="Details.sa",url=uri,title=html.unescape(re.sub("<[^>]*>","",name[1])).strip(),start=start.isoformat(),end=end.isoformat())
+        with futures.ThreadPoolExecutor(max_workers=3) as workers:
+            for item in workers.map(from_detail,hrefs[:24]):
+                if item:recognized=True
+                if item and useful(item):rows.append(item)
+        if not recognized:raise ValueError("unavailable event dates")
     return rows
 
 def main():

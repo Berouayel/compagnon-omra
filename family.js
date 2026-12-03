@@ -59,9 +59,9 @@ function initFamily(ui) {
       if(Date.now()>=state.until){stop();return;}
       if(Date.now()-lastSent<12000)return;
       lastSent=Date.now();
-      const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,measured:new Date(pos.timestamp).toISOString(),expires:new Date(state.until).toISOString()};
+      const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,measured:new Date(Number.isFinite(pos.timestamp)&&pos.timestamp>0?pos.timestamp:Date.now()).toISOString(),expires:new Date(state.until).toISOString()};
       inFlight=inFlight.catch(()=>{}).then(async()=>{if(token===seq){await api('omra_positions','POST',data);await sync();}}).catch(error);
-    },e=>{if(e.code===1) stop();notice(['Position indisponible. Vérifiez l’autorisation de localisation.','تعذّر تحديد الموقع. تحقق من إذن الموقع.']);},{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
+    },e=>{if(e.code===1) stop();notice(e.code===1?['Autorisez la localisation dans les réglages de ce site.','اسمح بتحديد الموقع في إعدادات هذا الموقع.']:['En attente du signal GPS. Gardez l’application visible.','بانتظار إشارة الموقع. أبقِ التطبيق ظاهرًا.']);},{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
     draw();
   }
   async function join(){
