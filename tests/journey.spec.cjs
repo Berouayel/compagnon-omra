@@ -76,16 +76,21 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
     time:dateList,temperature_2m_min:dateList.map(()=>low),temperature_2m_max:dateList.map(()=>low+8),
     precipitation_probability_max:dateList.map(()=>10),wind_speed_10m_max:dateList.map(()=>15),weather_code:dateList.map(()=>2)
   }}));
-  let available=true;
-  await page.route('https://api.open-meteo.com/v1/forecast?**',route=>available?
-    route.fulfill({json:forecast,headers:{'access-control-allow-origin':'*'}}):route.abort());
+  await page.addInitScript(data=>{
+    const nativeFetch=window.fetch;
+    window.fetch=(input,options)=>{
+      if (!String(input).startsWith('https://api.open-meteo.com/v1/forecast?')) return nativeFetch(input,options);
+      if (sessionStorage.getItem('weather-fixture-unavailable')) return Promise.reject(new TypeError('Réseau indisponible'));
+      return Promise.resolve(new Response(JSON.stringify(data),{headers:{'content-type':'application/json'}}));
+    };
+  },forecast);
   await page.goto(site);
   await page.locator('#trip-start').fill(dateAt(21));
   await page.locator('#show-weather').click();
   await expect(page.locator('#weather-grid h3')).toHaveText(['Médine','La Mecque']);
   await expect(page.locator('#weather-grid').locator('bdi').first()).toHaveText('18° / 26°');
   await expect(page.locator('#weather-trip-date')).toContainText('au-delà');
-  available=false;
+  await page.evaluate(()=>sessionStorage.setItem('weather-fixture-unavailable','1'));
   await page.locator('#weather-refresh').click();
   await expect(page.locator('#weather-status')).toContainText('Dernières prévisions enregistrées');
   await page.locator('#language-toggle').click();
