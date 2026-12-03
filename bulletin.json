@@ -57,13 +57,14 @@
     {
       "city": "jeddah",
       "title": [
-        "Dans son point de 12 h 06, le NCM signalait une vigilance jaune pour vent à Djeddah le 3 décembre.",
-        "شمل تحديث الأرصاد عند 12:06 تنبيهًا أصفر لرياح نشطة في جدة يوم 3 ديسمبر."
+        "Vigilance jaune pour vent fort à Djeddah et Rabigh. L’avis indiquait des vents de 40 à 49 km/h et une mer agitée.",
+        "تنبيه أصفر لرياح نشطة في جدة ورابغ. ذكر التنبيه رياحًا من 40 إلى 49 كم/س وارتفاع الأمواج."
       ],
-      "published": "2026-12-03T12:06:00+03:00",
       "kind": "warning",
-      "url": "https://www.ncm.gov.sa/ar/region/makkah",
-      "source": "NCM"
+      "url": "https://www.ncm.gov.sa/ar/early-warning/87606",
+      "source": "NCM",
+      "start": "2026-12-03T09:00:00+03:00",
+      "end": "2026-12-03T18:00:00+03:00"
     },
     {
       "city": "jeddah",

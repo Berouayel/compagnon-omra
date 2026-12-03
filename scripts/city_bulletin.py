@@ -143,6 +143,34 @@ def weather(city,url):
         rows.append(dict(city=city,kind="weather",title=title,start=start.isoformat(),end=end.isoformat(),source="Open-Meteo",url="https://open-meteo.com/"))
     return rows
 
+def official_alerts(url):
+    # Read the public warning detail, including city names and exact local times.
+    import html
+    page=get(url).decode("utf-8","replace")
+    refs=set(re.findall(r"""(?:href=['"][^'"]*)?/ar/early-warning/(\d+)""",page))
+    if not refs:raise ValueError("no readable warning detail links")
+    pattern=r"(\d{2}/\d{2}/20\d{2})\s*[—–-]\s*\d{4}/\d{2}/\d{2}\s*[-–—]\s*(\d{2}:\d{2})"
+    def detail(ref):
+        uri=url+"/"+ref
+        raw=get(uri).decode("utf-8","replace")
+        rows=[]
+        for heading in re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>",raw,re.I|re.S):
+            text=html.unescape(re.sub("<[^>]+>"," ",heading))
+            text=" ".join(re.sub(r"[\u200e\u200f\u2066-\u2069]","",text).split())
+            parts=text.split("|")
+            if len(parts)<4 or "بداية التنبيه" not in text or "إلغاء" in text:continue
+            times=re.findall(pattern,text)
+            if len(times)!=2:continue
+            start,end=(dt.datetime.strptime(d+" "+h,"%d/%m/%Y %H:%M").replace(tzinfo=SA) for d,h in times)
+            for city in CITIES:
+                if re.search(ALIASES[city],parts[-1],re.I):
+                    rows.append(dict(city=city,kind="warning",start=start.isoformat(),end=end.isoformat(),title=parts[0].strip()+" · "+parts[-1].strip(),source="NCM",url=uri))
+        return rows
+    rows=[]
+    with futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for items in pool.map(detail,sorted(refs)):rows.extend(items)
+    return rows
+
 def events(city,url):
     from html.parser import HTMLParser
     class Calendar(HTMLParser):
@@ -193,6 +221,8 @@ def main():
         jobs.append((city+"-weather",en+" · Open-Meteo",url,weather,(city,url)))
     url="https://ncm.gov.sa/en/cap-alerts"
     jobs.append(("cap","NCM · CAP",url,cap,(url,)))
+    web="https://www.ncm.gov.sa/ar/early-warning"
+    jobs.append(("warnings-web","NCM · Avis par ville",web,official_alerts,(web,)))
     results=[];sources=[];cancel=set()
     with futures.ThreadPoolExecutor(max_workers=10) as pool:
         tasks={pool.submit(fn,*args):(key,name,uri) for key,name,uri,fn,args in jobs}
@@ -202,6 +232,7 @@ def main():
                 rows=task.result()
                 if key=="cap":rows,cancel=rows
                 results.extend(dict(item,feed=key) for item in rows)
+                print(key,len(rows),'entries',flush=True)
                 ok=True
             except Exception as exc:
                 print(key,type(exc).__name__,flush=True);ok=False

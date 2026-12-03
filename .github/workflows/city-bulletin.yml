@@ -4,7 +4,7 @@ on:
     - cron: '13,43 * * * *'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'rafik-v*-validation']
     paths: ['scripts/city_bulletin.py', 'bulletin.json', '.github/workflows/city-bulletin.yml']
 concurrency:
   group: rafik-city-bulletin
@@ -24,6 +24,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/rafik-bulletin"
           cp bulletin-output.json "$RUNNER_TEMP/rafik-bulletin/bulletin.json"
       - name: Publish bulletin data
+        if: github.ref == 'refs/heads/main'
         run: |
           cd "$RUNNER_TEMP/rafik-bulletin"
           git init -q -b rafik-bulletin
