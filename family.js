@@ -59,7 +59,11 @@ function initFamily(ui) {
       if(Date.now()>=state.until){stop();return;}
       if(Date.now()-lastSent<12000)return;
       lastSent=Date.now();
-      const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,measured:new Date(Number.isFinite(pos.timestamp)&&pos.timestamp>0?pos.timestamp:Date.now()).toISOString(),expires:new Date(state.until).toISOString()};
+      const received=Date.now();
+      const samples=[pos.timestamp,pos.timestamp/1000,pos.timestamp*1000];
+      const measured=samples.find(n=>Number.isFinite(n)&&n>received-60000&&n<=received+1000)??received;
+      const accuracy=Number.isFinite(pos.coords.accuracy)&&pos.coords.accuracy>=0?Math.min(1000000,pos.coords.accuracy):1000000;
+      const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy,measured:new Date(measured).toISOString(),expires:new Date(state.until).toISOString()};
       inFlight=inFlight.catch(()=>{}).then(async()=>{if(token===seq){await api('omra_positions','POST',data);await sync();}}).catch(error);
     },e=>{if(e.code===1) stop();notice(e.code===1?['Autorisez la localisation dans les réglages de ce site.','اسمح بتحديد الموقع في إعدادات هذا الموقع.']:['En attente du signal GPS. Gardez l’application visible.','بانتظار إشارة الموقع. أبقِ التطبيق ظاهرًا.']);},{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
     draw();
@@ -103,7 +107,7 @@ function initFamily(ui) {
       const name=node('strong',p.name);name.style.color=colors[i%colors.length];row.append(name);
       if(spot){
         const point=[spot.lat,spot.lon];points.push(point);
-        row.append(' · '+stamp(spot.measured)+' · ± '+Math.round(spot.accuracy)+' m · ',link(t('Rejoindre','الاتجاهات'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')));
+        row.append(' · '+stamp(spot.measured)+' · ± '+(spot.accuracy===1000000?'?':Math.round(spot.accuracy))+' m · ',link(t('Rejoindre','الاتجاهات'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')));
         const near=node('button',t('Lieux proches','الأماكن القريبة'));near.type='button';near.className='btn';near.onclick=()=>ui.nearby.around(point,p.name,spot.measured);row.append(' ',near);
         if(layer)L.circleMarker(point,{color:colors[i%colors.length],radius:9,fillOpacity:.85}).bindTooltip(node('span',p.name)).addTo(layer);
       }else row.append(' · '+t('Position non partagée','الموقع غير مشارك'));

@@ -6,7 +6,10 @@ test('deux téléphones partagent programme et GPS, puis retirent la position',a
   const form=page=>page.locator('#family-join-button');
   const diagnostics=[];
   p.on('pageerror',e=>diagnostics.push('Page: '+e.message));
-  p.on('response',r=>{if(r.url().includes('/rest/v1/omra_positions'))diagnostics.push(r.request().method()+' positions '+r.status());});
+  p.on('response',async r=>{if(r.url().includes('/rest/v1/omra_positions')){
+    diagnostics.push(r.request().method()+' positions '+r.status());
+    if(r.status()>=400){const detail=await r.json().catch(()=>({}));diagnostics.push(detail.code+' '+detail.message);}
+  }});
   try{
     await p.goto('/compagnon-omra/#aujourdhui');await p.locator('#family-name').fill('Test A');await form(p).click();
     await expect(p.locator('#family-group')).toBeVisible();
