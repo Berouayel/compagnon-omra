@@ -5,14 +5,14 @@ function initTodayHub(){
   const link=(name,url)=>{const a=node('a',name);a.href=url;if(/^https:/.test(url)){a.target='_blank';a.rel='noopener noreferrer';}return a;};
   const stamp=value=>new Intl.DateTimeFormat(t('fr-FR','ar-SA-u-nu-latn'),{timeZone:'Asia/Riyadh',calendar:'gregory',numberingSystem:'latn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));
   const ui={el,t,node,link,stamp};
-  const family=initFamily(ui),nearby=initNearby(ui),bulletin=initBulletin(ui);
+  const nearby=initNearby(ui),family=initFamily({...ui,nearby}),bulletin=initBulletin(ui);
   function render(){
     for(const n of document.querySelectorAll('#today-hub [data-fr]'))n.textContent=t(n.dataset.fr,n.dataset.ar);
     family.render();nearby.render();bulletin.render();
   }
   render();return {render,refresh:()=>{family.refresh();bulletin.refresh();}};
 }
-function initNearby({el,t,node,link}){
+function initNearby({el,t,node,link,stamp}){
   let origin=null,external=[],message=null,serial=0;
   const distance=(a,b)=>{
     const r=Math.PI/180;
@@ -61,7 +61,12 @@ function initNearby({el,t,node,link}){
     }catch{if(ticket!==serial)return;message=['OpenStreetMap indisponible. Les lieux du guide restent affichés.','خريطة OpenStreetMap غير متاحة. أماكن الدليل تبقى ظاهرة.'];}
     render();
   };
-  return {render};
+  function around(point,name,time){
+    serial++;external=[];origin=point;
+    message=['Autour de '+name+' · position du '+stamp(time),'بالقرب من '+name+' · موقع بتاريخ '+stamp(time)];
+    render();el('near-title').scrollIntoView({block:'start'});
+  }
+  return {render,around};
 }
 function bulletinIncludes(item,period,now){
   const published=Date.parse(item.published),start=Date.parse(item.start),end=Date.parse(item.end);
@@ -77,6 +82,7 @@ function initBulletin({el,t,node,link,stamp}){
     const time=Date.parse(data?.checked),old=!Number.isFinite(time)||Date.now()-time>3*3600000;
     el('bulletin-info').textContent=(data?t('Dernière collecte · ','آخر جمع · ')+stamp(time)+' · '+t('heure saoudienne','بتوقيت السعودية'):t('Collecte en cours ou indisponible.','جمع البيانات جارٍ أو غير متاح.'))+
       ((failed||old)&&data?' · '+t('Données à revérifier','بيانات تحتاج إلى تحديث'):'');
+    if(data?.sources?.some(s=>!s.ok))el('bulletin-info').textContent+=' · '+t('Certaines sources sont indisponibles','بعض المصادر غير متاحة');
     const sources=el('bulletin-sources');sources.replaceChildren();
     for(const s of data?.sources??[]){const li=node('li');li.append(link(s.name,s.url),' · ',s.ok?t('consulté','تم التحقق'):t('indisponible','غير متاح'));sources.append(li);}
     const cards=el('bulletin-cities');cards.replaceChildren();

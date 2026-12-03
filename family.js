@@ -12,6 +12,7 @@ function initFamily(ui) {
   let pending=invitation!==state.room?invitation:null;
   const save=()=>localStorage.setItem(key,JSON.stringify(state));
   let people=[],spots=[],plans=[],watch=null,lastSent=0,map,layer,boundsKey='',busy=false,seq=0;
+  let refreshAgain=false;
   let statusPair=null,inFlight=Promise.resolve(),seen='';
   const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'}).format(new Date());
   const active=()=>valid(state.room)&&valid(state.writer)&&Boolean(state.name);
@@ -26,7 +27,8 @@ function initFamily(ui) {
     return method==='GET'?res.json():null;
   }
   async function sync(){
-    if(!active()||busy||document.hidden)return;
+    if(!active()||document.hidden)return;
+    if(busy){refreshAgain=true;return;}
     busy=true; const room=state.room;
     try {
       if(state.stopPending) await clearRemote();
@@ -36,7 +38,7 @@ function initFamily(ui) {
       if(state.room!==room)return;
       people=p;spots=s;plans=a;seen=stamp(new Date());draw();
       if(statusPair?.[0].startsWith('Synchronisation indisponible'))notice(null);
-    }catch{error();}finally{busy=false;}
+    }catch{error();}finally{busy=false;if(refreshAgain){refreshAgain=false;sync();}}
   }
   async function clearRemote(){
     await api('omra_positions','DELETE',null,'?member=eq.'+state.member);
@@ -102,6 +104,7 @@ function initFamily(ui) {
       if(spot){
         const point=[spot.lat,spot.lon];points.push(point);
         row.append(' · '+stamp(spot.measured)+' · ± '+Math.round(spot.accuracy)+' m · ',link(t('Rejoindre','الاتجاهات'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')));
+        const near=node('button',t('Lieux proches','الأماكن القريبة'));near.type='button';near.className='btn';near.onclick=()=>ui.nearby.around(point,p.name,spot.measured);row.append(' ',near);
         if(layer)L.circleMarker(point,{color:colors[i%colors.length],radius:9,fillOpacity:.85}).bindTooltip(node('span',p.name)).addTo(layer);
       }else row.append(' · '+t('Position non partagée','الموقع غير مشارك'));
       list.append(row);

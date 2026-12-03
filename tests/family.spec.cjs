@@ -10,6 +10,7 @@ test('deux téléphones partagent programme et GPS, puis retirent la position',a
     await q.goto(invite);await q.locator('#family-name').fill('Test B');await form(q).click();
     await expect(q.locator('#family-people')).toContainText('Test A');
     await q.locator('#family-plan').fill('Visite de Quba');await q.locator('#family-submit').click();
+    await expect(q.locator('#family-message')).toContainText('Programme partagé');
     await p.reload();await expect(p.locator('#family-proposals')).toContainText('Visite de Quba');
     await p.locator('#family-sharing').click();await expect(p.locator('#family-people a')).toBeVisible({timeout:20000});
     await q.reload();await expect(q.locator('#family-people a')).toBeVisible();
