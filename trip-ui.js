@@ -211,7 +211,7 @@ function createTripUI({byId,bilingual,numeral,visitLink,directionsFor,visitPlace
 
   function renderPlan() {
     const names=localPlan?['fairmont','kingGate','haram','safa','marwa']:
-      ['nabawi','badrMartyrs','fairmont','babMakkah'];
+      ['millenniumTaiba','badrMartyrs','fairmont','babMakkah'];
     const positions=names.map(id=>circuitPositions[id]);
     const lat=positions.map(([v])=>v), lon=positions.map(([,v])=>v);
     const south=Math.min(...lat), west=Math.min(...lon);

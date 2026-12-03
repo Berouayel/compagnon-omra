@@ -240,6 +240,14 @@
     .place-prayer-picker{margin-block:14px}
     .place-prayer-picker .trip-field{max-width:31rem}
     .circuit-popup .place-prayers .arabic{font-size:1.13rem}
+    .weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-block:12px}
+    .weather-city{min-width:0;padding:12px;border:1px solid var(--edge);border-radius:12px}
+    .weather-city>p,#weather-status{color:var(--muted);font-size:.88rem}
+    .weather-days{list-style:none;padding:0;margin:8px 0}
+    .weather-days li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:7px 0;border-block-start:1px solid var(--edge)}
+    .weather-days time,.weather-days bdi{font-weight:700}
+    .weather-days small{color:var(--muted);justify-self:end;text-align:end}
+    .weather-city summary{cursor:pointer;font-weight:650}
   </style>
 </head>
 <body>
@@ -251,6 +259,7 @@
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
         <button type="button" id="show-today" aria-pressed="true">Aujourd’hui</button>
+        <button type="button" id="show-weather" aria-pressed="false">Météo</button>
         <button type="button" id="show-guide" aria-pressed="false">Mon parcours</button>
         <button type="button" id="show-duas" aria-pressed="false">Prières et douas</button>
         <button type="button" id="show-visits" aria-pressed="false">Visites</button>
@@ -286,6 +295,20 @@
       <p id="trip-results-status" role="status"></p>
       <div id="trip-entry-detail" class="trip-entry-detail" hidden></div>
       <ul id="trip-results" class="trip-directory-list"></ul>
+    </section>
+    <section id="weather-panel" class="card trip-dashboard" aria-labelledby="weather-title" hidden>
+      <h2 id="weather-title">Météo à Médine et à La Mecque</h2>
+      <p id="weather-intro">Prévisions sur 16 jours maximum, en heure saoudienne. Pour préparer une sortie, revérifiez la météo la veille.</p>
+      <div class="row">
+        <button type="button" id="weather-refresh" class="btn">Actualiser les prévisions</button>
+        <p id="weather-status" role="status"></p>
+      </div>
+      <p id="weather-trip-date"></p>
+      <div id="weather-grid" class="weather-grid"></div>
+      <div class="row">
+        <a id="weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Prévisions Open-Meteo</a>
+        <a id="weather-official" href="https://www.ncm.gov.sa/en/weather/todays-weather" target="_blank" rel="noopener noreferrer">Bulletin officiel saoudien</a>
+      </div>
     </section>
     <section id="guide-panel" aria-label="Mon parcours" hidden>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
@@ -406,19 +429,20 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=16"></script>
-  <script src="./travel.js?v=15"></script>
+  <script src="./content.js?v=17"></script>
+  <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
-  <script src="./reviews.js?v=14"></script>
+  <script src="./reviews.js?v=17"></script>
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
-  <script src="./road-traces.js?v=15"></script>
-  <script src="./circuit.js?v=16"></script>
+  <script src="./road-traces.js?v=17"></script>
+  <script src="./circuit.js?v=17"></script>
   <script src="./place-duas.js?v=16"></script>
-  <script src="./trip.js?v=15"></script>
-  <script src="./trip-ui.js?v=15"></script>
-  <script src="./offline.js?v=16"></script>
+  <script src="./trip.js?v=17"></script>
+  <script src="./trip-ui.js?v=17"></script>
+  <script src="./offline.js?v=17"></script>
+  <script src="./weather.js?v=17"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -667,7 +691,7 @@
       byId('place-prayer-detail').replaceChildren(placeDuaCard(duaPlace),link);
     }
 
-    const panelHashes = {today:'#aujourdhui',guide:'#omra',duas:'#douas',visits:'#visites',global:'#circuit',
+    const panelHashes = {today:'#aujourdhui',weather:'#meteo',guide:'#omra',duas:'#douas',visits:'#visites',global:'#circuit',
       addresses:'#bons-plans',explore:'#recherche'};
     const panels = Object.keys(panelHashes);
     let activePanel;
@@ -683,6 +707,7 @@
       }
       if (hash&&location.hash!==hash) history.pushState(null,'',hash);
       if (panel==='global') circuitMap.show();
+      if (panel==='weather') weatherPanel.load();
     }
 
     function openTripEntry(id,focus=true) {
@@ -891,8 +916,8 @@
       note.textContent=bilingual(access.note);
       const date=document.createElement('p');
       date.className='review-meta';
-      date.textContent=bilingual(['Billets et conditions · relevé du 29 novembre 2026',
-        'التذاكر وشروط الدخول · مراجعة 29 نوفمبر 2026']);
+      date.textContent=bilingual(['Billets et conditions · relevé du ','التذاكر وشروط الدخول · مراجعة '])+
+        bilingual(access.checked??['29 novembre 2026','29 نوفمبر 2026']);
       block.append(heading,badges,note,date);
       const hours=tripHours[id];
       if (hours) {
@@ -932,6 +957,10 @@
         links.append(visitLink(['Ouvrir le point d’accès','فتح نقطة الوصول'],'https://www.google.com/maps/search/?'+query));
       }
       if (guide.map) links.append(visitLink(guide.map,bilingual(shrineMap)));
+      if (guide.route) {
+        const route=travelRoutes[guide.route];
+        links.append(visitLink(route.title,directionsFor(route),true));
+      }
       if (guide.source) links.append(visitLink(...guide.source));
       block.append(title,arrival,walk,links);
       return block;
@@ -1044,10 +1073,10 @@
       }
       if (count || review.related) {
         caption.className='review-meta';
-        caption.textContent=bilingual(count>1?
-          ['Relevé du 29 novembre 2026. Chaque plateforme compte autant dans la moyenne.',
-            'رُصدت التقييمات في 29 نوفمبر 2026. لكل منصة الوزن نفسه في المتوسط.']:
-          ['Relevé du 29 novembre 2026.','رُصد التقييم في 29 نوفمبر 2026.']);
+        caption.textContent=bilingual(['Relevé du ','رُصد التقييم في '])+
+          bilingual(review.checked??['29 novembre 2026','29 نوفمبر 2026'])+'.';
+        if (count>1) caption.textContent+=bilingual([' Chaque plateforme compte autant dans la moyenne.',
+          ' لكل منصة الوزن نفسه في المتوسط.']);
         block.append(caption);
       }
       return block;
@@ -1237,6 +1266,7 @@
       renderAddresses();
       tripUI.render();
       offlinePackage.render();
+      weatherPanel.render();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
@@ -1530,6 +1560,7 @@
     });
     window.addEventListener('appinstalled',()=>{byId('install').hidden=true;});
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
+    const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     applyLanguage();
     restoreLocation();
     offlinePackage.start();

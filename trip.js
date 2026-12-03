@@ -6,14 +6,26 @@ const thawrSource = 'https://www.discovermakkah.sa/en/places-worth-visiting/stor
 const airportJeddahSource = 'https://www.kaia.sa/en/FAQ';
 const hiraHoursSource = 'https://hiradistrict.com/en/#opening-hours';
 
+visitAccess.millenniumTaiba = accessEntry('no','check',
+  'Pour l’enregistrement, ayez la confirmation de l’hôtel à portée de main. Demandez à la réception où déposer les bagages et stationner.',
+  'جهّزوا تأكيد الحجز عند تسجيل الوصول. اسألوا الاستقبال عن نقطة إنزال الأمتعة ومكان الوقوف.');
+visitAccess.millenniumTaiba.checked=['3 décembre 2026','3 ديسمبر 2026'];
+tripadvisorByPlace.millenniumTaiba=['https://www.tripadvisor.com/Hotel_Review-g298551-d1804805-Reviews-Millennium_Taiba_Hotel-Medina_Al_Madinah_Province.html'];
+
 visitAccess.jeddahAirport = accessEntry('no','check',
   'Vérifiez le terminal de votre vol et les consignes de restitution de la voiture. Le repère sur la carte situe l’aéroport.',
   'تحقّقوا من صالة رحلتكم وتعليمات إعادة السيارة. تشير العلامة على الخريطة إلى المطار عامةً.',
   [[['Aéroport · vérification du terminal','المطار · التحقق من الصالة'],airportJeddahSource]]);
 
 const arrivalGuides = {
+  millenniumTaiba:{
+    arrival:['Depuis l’aéroport, indiquez au chauffeur Millennium Taiba Hotel sur Omar Ibn Al Khattab Road (Al-Anbariah).','من المطار اذكروا للسائق فندق ميلينيوم طيبة في شارع عمر بن الخطاب (العنبرية).'],
+    walk:['Utilisez la boucle du centre pour Al-Ghamamah et le musée de la Sîra. Pour aller directement à la mosquée du Prophète, ouvrez le trajet à pied.','استخدموا جولة الوسط لساحة الغمامة ومتحف السيرة. وللذهاب مباشرة إلى المسجد النبوي افتحوا مسار المشي.'],
+    route:'medinaMosqueWalk',
+    source:[['Site officiel de l’hôtel','الموقع الرسمي للفندق'],millenniumTaibaSource]
+  },
   nabawi:{
-    arrival:['Centre de Médine · demandez à l’hôtel où déposer le groupe.','وسط المدينة · اسألوا الفندق عن نقطة إنزال المجموعة.'],
+    arrival:['Depuis le Millennium Taiba Hotel, rejoignez l’esplanade à pied.','من فندق ميلينيوم طيبة توجّهوا سيرًا إلى ساحات المسجد.'],
     walk:['Rejoignez l’esplanade. Pour la Rawda, suivez le point de rassemblement de votre créneau Nusuk.','توجّهوا إلى الساحة. وللروضة اتبعوا نقطة التجمع المبيّنة في موعد نسك.'],
     map:['Carte officielle de la mosquée du Prophète','الخريطة الرسمية للمسجد النبوي']
   },
@@ -76,11 +88,11 @@ const verifiedBranches = {
 };
 
 const tripDays = [
-  {title:['Arrivée à Médine','الوصول إلى المدينة'],stops:['airport','nabawi','ghamama','sira'],routes:['medinaAirport','medinaCenter'],
+  {title:['Arrivée à Médine · Millennium Taiba Hotel','الوصول إلى المدينة · فندق ميلينيوم طيبة'],stops:['airport','millenniumTaiba','ghamama','sira','nabawi'],routes:['medinaAirport','medinaMosqueWalk','medinaCenter'],
     budget:['Gardez une plage libre à l’arrivée et adaptez le centre au créneau Rawda.','اتركوا وقتًا مرنًا بعد الوصول ونظّموا جولة الوسط حسب موعد الروضة.']},
   {title:['Quba et Uhud','قباء وأحد'],stops:['quba','jumua','qiblatayn','trench','baniHaram','uhud'],routes:['medinaQubaFriday','medinaUhud'],
     budget:['Une demi-journée de visites, avec une pause entre les secteurs ouest et Uhud.','خصّصوا نصف يوم للزيارات مع استراحة بين القطاع الغربي وأحد.']},
-  {title:['Badr et route vers La Mecque','بدر والطريق إلى مكة'],stops:['miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaBadr','medinaMakkah'],
+  {title:['Badr et route vers La Mecque','بدر والطريق إلى مكة'],stops:['millenniumTaiba','miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaBadr','medinaMakkah'],
     budget:['Réservez une journée de transfert. Prévoyez environ 45 à 90 min à Badr selon le groupe.','خصّصوا يومًا للانتقال. اتركوا حوالي 45 إلى 90 دقيقة في بدر وفق وتيرة المجموعة.'],
     variant:['Option avec moins d’arrêts le jour de la Omra : visiter Badr en aller-retour depuis Médine, puis prendre le trajet direct via le miqat un autre jour.','لتقليل التوقفات يوم العمرة: زوروا بدر ذهابًا وإيابًا من المدينة، ثم سافروا مباشرة عبر الميقات في يوم آخر.']},
   {title:['La Omra depuis le Fairmont','العمرة من فيرمونت'],stops:['fairmont','haram','safa','marwa'],routes:['globalHaramWalk'],guide:true,
@@ -110,6 +122,7 @@ const tripAliases = {
   kingGate:'bab bab al malik porte numero 1 king abdul aziz',
   haram:'kaaba kaba tawaf مكة الحرم الكعبه',
   fairmont:'fermont clock tower hotel horloge الساعه',
+  millenniumTaiba:'millenium taibah hôtel medine hébergement مِلِينيوم طيبة فندق عمر الخطاب العنبرية',
   jeddahAirport:'jeddah airport aeroport djeddah jed terminal car rental retour',
   'jed-redsea':'red sea centre commercial mall مول البحر الأحمر',
   'med-dates':'ajwa dattes marché تمور عجوه',

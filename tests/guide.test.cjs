@@ -64,7 +64,7 @@ test('le catalogue, les liens directs, la recherche et les favoris bilingues',()
   const {ids,run,document,location,storage}=guide('#lieu/hiraCave');
   assert.equal(ids['explore-panel'].hidden,false);
   assert.equal(ids['trip-entry-detail'].children[0].id,'selected-hiraCave');
-  assert.equal(run('tripDirectory.length'),66);
+  assert.equal(run('tripDirectory.length'),67);
   assert.equal(run('searchTripDirectory("Fermnt")[0]?.id'),'fairmont');
   assert.equal(run('searchTripDirectory("غَار حِرَاء")[0]?.id'),'hiraCave');
   run('tripUI.entryActions("hiraCave").children[0].click()');
@@ -81,6 +81,10 @@ test('Djeddah clôt le circuit et les trajets Google Maps sont compatibles sur m
   assert.equal(run('globalJourney.at(-1).stops.at(-1)'),'jeddahAirport');
   assert.ok(run('tripDays.every(day=>day.stops.every(id=>tripDirectoryById.has(id)))'));
   assert.ok(run('Object.values(travelRoutes).every(route=>route.stops.length<=5)'));
+  assert.equal(run('travelRoutes.medinaAirport.stops.at(-1)'),'millenniumTaiba');
+  assert.equal(run('travelRoutes.medinaMosqueWalk.stops.join()'),'millenniumTaiba,nabawi');
+  assert.equal(run('travelRoutes.medinaBadrMakkah.stops[0]'),'millenniumTaiba');
+  assert.ok(run('searchTripDirectory("ميلينيوم طيبة").some(e=>e.id==="millenniumTaiba")'));
   ids['show-global'].click();
   assert.equal(location.hash,'#circuit');
   assert.equal(ids['global-panel'].hidden,false);
@@ -123,6 +127,15 @@ test('les récitations des lieux pointent vers des sources et distinguent les mo
   assert.ok(run('!placeDuaCard("thawrCave").children.find(el=>el.className==="dua").children.some(el=>el.className==="pronunciation")'));
 });
 
+test('la météo utilise la date saoudienne et valide les données des deux villes',()=>{
+  const {run}=guide();
+  assert.equal(run('forecastDay(new Date("2026-12-03T22:15:00Z"))'),'2026-12-04');
+  assert.ok(run('new URL(forecastUrl()).searchParams.get("latitude").includes("24.46533")'));
+  assert.equal(run('new URL(forecastUrl()).searchParams.get("forecast_days")'),'16');
+  assert.throws(()=>run('normalizeForecast([{daily:{}}])'),/Weather response is incomplete/);
+  assert.equal(run('describeWeather(95)[0]'),'Orages');
+});
+
 test('le service worker signale les fichiers manquants et complète le cache du guide',async()=>{
   const origin='https://berouayel.github.io';
   const site=origin+'/compagnon-omra/';
@@ -144,11 +157,11 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   for(const file of scripts) {
     assert.ok([...cacheFiles.keys()].some(url=>new URL(url).pathname.endsWith('/'+file)),file);
   }
-  const missing=site+'trip.js?v=15';
+  const missing=site+'trip.js?v=17';
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v16'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v17'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

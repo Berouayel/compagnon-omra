@@ -67,3 +67,28 @@ test('l’écran Aujourd’hui possède des commandes accessibles',async({page})
     .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
 });
+
+test('la météo affiche les deux villes, la fenêtre de prévision et le relevé local',async({page})=>{
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'}).format(new Date());
+  const dateAt=offset=>new Date(Date.parse(today+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
+  const dateList=Array.from({length:16},(_,index)=>dateAt(index));
+  const forecast=[18,22].map(low=>({daily:{
+    time:dateList,temperature_2m_min:dateList.map(()=>low),temperature_2m_max:dateList.map(()=>low+8),
+    precipitation_probability_max:dateList.map(()=>10),wind_speed_10m_max:dateList.map(()=>15),weather_code:dateList.map(()=>2)
+  }}));
+  let available=true;
+  await page.route('https://api.open-meteo.com/v1/forecast?**',route=>available?
+    route.fulfill({json:forecast,headers:{'access-control-allow-origin':'*'}}):route.abort());
+  await page.goto(site);
+  await page.locator('#trip-start').fill(dateAt(21));
+  await page.locator('#show-weather').click();
+  await expect(page.locator('#weather-grid h3')).toHaveText(['Médine','La Mecque']);
+  await expect(page.locator('#weather-grid').locator('bdi').first()).toHaveText('18° / 26°');
+  await expect(page.locator('#weather-trip-date')).toContainText('au-delà');
+  available=false;
+  await page.locator('#weather-refresh').click();
+  await expect(page.locator('#weather-status')).toContainText('Dernières prévisions enregistrées');
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('#weather-grid h3')).toHaveText(['المدينة المنورة','مكة المكرمة']);
+  await expect(page.locator('#weather-grid bdi').first()).toHaveText('18° / 26°');
+});
