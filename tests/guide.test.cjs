@@ -49,8 +49,8 @@ function guide(hash='') {
   const storage=new Map([['compagnon-omra-v1','{"stage":0,"tawaf":3,"sai":0,"done":false}']]);
   let clearCount=0,confirmations=0;
   const context=vm.createContext({
-    document,window:{addEventListener(){}},location,history:{pushState:(_state,_title,next)=>{location.hash=next;}},
-    navigator:{geolocation:{watchPosition:()=>1,clearWatch:()=>clearCount++}},isSecureContext:true,
+    document,window:{addEventListener(){},setInterval(){}},location,history:{pushState:(_state,_title,next)=>{location.hash=next;}},
+    navigator:{onLine:false,geolocation:{watchPosition:()=>1,clearWatch:()=>clearCount++}},isSecureContext:true,
     localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     confirm:()=>{confirmations++;return false;},URL,URLSearchParams
   });
@@ -132,6 +132,12 @@ test('la météo utilise la date saoudienne et valide les données des deux vill
   assert.equal(run('forecastDay(new Date("2026-12-03T22:15:00Z"))'),'2026-12-04');
   assert.ok(run('new URL(forecastUrl()).searchParams.get("latitude").includes("24.46533")'));
   assert.equal(run('new URL(forecastUrl()).searchParams.get("forecast_days")'),'16');
+  assert.equal(run('new URL(forecastUrl()).searchParams.get("current")'),'temperature_2m,weather_code');
+  assert.equal(run(`(() => {
+    const daily=Object.fromEntries([['time',['2026-12-04']],...forecastMetrics.map(metric=>[metric,[1]])]);
+    const report={daily,utc_offset_seconds:10800,current:{time:'2026-12-04T01:30',temperature_2m:20.9,weather_code:0}};
+    return new Date(weatherSnapshot([report,report],0).current[1].at).toISOString();
+  })()`),'2026-12-03T22:30:00.000Z');
   assert.throws(()=>run('normalizeForecast([{daily:{}}])'),/Weather response is incomplete/);
   assert.equal(run('describeWeather(95)[0]'),'Orages');
 });
@@ -161,7 +167,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v17'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v18'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

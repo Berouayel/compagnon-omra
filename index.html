@@ -22,7 +22,14 @@
     .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
     header{background:var(--pine);color:var(--white);padding:27px 0 24px;border-bottom:4px solid var(--gold)}
     .header-row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-    .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .header-weather{display:grid;align-content:center;justify-items:center;gap:2px;width:90px;aspect-ratio:1;padding:5px;
+      flex:none;border:1px solid #9cb5a5;border-radius:9px;background:#235043;color:#fff;text-align:center;text-decoration:none;line-height:1.12}
+    .header-weather:hover{background:#32614f}
+    .header-weather bdi{font-size:1.45rem;font-weight:750;font-variant-numeric:tabular-nums}
+    .header-weather span:first-child{font-size:.77rem;font-weight:750}
+    .header-weather span:nth-of-type(2){font-size:.68rem}
+    .header-weather small{font-size:.62rem;color:#e3eade}
     #language-toggle{border-color:#9cb5a5;color:#fff;background:#235043}
     #language-toggle:hover{background:#32614f}
     .overline{margin:0;color:var(--gold);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
@@ -253,7 +260,12 @@
 <body>
   <header><div class="wrap header-row">
     <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 lang="fr" dir="ltr">Rafik el omra</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
-    <div class="header-actions"><button class="btn" type="button" id="language-toggle" lang="ar">العربية</button><button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button></div>
+    <div class="header-actions">
+      <button class="btn" type="button" id="language-toggle" lang="ar">العربية</button>
+      <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
+      <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
+      <button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button>
+    </div>
   </div></header>
   <main class="wrap">
     <div class="row top">
@@ -441,8 +453,8 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./offline.js?v=17"></script>
-  <script src="./weather.js?v=17"></script>
+  <script src="./offline.js?v=18"></script>
+  <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],
@@ -1564,6 +1576,7 @@
     applyLanguage();
     restoreLocation();
     offlinePackage.start();
+    weatherPanel.start();
   </script>
 </body>
 </html>

@@ -1,15 +1,16 @@
 const forecastCities = [
-  {name:['Médine','المدينة المنورة'],position:circuitPositions.millenniumTaiba},
-  {name:['La Mecque','مكة المكرمة'],position:circuitPositions.haram}
+  {name:['Médine','المدينة المنورة'],cardName:['Médine','المدينة'],card:'weather-medina-now',position:circuitPositions.millenniumTaiba},
+  {name:['La Mecque','مكة المكرمة'],cardName:['La Mecque','مكة'],card:'weather-makkah-now',position:circuitPositions.haram}
 ];
 const forecastZone='Asia/Riyadh';
 const forecastMetrics=['temperature_2m_min','temperature_2m_max','precipitation_probability_max','wind_speed_10m_max','weather_code'];
+const weatherRefreshInterval=15*60*1000;
 
 function forecastUrl() {
   const params=new URLSearchParams({
     latitude:forecastCities.map(city=>city.position[0]).join(','),
     longitude:forecastCities.map(city=>city.position[1]).join(','),
-    daily:forecastMetrics.join(','), timezone:forecastZone, forecast_days:'16'
+    daily:forecastMetrics.join(','), current:'temperature_2m,weather_code', timezone:forecastZone, forecast_days:'16'
   });
   return 'https://api.open-meteo.com/v1/forecast?'+params;
 }
@@ -35,6 +36,18 @@ function normalizeForecast(payload) {
   });
 }
 
+function weatherSnapshot(payload,time) {
+  const days=normalizeForecast(payload);
+  const current=payload.map(({current,utc_offset_seconds:offset})=>{
+    const localTime=current?.time;
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(localTime??'')||
+        !Number.isFinite(offset)||!Number.isFinite(current.temperature_2m)) return null;
+    const at=Date.parse(localTime+'Z')-offset*1000;
+    return Number.isFinite(at)?{at,temperature:current.temperature_2m,code:current.weather_code}:null;
+  });
+  return {time,days,current};
+}
+
 function describeWeather(code) {
   if (code===0) return ['Dégagé','صحو'];
   if (code===1||code===2) return ['Quelques nuages','غائم جزئيًا'];
@@ -58,7 +71,7 @@ function createWeatherPanel({byId,bilingual,numeral}) {
   const expanded=[false,false];
   try {
     const cache=JSON.parse(localStorage.getItem(storageKey));
-    if (Number.isFinite(cache?.time)) saved={time:cache.time,days:normalizeForecast(cache.payload)};
+    if (Number.isFinite(cache?.time)) saved=weatherSnapshot(cache.payload,cache.time);
   } catch {}
 
   function localizedTime(now,options) {
@@ -96,9 +109,31 @@ function createWeatherPanel({byId,bilingual,numeral}) {
     return list;
   }
 
+  function renderHeader(now) {
+    forecastCities.forEach(({card,cardName},index)=>{
+      const label=bilingual(cardName);
+      const sample=saved?.current[index];
+      const valid=sample&&now.getTime()-sample.at<=6*60*60*1000;
+      const age=valid?now.getTime()-sample.at:0;
+      const stored=valid&&(networkError||navigator.onLine===false||age>3*weatherRefreshInterval);
+      const degree=valid?numeral(Math.round(sample.temperature))+'°':'—';
+      const description=valid?bilingual(describeWeather(sample.code)):bilingual(
+        loading?['Chargement…','جارٍ التحميل…']:['Indisponible','غير متاح']);
+      const clock=valid?localizedTime(new Date(sample.at),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}):'';
+      const detail=stored?bilingual(['Enregistré ','محفوظ '])+clock:clock;
+      byId(card+'-city').textContent=label;
+      byId(card+'-temp').textContent=degree;
+      byId(card+'-description').textContent=description;
+      byId(card+'-time').textContent=detail;
+      byId(card).setAttribute('aria-label',[label,valid?degree+'C':'',description,detail,
+        bilingual(['Ouvrir les prévisions','عرض التوقعات'])].filter(Boolean).join(' · '));
+    });
+  }
+
   function render() {
     refresh.disabled=loading;
     const now=new Date();
+    renderHeader(now);
     const today=forecastDay(now);
     const cityDays=saved?.days.map(days=>days.filter(day=>day.date>=today));
     const usable=cityDays?.every(days=>days.length);
@@ -146,7 +181,8 @@ function createWeatherPanel({byId,bilingual,numeral}) {
   }
 
   async function load(force=false) {
-    if (loading||!force&&saved&&!networkError&&Date.now()-saved.time<30*60*1000) {
+    if (loading||navigator.onLine===false||
+        !force&&saved?.current.some(Boolean)&&!networkError&&Date.now()-saved.time<weatherRefreshInterval) {
       render();
       return;
     }
@@ -158,7 +194,7 @@ function createWeatherPanel({byId,bilingual,numeral}) {
       const response=await fetch(forecastUrl(),{signal:controller.signal});
       if (!response.ok) throw new Error('Weather unavailable');
       const payload=await response.json();
-      saved={time:Date.now(),days:normalizeForecast(payload)};
+      saved=weatherSnapshot(payload,Date.now());
       networkError=false;
       try {localStorage.setItem(storageKey,JSON.stringify({time:saved.time,payload}));} catch {}
     } catch {
@@ -170,6 +206,14 @@ function createWeatherPanel({byId,bilingual,numeral}) {
     }
   }
 
+  function start() {
+    load();
+    window.setInterval(()=>{if (!document.hidden) load();},weatherRefreshInterval);
+    document.addEventListener('visibilitychange',()=>{if (!document.hidden) load();});
+    window.addEventListener('online',()=>load(true));
+    window.addEventListener('offline',render);
+  }
+
   refresh.addEventListener('click',()=>load(true));
-  return {load,render};
+  return {load,render,start};
 }
