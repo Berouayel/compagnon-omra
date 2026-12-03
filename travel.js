@@ -4,7 +4,7 @@ const travelPlaces = {
     name:['Aéroport de Médine (MED)','مطار المدينة المنورة (MED)'],
     map:'Prince Mohammad Bin Abdulaziz International Airport, Madinah',
     story:['L’aéroport Prince Mohammed ben Abdelaziz est à l’est de Médine. Il sert de point de départ si vous arrivez en avion.','يقع مطار الأمير محمد بن عبد العزيز شرق المدينة المنورة. وهو نقطة البداية عند القدوم بالطائرة.'],
-    visit:['Depuis l’aéroport, rejoignez votre hôtel ou le centre. Le circuit du centre commence à la mosquée du Prophète.','توجّهوا من المطار إلى الفندق أو وسط المدينة. تبدأ جولة المركز من المسجد النبوي.'],
+    visit:['Depuis l’aéroport, rejoignez le Millennium Taiba Hotel. La boucle à pied dans le centre commence à l’hôtel.','توجّهوا من المطار إلى فندق ميلينيوم طيبة. تبدأ جولة المشي في وسط المدينة من الفندق.'],
     sources:[[['Aéroport de Médine','مطار المدينة المنورة'],'https://www.tibahairports.com/']]
   },
   millenniumTaiba:{
@@ -393,22 +393,22 @@ const travelRoutes = {
   jeddahMedina:{
     title:['Djeddah → Médine directement','جدة ← المدينة مباشرةً'],
     intro:['Trajet principal entre les deux villes. Les versions suivantes ajoutent une pause sur le littoral ou un détour culturel et historique.','المسار الأساسي بين المدينتين. وتضيف الخيارات التالية استراحة ساحلية أو جولة تاريخية وثقافية.'],
-    mode:'driving',stops:['corniche','nabawi']
+    mode:'driving',stops:['corniche','millenniumTaiba']
   },
   jeddahRabighMedina:{
     title:['Djeddah → Médine via Bay La Sun et Rabigh','جدة ← المدينة عبر البيلسان ورابغ'],
     intro:['Deux propositions de halte sur la côte de la mer Rouge. Vous pouvez ouvrir l’un des repères séparément pour ne garder qu’un arrêt.','محطتان مقترحتان على ساحل البحر الأحمر. يمكن فتح موقع إحداهما وحده إذا اخترتم التوقف مرة واحدة.'],
-    mode:'driving',stops:['corniche','baylasun','rabigh','nabawi']
+    mode:'driving',stops:['corniche','baylasun','rabigh','millenniumTaiba']
   },
   jeddahYanbuMedina:{
     title:['Djeddah → Médine via Yanbu','جدة ← المدينة مرورًا بينبع'],
     intro:['Variante côtière avec passage par Rabigh et visite du vieux Yanbu. Prévoyez ce détour si vous voulez prendre le temps de découvrir le port avant de rejoindre Médine.','مسار ساحلي يمر برابغ ثم ينبع البلد. اختاروا هذا المسار إذا أردتم تخصيص وقت للتعرّف إلى الميناء قبل التوجه للمدينة.'],
-    mode:'driving',stops:['corniche','rabigh','yanbu','nabawi']
+    mode:'driving',stops:['corniche','rabigh','yanbu','millenniumTaiba']
   },
   jeddahBadrMedina:{
     title:['Djeddah → Médine via Badr','جدة ← المدينة مرورًا ببدر'],
     intro:['Une autre occasion de visiter Badr sur la route de Médine. Les repères de la mosquée Al-Arish et du secteur des martyrs sont réunis dans le même trajet.','فرصة أخرى لزيارة بدر في الطريق إلى المدينة. يضم المسار مسجد العريش ومنطقة شهداء بدر في الجولة نفسها.'],
-    mode:'driving',stops:['corniche','badrMosque','badrMartyrs','nabawi']
+    mode:'driving',stops:['corniche','badrMosque','badrMartyrs','millenniumTaiba']
   },
   makkahJeddah:{
     title:['La Mecque → Djeddah via Al-Hudaybiyyah','مكة ← جدة عبر الحديبية'],

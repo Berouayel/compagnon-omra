@@ -18,6 +18,11 @@ visitAccess.jeddahAirport = accessEntry('no','check',
   [[['Aéroport · vérification du terminal','المطار · التحقق من الصالة'],airportJeddahSource]]);
 
 const arrivalGuides = {
+  airport:{
+    arrival:['Après les bagages, retrouvez votre chauffeur dans le hall des arrivées.','بعد استلام الأمتعة التقوا بالسائق في صالة الوصول.'],
+    walk:['Le transfert vous mène au Millennium Taiba Hotel.','يوصلكم هذا المسار إلى فندق ميلينيوم طيبة.'],
+    route:'medinaAirport'
+  },
   millenniumTaiba:{
     arrival:['Depuis l’aéroport, indiquez au chauffeur Millennium Taiba Hotel sur Omar Ibn Al Khattab Road (Al-Anbariah).','من المطار اذكروا للسائق فندق ميلينيوم طيبة في شارع عمر بن الخطاب (العنبرية).'],
     walk:['Utilisez la boucle du centre pour Al-Ghamamah et le musée de la Sîra. Pour aller directement à la mosquée du Prophète, ouvrez le trajet à pied.','استخدموا جولة الوسط لساحة الغمامة ومتحف السيرة. وللذهاب مباشرة إلى المسجد النبوي افتحوا مسار المشي.'],
