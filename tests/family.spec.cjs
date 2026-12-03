@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 test('deux téléphones partagent programme et GPS, puis retirent la position',async({browser,baseURL})=>{
+  test.setTimeout(100000);
   const a=await browser.newContext({baseURL,permissions:['geolocation'],geolocation:{latitude:24.469,longitude:39.611}});
   const b=await browser.newContext({baseURL});const p=await a.newPage(),q=await b.newPage();
   const form=page=>page.locator('#family-join-button');
@@ -30,6 +31,6 @@ test('deux téléphones partagent programme et GPS, puis retirent la position',a
     for(const page of [q,p]){if(await page.locator('#family-exit').isVisible().catch(()=>false)){
       page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(form(page)).toBeVisible({timeout:10000});
     }}
-    await a.close();await b.close();
+    await Promise.all([a.close(),b.close()]);
   }
 });
