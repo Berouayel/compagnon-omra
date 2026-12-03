@@ -142,6 +142,17 @@ test('la météo utilise la date saoudienne et valide les données des deux vill
   assert.equal(run('describeWeather(95)[0]'),'Orages');
 });
 
+test('le bulletin sépare les publications récentes des avis ayant une période effective',()=>{
+  const {run}=guide();
+  const now=Date.parse('2026-12-04T00:00:00Z');
+  const check=(item,period)=>run('bulletinIncludes('+JSON.stringify(item)+','+JSON.stringify(period)+','+now+')');
+  assert.equal(check({published:'2026-12-03T00:00:00Z'},'past'),true);
+  assert.equal(check({published:'2026-12-02T23:59:59Z'},'past'),false);
+  assert.equal(check({published:'2026-12-03T23:59:00Z'},'next'),false);
+  assert.equal(check({start:'2026-12-03T10:00:00Z',end:'2026-12-04T09:00:00Z'},'next'),true);
+  assert.equal(check({start:'2026-12-06T01:00:00Z',end:'2026-12-06T05:00:00Z'},'next'),false);
+});
+
 test('le service worker signale les fichiers manquants et complète le cache du guide',async()=>{
   const origin='https://berouayel.github.io';
   const site=origin+'/compagnon-omra/';
@@ -167,7 +178,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v18'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v19'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

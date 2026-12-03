@@ -1,0 +1,26 @@
+const {test,expect}=require('@playwright/test');
+test('deux téléphones partagent programme et GPS, puis retirent la position',async({browser,baseURL})=>{
+  const a=await browser.newContext({baseURL,permissions:['geolocation'],geolocation:{latitude:24.469,longitude:39.611}});
+  const b=await browser.newContext({baseURL});const p=await a.newPage(),q=await b.newPage();
+  const form=page=>page.locator('#family-join-button');
+  try{
+    await p.goto('/compagnon-omra/#aujourdhui');await p.locator('#family-name').fill('Test A');await form(p).click();
+    await expect(p.locator('#family-group')).toBeVisible();
+    const invite=await p.evaluate(()=>location.origin+location.pathname+'#famille/'+JSON.parse(localStorage.getItem('omra-family-1')).room);
+    await q.goto(invite);await q.locator('#family-name').fill('Test B');await form(q).click();
+    await expect(q.locator('#family-people')).toContainText('Test A');
+    await q.locator('#family-plan').fill('Visite de Quba');await q.locator('#family-submit').click();
+    await p.reload();await expect(p.locator('#family-proposals')).toContainText('Visite de Quba');
+    await p.locator('#family-sharing').click();await expect(p.locator('#family-people a')).toBeVisible({timeout:20000});
+    await q.reload();await expect(q.locator('#family-people a')).toBeVisible();
+    await p.locator('#near-locate').click();await expect(p.locator('#near-list')).toContainText('Mosquée du Prophète');
+    await p.locator('#family-sharing').click();await expect(p.locator('#family-people a')).toHaveCount(0);
+    await q.reload();await expect(q.locator('#family-people')).toContainText('Test A');await expect(q.locator('#family-people a')).toHaveCount(0);
+    await q.locator('#language-toggle').click();await expect(q.locator('#bulletin-title')).toContainText('المدن الـ3');
+  }finally{
+    for(const page of [q,p]){if(await page.locator('#family-exit').isVisible().catch(()=>false)){
+      page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(form(page)).toBeVisible({timeout:10000});
+    }}
+    await a.close();await b.close();
+  }
+});

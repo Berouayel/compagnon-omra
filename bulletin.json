@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-03T22:55:00Z",
+  "sources": [
+    {
+      "name": "NCM · مكة",
+      "url": "https://www.ncm.gov.sa/ar/region/makkah",
+      "ok": true
+    },
+    {
+      "name": "Al Weeam",
+      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
+      "ok": true
+    },
+    {
+      "name": "Platinumlist",
+      "url": "https://jeddah.platinumlist.net/ar/calendar",
+      "ok": true
+    }
+  ],
+  "items": [
+    {
+      "city": "medina",
+      "title": [
+        "Prévision du 4 décembre pour la région de Médine : précipitations modérées à fortes par endroits.",
+        "توقعات 4 ديسمبر لمنطقة المدينة المنورة: أمطار متوسطة إلى غزيرة في أجزاء من المنطقة."
+      ],
+      "kind": "weather",
+      "start": "2026-12-04T00:00:00+03:00",
+      "end": "2026-12-05T00:00:00+03:00",
+      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
+      "source": "Al Weeam"
+    },
+    {
+      "city": "makkah",
+      "title": [
+        "Pluies modérées à fortes prévues le 4 décembre, y compris à La Mecque. Risque de ruissellement.",
+        "أمطار متوسطة إلى غزيرة متوقعة في 4 ديسمبر تشمل العاصمة المقدسة مع احتمال جريان السيول."
+      ],
+      "kind": "weather",
+      "start": "2026-12-04T00:00:00+03:00",
+      "end": "2026-12-05T00:00:00+03:00",
+      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
+      "source": "Al Weeam"
+    },
+    {
+      "city": "jeddah",
+      "title": [
+        "Faibles pluies prévues à Djeddah le 4 décembre.",
+        "يتوقع هطول أمطار خفيفة في جدة يوم 4 ديسمبر."
+      ],
+      "kind": "weather",
+      "start": "2026-12-04T00:00:00+03:00",
+      "end": "2026-12-05T00:00:00+03:00",
+      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
+      "source": "Al Weeam"
+    },
+    {
+      "city": "jeddah",
+      "title": [
+        "Dans son point de 12 h 06, le NCM signalait une vigilance jaune pour vent à Djeddah le 3 décembre.",
+        "شمل تحديث الأرصاد عند 12:06 تنبيهًا أصفر لرياح نشطة في جدة يوم 3 ديسمبر."
+      ],
+      "published": "2026-12-03T12:06:00+03:00",
+      "kind": "warning",
+      "url": "https://www.ncm.gov.sa/ar/region/makkah",
+      "source": "NCM"
+    },
+    {
+      "city": "jeddah",
+      "kind": "event",
+      "title": [
+        "La pièce « The Red Hotel » est programmée du 3 au 5 décembre. Horaires des séances sur la billetterie.",
+        "تُعرض مسرحية الفندق الأحمر من 3 إلى 5 ديسمبر. راجع التذاكر لتوقيت العرض."
+      ],
+      "start": "2026-12-03T00:00:00+03:00",
+      "end": "2026-12-06T00:00:00+03:00",
+      "url": "https://jeddah.platinumlist.net/ar/calendar",
+      "source": "Platinumlist"
+    }
+  ]
+}

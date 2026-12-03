@@ -255,6 +255,7 @@
     .weather-days time,.weather-days bdi{font-weight:700}
     .weather-days small{color:var(--muted);justify-self:end;text-align:end}
     .weather-city summary{cursor:pointer;font-weight:650}
+    #today-hub{display:grid;gap:14px;margin:16px 0}.day-box{border:1px solid var(--edge);padding:16px;border-radius:14px}.day-box h3,.day-box h4{margin:0 0 .5rem}.day-box p:empty{display:none}.day-box .btn{margin-block:4px}.day-box li{margin-block:.35rem}.day-box textarea{width:100%;font:inherit}.day-box [hidden]{display:none!important}#family-map{height:280px;position:relative;z-index:0;margin-block:10px}.city-brief{border-top:1px solid var(--edge);padding-block:12px}.city-brief details{margin-block:5px}.brief-item{padding:7px 0}.brief-item small{display:block}.day-box summary{cursor:pointer}
   </style>
 </head>
 <body>
@@ -284,6 +285,38 @@
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
+      <div id="today-hub">
+        <section class="day-box" aria-labelledby="family-title">
+          <h3 id="family-title" data-fr="Où est ma famille ?" data-ar="أين عائلتي؟">Où est ma famille ?</h3>
+          <div id="family-join"><p data-fr="Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position." data-ar="استخدموا رابط الدعوة الخاص نفسه. يختار كل شخص متى يشارك موقعه.">Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position.</p>
+            <label class="trip-field"><span data-fr="Votre prénom" data-ar="اسمك">Votre prénom</span><input id="family-name" autocomplete="given-name" maxlength="40"></label>
+            <button type="button" id="family-join-button" class="btn primary">Créer mon groupe familial</button>
+          </div>
+          <div id="family-group" hidden>
+            <div class="row"><button class="btn" type="button" id="family-invite" data-fr="Inviter la famille" data-ar="دعوة العائلة">Inviter la famille</button><button class="btn" id="family-sharing" type="button">Partager ma position</button><button class="btn" type="button" id="family-exit" data-fr="Quitter le groupe" data-ar="مغادرة المجموعة">Quitter le groupe</button></div>
+            <p data-fr="Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite." data-ar="تتحدّث المواقع عند ظهور التطبيق على الشاشة. وقت كل موقع هو توقيت آخر قراءة في السعودية.">Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite.</p>
+            <div id="family-map" hidden></div><small id="family-sync"></small><ul id="family-people"></ul>
+            <h4 data-fr="Le programme proposé par la famille" data-ar="برنامج اليوم المقترح من العائلة">Le programme proposé par la famille</h4>
+            <ul id="family-proposals"></ul><label class="trip-field"><span data-fr="Ma proposition pour aujourd’hui" data-ar="اقتراحي لليوم">Ma proposition pour aujourd’hui</span><textarea id="family-plan" maxlength="800" rows="2"></textarea></label>
+            <button class="btn" type="button" id="family-submit" data-fr="Partager ma proposition" data-ar="مشاركة اقتراحي">Partager ma proposition</button>
+          </div><p role="status" id="family-message"></p>
+        </section>
+        <section class="day-box" aria-labelledby="near-title">
+          <h3 id="near-title" data-fr="Autour de moi" data-ar="بالقرب مني">Autour de moi</h3>
+          <div class="row"><button class="btn" type="button" id="near-locate" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button><label><span data-fr="Rayon" data-ar="نطاق البحث">Rayon</span> <select id="near-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option></select></label></div>
+          <p id="near-count"></p><ul id="near-list"></ul><button type="button" class="btn" id="near-more" hidden data-fr="Voir tous les résultats" data-ar="عرض كل النتائج">Voir tous les résultats</button>
+          <button type="button" class="btn" id="near-external" hidden data-fr="Chercher aussi sur OpenStreetMap autour de moi" data-ar="البحث أيضًا في OpenStreetMap حولي">Chercher aussi sur OpenStreetMap autour de moi</button>
+          <p id="near-info" role="status"></p>
+        </section>
+        <section class="day-box" aria-labelledby="bulletin-title">
+          <h3 id="bulletin-title" data-fr="Bulletin des 3 villes" data-ar="نشرة المدن الـ3">Bulletin des 3 villes</h3>
+          <p id="bulletin-info" role="status"></p><div id="bulletin-cities"></div>
+          <details><summary><span data-fr="Sources et couverture" data-ar="المصادر ونطاق التغطية">Sources et couverture</span></summary>
+          <p data-fr="Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur." data-ar="تُميَّز التوقعات والتنبيهات الرسمية والأخبار الصحفية. قد لا تظهر بعض الإشعارات المحلية. قبل التنقل أو الزيارة، راجع الجهة المسؤولة.">Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur.</p>
+          <div class="row"><a href="https://www.ncm.gov.sa/ar" target="_blank" rel="noreferrer">NCM</a><a href="https://www.nusuk.sa/" target="_blank" rel="noreferrer">Nusuk</a><a href="https://sar.hhr.sa/" target="_blank" rel="noreferrer">Haramain</a><a href="https://www.jeddahairports.sa/" target="_blank" rel="noreferrer">JED</a><a href="https://www.tibahairports.com/" target="_blank" rel="noreferrer">MED</a></div>
+          <ul id="bulletin-sources"></ul></details><button class="btn" type="button" id="bulletin-refresh" data-fr="Actualiser le bulletin" data-ar="تحديث النشرة">Actualiser le bulletin</button>
+        </section>
+      </div>
       <div class="row">
         <label class="trip-field"><span id="trip-start-label">Date d’arrivée à Médine (facultative)</span><input id="trip-start" type="date" lang="en-GB" dir="ltr"></label>
         <label class="trip-field"><span id="trip-day-label">Étape du voyage</span><select id="trip-day"></select></label>
@@ -453,7 +486,9 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./offline.js?v=18"></script>
+  <script src="./family.js?v=19"></script>
+  <script src="./today-hub.js?v=19"></script>
+  <script src="./offline.js?v=19"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -720,6 +755,7 @@
       if (hash&&location.hash!==hash) history.pushState(null,'',hash);
       if (panel==='global') circuitMap.show();
       if (panel==='weather') weatherPanel.load();
+      if (panel==='today') todayHub.refresh();
     }
 
     function openTripEntry(id,focus=true) {
@@ -1279,6 +1315,7 @@
       tripUI.render();
       offlinePackage.render();
       weatherPanel.render();
+      todayHub.render();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
@@ -1573,6 +1610,7 @@
     window.addEventListener('appinstalled',()=>{byId('install').hidden=true;});
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
+    const todayHub=initTodayHub();
     applyLanguage();
     restoreLocation();
     offlinePackage.start();
