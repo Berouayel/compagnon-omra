@@ -228,3 +228,20 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   assert.equal(await response,'cached');
   handler.fetch({request:{method:'GET',url:'https://tile.openstreetmap.org/8/1/1.png'},respondWith:()=>assert.fail('External tile cached')});
 });
+
+test('une notification privée ouvre la bonne alerte, application fermée ou ouverte',async()=>{
+  const handlers={},shown=[],opened=[],messages=[],site='https://example.org/compagnon-omra/';
+  let tabs=[];
+  const worker={location:new URL('sw.js',site),addEventListener:(type,fn)=>{handlers[type]=fn;},
+    registration:{showNotification:async(title,options)=>shown.push({title,...options})},
+    clients:{matchAll:async()=>tabs,openWindow:async url=>opened.push(url)}};
+  vm.runInNewContext(read('sw.js'),{URL,self:worker,Set});
+  let task;const waitUntil=p=>{task=p;};
+  handlers.push({waitUntil});await task;assert.equal(shown.length,1);assert.ok(shown[0].vibrate.length);
+  assert.ok(!JSON.stringify(shown).includes('latitude'));
+  const click=()=>handlers.notificationclick({waitUntil,notification:{data:shown[0].data,close(){}}});
+  click();await task;assert.deepEqual(opened,[site+'#alerte']);
+  tabs=[{url:site+'#omra',focus:async()=>{},postMessage:m=>messages.push(m.type)}];
+  handlers.push({waitUntil});await task;click();await task;
+  assert.deepEqual(messages,['omra-alarm','omra-alarm-open']);
+});

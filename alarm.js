@@ -113,7 +113,7 @@ function initFamilyAlarm(ui,session,api){
     const fix=gps();notify(['Envoi de l’alerte à la famille…','جارٍ إرسال التنبيه إلى العائلة…']);
     try{
       const result=await request('start',{id},s);if(s!==session())return;
-      localRequest=result.id;
+      localRequest='';
       notify(result.enabled?[('Alerte publiée. Notifications acceptées par le service : '+result.accepted+' / '+result.enabled+'.'),('نُشر التنبيه. الإشعارات التي قبلتها الخدمة: '+result.accepted+' / '+result.enabled+'.')]:['Alerte publiée dans le guide. Aucun autre téléphone inscrit aux notifications.','نُشر التنبيه في الدليل. لم يسجّل أي هاتف آخر للإشعارات.']);
       refresh();await locate(result.id,s,fix);
     }catch(e){if(s===session())notify(e.message==='429'?['Patientez une minute avant une nouvelle alerte.','انتظر دقيقة قبل إرسال تنبيه جديد.']:['Envoi non confirmé. Vérifiez la connexion et réessayez.','لم يتأكد الإرسال. تحقّق من الاتصال وأعد المحاولة.']);}
