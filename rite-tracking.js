@@ -152,7 +152,7 @@
   else window.riteTracking = api;
 })();
 
-function initRiteTracking({el, t, getCount, onCount}) {
+function initRiteTracking({el, t, geo, getCount, onCount}) {
   const {createDetector} = window.riteTracking;
   const detectors = {tawaf:createDetector(), sai:createDetector()};
   const button = el('rite-auto-toggle');
@@ -174,7 +174,6 @@ function initRiteTracking({el, t, getCount, onCount}) {
     paused:['Suivi en pause. Revenez à « Suivre ma Omra » avec l’écran allumé.', 'التتبّع متوقف مؤقتًا. ارجع إلى «تابع عمرتي» والشاشة مضاءة.'],
     complete:['Les deux compteurs indiquent 7 sur 7.', 'يشير العدّادان إلى 7 من 7.']
   };
-  const geo = navigator.geolocation;
   let enabled = false;
   let panelVisible = false;
   let watchId = null;

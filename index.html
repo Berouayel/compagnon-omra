@@ -75,6 +75,24 @@
     .visual svg{display:block;width:100%;height:auto;direction:ltr}
     .caption{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:6px 0 0;font-size:.76rem;color:#e2ebe2}
     .caption a{color:#fff3d4}
+    .haram-map{padding:13px;background:#173d31;color:white}
+    .haram-map h3{margin:0 0 9px;font-size:1.02rem}
+    .haram-map svg{display:block;width:100%;height:auto;direction:ltr;overflow:hidden;border-radius:9px;background:#f1efe6}
+    .haram-map .caption{flex-wrap:wrap}
+    .haram-map-road{fill:none;stroke:#d3cfc1;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+    .haram-map-road.main{stroke:#c9b794;stroke-width:2.45}
+    .haram-map-road.foot{stroke:#bdb9aa;stroke-width:1.05;stroke-dasharray:2 2}
+    .haram-map-area.haram{fill:#b6d8c9;stroke:#427864;stroke-width:1.2}
+    .haram-map-area.clock{fill:#ead4a8;stroke:#856645;stroke-width:1.25}
+    .haram-map-area.kaaba{fill:#182523;stroke:#f3f0e4;stroke-width:.6}
+    .haram-map-label{font:700 15px system-ui,sans-serif;fill:#1c3731;stroke:#f1efe6;stroke-width:2.8;stroke-linejoin:round;paint-order:stroke}
+    .haram-map-label.major{font-size:19px}
+    .haram-map-label.scale{font-size:11px}
+    .haram-map-guide{fill:none;stroke:#34524a;stroke-width:1.5;stroke-linecap:round}
+    .haram-map-place{fill:#356b5c;stroke:#f1efe6;stroke-width:1.4}
+    .haram-map-place.hotel{fill:#8d642e}
+    .rite-diagram-details>summary{padding:12px 14px;color:#254a3e;cursor:pointer;font-weight:700}
+    #rites-view.immersive .rite-diagram-details{display:none}
     .gps{padding:13px 14px 15px}
     .gps p{margin:6px 0;font-size:.85rem;color:var(--muted)}
     .gps p[role="status"]{font-weight:750;color:var(--ink)}
@@ -308,7 +326,7 @@
     .map-person:before,.today-pin.map-person{background:#873b85;border-radius:3px}.map-place:before,.today-pin.map-place{background:#9c5700;border-radius:50% 50% 0 50%}
     .today-pin.map-me{z-index:2}
     .local-map{height:300px;position:relative;z-index:0;background:#eee9d9;margin:.75rem 0}.travel-actions{margin-block:.5rem}.travel-actions a{flex:1}.outing-card{border-block-end:1px solid var(--edge);padding:.5rem 0}.outing-card h4{margin:0}.outing-card .row{align-items:center}.travel-check{display:block;margin-block:.5rem}.travel-check input{margin-inline-end:.6rem}
-    .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
+    .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
     .haram-crowd{display:grid;justify-items:start;gap:2px;width:100%;padding:10px 14px;background:#edf3ea;border-color:#b8cbbd;text-align:start}
     .haram-crowd small{color:var(--muted);font-weight:500}
     #omra-progress{margin-block:12px;background:var(--white)}
@@ -555,15 +573,34 @@
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
         <aside class="card" aria-label="Repères du parcours">
-          <div class="visual">
-            <svg id="diagram" viewBox="0 0 460 330" role="img" aria-labelledby="diagram-title"></svg>
-            <div class="caption"><span id="diagram-caption">Plan de repérage</span><a id="map-link" href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=21.42165%2C39.82635&amp;zoom=17&amp;basemap=satellite" target="_blank" rel="noopener noreferrer">Vue satellite Google Maps</a></div>
-          </div>
-          <section class="gps" id="gps-panel" aria-label="Position en direct">
-            <div class="row"><button class="btn" type="button" id="gps-toggle">Activer ma position</button></div>
-            <p id="gps-status" role="status">Le GPS est désactivé.</p>
-            <p>Le point de position et la distance à vol d’oiseau servent à vous situer dehors. Votre position reste sur cet appareil.</p>
+          <section class="haram-map" aria-labelledby="haram-map-title">
+            <h3 id="haram-map-title">Carte fixe · Fairmont et Haram</h3>
+            <svg id="haram-map" viewBox="0 0 440 554" role="img" aria-labelledby="haram-map-description">
+              <title id="haram-map-description">Carte fixe du Fairmont et du Haram</title>
+              <g id="haram-map-base"></g>
+              <g id="haram-map-person" visibility="hidden" aria-hidden="true">
+                <circle id="haram-map-accuracy" r="2" fill="#3285ff" fill-opacity=".22" stroke="#2565ca" stroke-opacity=".55" stroke-width="1"/>
+                <path id="haram-map-heading" visibility="hidden" d="M0 -16l6 8H-6Z" fill="#1760dc" stroke="white" stroke-width="1.2"/>
+                <circle r="6.5" fill="#1760dc" stroke="white" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <div class="caption">
+              <span id="haram-map-caption">Nord en haut · Hors ligne</span>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+            </div>
           </section>
+          <section class="gps" id="gps-panel" aria-label="Position en direct">
+            <div class="row"><button class="btn" type="button" id="gps-toggle" aria-pressed="false">Afficher ma position</button></div>
+            <p id="gps-status" role="status">Le GPS est désactivé.</p>
+            <p>Le point bleu se déplace avec vous. Gardez la page ouverte. Votre position reste sur cet appareil.</p>
+          </section>
+          <details class="rite-diagram-details" id="rite-diagram-details" hidden>
+            <summary id="rite-diagram-toggle">Voir le schéma du rite</summary>
+            <div class="visual">
+              <svg id="diagram" viewBox="0 0 460 330" role="img" aria-labelledby="diagram-title"></svg>
+              <div class="caption"><span id="diagram-caption">Schéma du rite · non à l’échelle</span></div>
+            </div>
+          </details>
         </aside>
         <article class="card guide">
           <div class="overline" id="stage-number"></div>
@@ -679,8 +716,8 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=38"></script>
-  <script src="./rite-tracking.js?v=38"></script>
+  <script src="./content.js?v=39"></script>
+  <script src="./rite-tracking.js?v=39"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -697,6 +734,7 @@
   <script src="./trip-ui.js?v=17"></script>
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=27"></script>
+  <script src="./haram-map.js?v=39"></script>
   <script src="./stay.js?v=35"></script>
   <script src="./dua-audio.js?v=34"></script>
   <script src="./alarm.js?v=35"></script>
@@ -704,7 +742,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=38"></script>
+  <script src="./offline.js?v=39"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -797,7 +835,6 @@
       {id:'safa',label:'Safa',lat:21.42183,lon:39.82749,color:'#0288d1',dx:16,dy:6},
       {id:'marwa',label:'Marwa',lat:21.42524,lon:39.82726,color:'#a44de0',dx:16,dy:4}
     ];
-    const gate = landmarks[1];
     const byId = id => document.getElementById(id);
     const storageKey = 'compagnon-omra-v1';
     const languageKey = 'compagnon-omra-language';
@@ -806,13 +843,11 @@
       turns:'Tours terminés',legs:'Trajets terminés',toMarwa:'Safa vers Marwa',toSafa:'Marwa vers Safa',
       tawafDone:'Tawaf terminé. Passez aux deux rak‘ats.',saiDone:'Sa’i terminé à Marwa. Passez à la coupe des cheveux.',
       plusTurn:'Valider un tour',plusLeg:'Valider un trajet',
-      overview:'Repères géographiques · nord en haut',schematic:'Schéma du rite · non à l’échelle',
-      diagramTitle:'Repères du Fairmont, de la porte, de la Kaaba, de Safa et de Marwa',
-      north:'N',stone:'Pierre Noire',arrived:'Arrivée à Marwa',
-      gpsOn:'Activer ma position',gpsOff:'Arrêter le GPS',gpsIdle:'Le GPS est désactivé.',
+      stone:'Pierre Noire',arrived:'Arrivée à Marwa',
+      gpsOn:'Afficher ma position',gpsOff:'Arrêter le suivi sur la carte',gpsIdle:'Le GPS est désactivé.',
       gpsSearch:'Recherche de votre position…',gpsSecure:'La position nécessite un navigateur compatible et une page HTTPS.',
-      gpsDenied:'Position non autorisée. Vous pouvez continuer avec Google Maps ou les repères.',
-      gpsUnavailable:'Position indisponible pour le moment. Suivez les panneaux à l’extérieur.',
+      gpsDenied:'Autorisez la localisation dans les réglages du téléphone pour afficher votre position.',
+      gpsUnavailable:'Signal GPS indisponible. Le point réapparaîtra dès qu’une position sera reçue.',
       offlineReady:'Guide prêt hors connexion',offlineUnavailable:'Mode hors connexion indisponible',
       resetConfirm:'Remettre les deux compteurs à zéro et revenir au Fairmont ?'
     };
@@ -826,11 +861,8 @@
     });
     const diagram = byId('diagram');
     const svgNs = 'http://www.w3.org/2000/svg';
-    const screenScale = Math.PI / 180;
     let locationFix = null;
-    let watch = null;
-    let gpsActive = false;
-    let gpsGeneration = 0;
+    let mapWatch = null;
     let gpsStatus = 'gpsIdle';
     let lang = 'fr';
     let visitCity = travelSections[0].id;
@@ -962,10 +994,7 @@
     let activePanel;
     function setPanel(panel,hash=panelHashes[panel]) {
       const stories=panel==='guide'&&(hash??location.hash)==='#mes-parcours';
-      if (activePanel==='guide'&&(panel!=='guide'||stories)&&gpsActive) {
-        stopGps();
-        renderDiagram();
-      }
+      if (activePanel==='guide'&&(panel!=='guide'||stories)) stopGps();
       activePanel=panel;
       if(panel==='guide'){
         byId('stories-view').hidden=!stories;
@@ -1595,13 +1624,13 @@
         target.replaceChildren(card);
       }
       circuitMap.translate();
+      haramMap.translate();
       renderGps();
       render();
     }
 
     function selectStage(index,focusTitle=false) {
       if (index < 0 || index >= stages.length) return;
-      if (!stages[index].outside) stopGps();
       state.stage = index;
       save();
       render();
@@ -1628,7 +1657,7 @@
         return item;
       }));
       byId('stage-note').textContent = stage.note;
-      byId('gps-panel').hidden = !stage.outside;
+      byId('rite-diagram-details').hidden = stage.graphic==='overview';
       byId('ihram-reminder').hidden = !stage.outside;
       byId('walking-links').hidden = !stage.outside;
       const access=stage.outside?arrivalCard(stage.active==='hotel'?'fairmont':'haram'):null;
@@ -1700,10 +1729,6 @@
       return node;
     }
 
-    function mapXY(lat,lon) {
-      return [230+(lon-39.82655)*31660,297-(lat-21.4177)*34000];
-    }
-
     function textAt(x,y,label,anchor='middle',size=16,fill='#f8f6ec') {
       svg('text',{x,y,'text-anchor':anchor,fill,'font-size':size,'font-weight':700},label);
     }
@@ -1711,28 +1736,9 @@
     function renderDiagram() {
       const stage=stageAt(state.stage);
       diagram.replaceChildren();
-      byId('diagram-caption').textContent=tr(stage.graphic==='overview'?'overview':'schematic');
-      svg('title',{id:'diagram-title'},stage.graphic==='overview'?tr('diagramTitle'):stage.title);
-      if (stage.graphic==='overview') {
-        for (let i=30;i<460;i+=40) svg('path',{d:'M'+i+' 0v330',stroke:'#36584b','stroke-width':1});
-        for (let i=15;i<330;i+=40) svg('path',{d:'M0 '+i+'h460',stroke:'#36584b','stroke-width':1});
-        textAt(428,29,tr('north'),'middle',13);
-        svg('path',{d:'M428 35v21m-5-16 5-5 5 5',stroke:'#f6d48c','stroke-width':2,fill:'none'});
-        if (locationFix && stage.outside) {
-          const [x,y]=mapXY(locationFix.latitude,locationFix.longitude);
-          if (x>6 && x<454 && y>6 && y<324) {
-            const radius=Math.min(120,locationFix.accuracy*.306);
-            svg('circle',{cx:x,cy:y,r:radius,fill:'#91daff',opacity:.20});
-            svg('circle',{cx:x,cy:y,r:6,fill:'#a9e3ff',stroke:'#fff','stroke-width':2});
-          }
-        }
-        for (const point of landmarks) {
-          const [x,y]=mapXY(point.lat,point.lon);
-          if (stage.active===point.id) svg('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#f1d089','stroke-width':2});
-          svg('circle',{cx:x,cy:y,r:8,fill:point.color,stroke:'#fdf9e7','stroke-width':2});
-          textAt(x+point.dx,y+point.dy,landmarkText(point),point.dx<0?'end':'start',15);
-        }
-      } else if (stage.graphic==='tawaf') {
+      if (stage.graphic==='overview') return;
+      svg('title',{id:'diagram-title'},stage.title);
+      if (stage.graphic==='tawaf') {
         svg('ellipse',{cx:213,cy:151,rx:105,ry:79,fill:'none',stroke:'#7a9e83','stroke-width':6,'stroke-dasharray':'5 9'});
         svg('path',{d:'M224 72h-25m8-8-8 8 8 8M199 230h25m-8-8 8 8-8 8',stroke:'#f6d48c','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});
         svg('rect',{x:163,y:118,width:100,height:67,rx:4,fill:'#071d18',stroke:'#719282','stroke-width':1});
@@ -1755,65 +1761,39 @@
       }
     }
 
-    function distanceToGate(coords) {
-      const lat1=coords.latitude*screenScale, lat2=gate.lat*screenScale;
-      const dLat=(gate.lat-coords.latitude)*screenScale, dLon=(gate.lon-coords.longitude)*screenScale;
-      const a=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
-      return 12742000*Math.asin(Math.min(1,Math.sqrt(a)));
-    }
-
     function renderGps() {
-      byId('gps-toggle').textContent=tr(gpsActive?'gpsOff':'gpsOn');
-      if (!locationFix) {
-        byId('gps-status').textContent=tr(gpsStatus);
-        return;
-      }
-      const meters=distanceToGate(locationFix);
-      const distance=meters>=1000
-        ? numeral(meters/1000)+(lang==='ar'?' كم':' km')
-        : numeral(Math.round(meters/10)*10)+(lang==='ar'?' م':' m');
-      const accuracy=numeral(Math.round(locationFix.accuracy));
-      byId('gps-status').textContent=lang==='ar'
-        ? 'باب الملك عبد العزيز على بُعد '+distance+' بخط مستقيم · دقة الموقع ± '+accuracy+' م.'
-        : 'Porte King Abdulaziz à '+distance+' à vol d’oiseau · précision ± '+accuracy+' m.';
+      const toggle=byId('gps-toggle');
+      toggle.textContent=tr(mapWatch===null?'gpsOn':'gpsOff');
+      toggle.setAttribute('aria-pressed',String(mapWatch!==null));
+      // The automatic count already supplies the point when the map is not its own subscriber.
+      toggle.hidden=mapWatch===null && (gpsStatus==='gpsSearch' || gpsStatus==='gpsFix');
+      const message=haramMap.showPosition(locationFix) ?? tr(gpsStatus);
+      if (byId('gps-status').textContent!==message) byId('gps-status').textContent=message;
     }
 
-    function stopGps(message='gpsIdle') {
-      gpsGeneration+=1;
-      if (watch!==null) navigator.geolocation.clearWatch(watch);
-      watch=null;
-      gpsActive=false;
-      locationFix=null;
-      gpsStatus=message;
+    function stopGps() {
+      if (mapWatch===null) return;
+      const id=mapWatch;
+      mapWatch=null;
+      omraLocation.clearWatch(id);
       renderGps();
     }
 
     function toggleGps() {
-      if (gpsActive) { stopGps(); renderDiagram(); return; }
+      if (mapWatch!==null) { stopGps(); return; }
       if (!isSecureContext || !navigator.geolocation) {
         gpsStatus='gpsSecure';
         renderGps();
         return;
       }
-      const generation=++gpsGeneration;
-      gpsActive=true;
-      gpsStatus='gpsSearch';
+      try {
+        mapWatch=omraLocation.watchPosition(()=>{},error=>{
+          if (error.code===1) stopGps();
+        });
+      } catch {
+        gpsStatus='gpsUnavailable';
+      }
       renderGps();
-      watch=navigator.geolocation.watchPosition(position=>{
-        if (generation!==gpsGeneration) return;
-        locationFix=position.coords;
-        renderGps();
-        renderDiagram();
-      },error=>{
-        if (generation!==gpsGeneration) return;
-        if (error.code===1) stopGps('gpsDenied');
-        else {
-          locationFix=null;
-          gpsStatus='gpsUnavailable';
-          renderGps();
-        }
-        renderDiagram();
-      },{enableHighAccuracy:true,timeout:16000,maximumAge:4000});
     }
 
     const tripUI=createTripUI({
@@ -1842,12 +1822,8 @@
       heading.focus({preventScroll:true});
       heading.scrollIntoView({block:'start'});
     });
-    document.addEventListener('visibilitychange',()=>{
-      if (document.hidden&&gpsActive) {
-        stopGps();
-        renderDiagram();
-      }
-    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden) stopGps();});
+    window.addEventListener('pagehide',stopGps);
     byId('language-toggle').addEventListener('click',()=>{
       lang=lang==='ar'?'fr':'ar';
       try { localStorage.setItem(languageKey,lang); } catch {}
@@ -1931,8 +1907,14 @@
     }
     byId('ritual-mode').onclick=()=>{ritualFocus=!ritualFocus;updateRitualMode();};
     const salatPanel=createSalatPanel();
+    const haramMap=initHaramMap({el:byId,t:bilingual,streets:hotelStreets.fairmont,landmarks,numeral});
+    const omraLocation=navigator.geolocation ? createOmraLocation(navigator.geolocation,(status,coords)=>{
+      gpsStatus=status;
+      locationFix=coords;
+      renderGps();
+    }) : null;
     const riteTrackingUI=initRiteTracking({
-      el:byId,t:bilingual,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
+      el:byId,t:bilingual,geo:omraLocation,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
     });
     applyLanguage();
     restoreLocation();

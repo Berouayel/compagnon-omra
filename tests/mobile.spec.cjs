@@ -190,3 +190,63 @@ test('le comptage GPS détecte les deux rites sans appui entre les deux',async({
   await page.locator('#language-toggle').click();
   await expect(status).toHaveText('يشير العدّادان إلى 7 من 7.');
 });
+
+test('la carte du Haram reste fixe et hors ligne pendant que le point GPS avance',async({page,context})=>{
+  await page.addInitScript(()=>{
+    let watches=0, cleared=0, update;
+    Object.defineProperties(navigator.geolocation,{
+      watchPosition:{value:success=>{update=success;return ++watches;}},
+      clearWatch:{value:()=>{cleared++;}}
+    });
+    window.mapGPS={
+      emit(latitude,longitude,accuracy=6){update({coords:{latitude,longitude,accuracy,heading:90,speed:1.2},timestamp:Date.now()});},
+      counts:()=>[watches,cleared]
+    };
+  });
+  await page.goto('/compagnon-omra/#omra');
+  const map=page.locator('#haram-map');
+  const person=page.locator('#haram-map-person');
+  const gps=page.locator('#gps-toggle');
+  const originalView=await map.getAttribute('viewBox');
+  const haramOutline=page.locator('#haram-map-base .haram-map-area.haram');
+  await expect(haramOutline).toHaveCount(1);
+  await expect(page.locator('#haram-map-base .haram-map-area.clock')).toHaveCount(1);
+  await expect(page.locator('#haram-map-base .haram-map-area.kaaba')).toHaveCount(1);
+  await expect(person).toHaveAttribute('visibility','hidden');
+  await gps.click();
+  await page.evaluate(()=>window.mapGPS.emit(21.4180383,39.825302));
+  await expect(person).toHaveAttribute('visibility','visible');
+  await expect(page.locator('#haram-map-heading')).toHaveAttribute('transform','rotate(90)');
+  await expect(page.locator('#gps-status')).toContainText('± 6 m');
+  const hotelPosition=await person.getAttribute('transform');
+  await page.locator('#progress-tawaf').click();
+  await expect(map).toBeVisible();
+  await page.evaluate(()=>window.mapGPS.emit(21.42250,39.82613));
+  await expect(person).not.toHaveAttribute('transform',hotelPosition);
+  await expect(map).toHaveAttribute('viewBox',originalView);
+  await page.evaluate(()=>window.mapGPS.emit(21.4230,39.82620,150));
+  await expect(person).toHaveAttribute('visibility','hidden');
+  await expect(page.locator('#gps-status')).toContainText('trop imprécise');
+  await page.evaluate(()=>window.mapGPS.emit(21.4300,39.82620));
+  await expect(person).toHaveAttribute('visibility','hidden');
+  await expect(page.locator('#gps-status')).toContainText('hors de la zone');
+
+  const countToggle=page.locator('#rite-auto-toggle');
+  await countToggle.click();
+  await page.evaluate(()=>window.mapGPS.emit(21.42250,39.82617));
+  await expect(person).toHaveAttribute('visibility','visible');
+  expect(await page.evaluate(()=>window.mapGPS.counts())).toEqual([1,0]);
+  await gps.click();
+  await expect(person).toHaveAttribute('visibility','visible');
+  await countToggle.click();
+  await expect(person).toHaveAttribute('visibility','hidden');
+  expect(await page.evaluate(()=>window.mapGPS.counts())).toEqual([1,1]);
+
+  await expect(page.locator('#offline-state')).toHaveText('Guide prêt hors connexion',{timeout:20000});
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(haramOutline).toHaveCount(1);
+  await expect(map).toHaveAttribute('viewBox',originalView);
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('#haram-map-title')).toHaveText('خريطة ثابتة · فيرمونت والحرم');
+});
