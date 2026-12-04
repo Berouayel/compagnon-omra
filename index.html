@@ -327,13 +327,16 @@
       <section id="salat-today" class="day-box salat-hours"></section>
         <section class="day-box" aria-labelledby="family-title">
           <h3 id="family-title" data-fr="Où est ma famille ?" data-ar="أين عائلتي؟">Où est ma famille ?</h3>
-          <div id="family-join"><p data-fr="Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position." data-ar="استخدموا رابط الدعوة الخاص نفسه. يختار كل شخص متى يشارك موقعه.">Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position.</p>
+          <div id="family-join"><p data-fr="À l’inscription, autorisez le GPS pour partager votre position avec votre groupe privé. Le choix est mémorisé sur ce téléphone jusqu’à votre arrêt." data-ar="عند الانضمام اسمح بتحديد الموقع لمشاركته مع مجموعتك الخاصة. يحفظ اختيارك على هذا الهاتف حتى توقف المشاركة.">À l’inscription, autorisez le GPS pour partager votre position avec votre groupe privé. Le choix est mémorisé sur ce téléphone jusqu’à votre arrêt.</p>
             <label class="trip-field"><span data-fr="Votre prénom" data-ar="اسمك">Votre prénom</span><input id="family-name" autocomplete="given-name" maxlength="40"></label>
-            <button type="button" id="family-join-button" class="btn primary">Créer mon groupe familial</button>
+            <button type="button" id="family-join-button" class="btn primary">Créer le groupe et partager ma position</button>
+            <button type="button" id="family-join-only" class="btn" data-fr="Continuer sans partager" data-ar="المتابعة دون مشاركة الموقع">Continuer sans partager</button>
           </div>
           <div id="family-group" hidden>
             <div class="row"><button class="btn" type="button" id="family-invite" data-fr="Inviter la famille" data-ar="دعوة العائلة">Inviter la famille</button><button class="btn" id="family-sharing" type="button">Partager ma position</button><button class="btn" type="button" id="family-exit" data-fr="Quitter le groupe" data-ar="مغادرة المجموعة">Quitter le groupe</button></div>
-            <p data-fr="Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite." data-ar="تتحدّث المواقع عند ظهور التطبيق على الشاشة. وقت كل موقع هو توقيت آخر قراءة في السعودية.">Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite.</p>
+            <button type="button" class="btn" id="family-extend" hidden data-fr="Prolonger le partage sans limite de 8 h" data-ar="تمديد المشاركة دون حد 8 ساعات">Prolonger le partage sans limite de 8 h</button>
+            <p id="family-mode"></p>
+            <p data-fr="Le GPS se met à jour quand l’application est visible. Quand le téléphone se verrouille, la carte indique l’heure du dernier signal reçu, en heure saoudienne." data-ar="يتحدث الموقع عندما يكون التطبيق ظاهرا. عند قفل الهاتف تعرض الخريطة وقت آخر إشارة بتوقيت السعودية.">Le GPS se met à jour quand l’application est visible. Quand le téléphone se verrouille, la carte indique l’heure du dernier signal reçu, en heure saoudienne.</p>
             <small id="family-sync"></small><ul id="family-people"></ul>
             <h4 data-fr="Le programme proposé par la famille" data-ar="برنامج اليوم المقترح من العائلة">Le programme proposé par la famille</h4>
             <ul id="family-proposals"></ul><label class="trip-field"><span data-fr="Ma proposition pour aujourd’hui" data-ar="اقتراحي لليوم">Ma proposition pour aujourd’hui</span><textarea id="family-plan" maxlength="800" rows="2"></textarea></label>
@@ -535,10 +538,10 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./family.js?v=25"></script>
+  <script src="./family.js?v=26"></script>
   <script src="./today-hub.js?v=25"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=25"></script>
+  <script src="./offline.js?v=26"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {

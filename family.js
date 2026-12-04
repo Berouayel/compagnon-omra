@@ -12,8 +12,14 @@ function initFamily(ui) {
   let pending=invitation!==state.room?invitation:null;
   const save=()=>localStorage.setItem(key,JSON.stringify(state));
   let people=[],spots=[],plans=[],watch=null,lastSent=0,busy=false,seq=0;
-  let refreshAgain=false;
-  let statusPair=null,inFlight=Promise.resolve(),seen='';
+  let refreshAgain=false,joining=false,leaving=false,starting=false,lastFix=0,probing=false;
+  const gpsOptions={enableHighAccuracy:true,maximumAge:0,timeout:25000};
+  const enabled=()=>state.shareAlways===true||state.until>Date.now();
+  const firstFix=()=>new Promise(resolve=>{
+    if(!navigator.geolocation){resolve({unavailable:true});return;}
+    navigator.geolocation.getCurrentPosition(pos=>resolve({pos}),err=>resolve({err}),gpsOptions);
+  });
+  let statusPair=null,inFlight=Promise.resolve(),repair=Promise.resolve(),seen='';
   const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'}).format(new Date());
   const active=()=>valid(state.room)&&valid(state.writer)&&Boolean(state.name);
   const notice=pair=>{statusPair=pair;el('family-message').textContent=pair?t(...pair):'';};
@@ -27,7 +33,7 @@ function initFamily(ui) {
     return method==='GET'?res.json():null;
   }
   async function sync(){
-    if(!active()||document.hidden)return;
+    if(!active()||leaving||document.hidden)return;
     if(busy){refreshAgain=true;return;}
     busy=true; const room=state.room;
     try {
@@ -35,41 +41,79 @@ function initFamily(ui) {
       const [p,s,a]=await Promise.all([api('omra_people','GET',null,'?select=name,member&order=joined_at'),
         api('omra_positions','GET',null,'?select=member,lat,lon,accuracy,measured,expires'),
         api('omra_plans','GET',null,'?select=member,body&day=eq.'+day())]);
-      if(state.room!==room)return;
+      if(state.room!==room||leaving)return;
+      // A returning phone may have outlived the server's inactive-membership retention.
+      if(!p.some(person=>person.member===state.member)){
+        repair=api('omra_people','POST',{name:state.name});await repair;
+        if(state.room!==room||leaving)return;
+        p.push({member:state.member,name:state.name});
+      }
       people=p;spots=s;plans=a;seen=stamp(new Date());draw();
       if(statusPair?.[0].startsWith('Synchronisation indisponible'))notice(null);
     }catch{error();}finally{busy=false;if(refreshAgain){refreshAgain=false;sync();}}
   }
   async function clearRemote(){
     await api('omra_positions','DELETE',null,'?member=eq.'+state.member);
-    state.stopPending=false;save();
+    if(state.stopPending){state.stopPending=false;save();}
   }
   function stop(){
     if(watch!==null)navigator.geolocation.clearWatch(watch);
-    watch=null;seq++;state.until=0;state.stopPending=true;save();draw();
+    watch=null;seq++;starting=false;probing=false;state.shareAlways=false;state.until=0;state.stopPending=true;spots=spots.filter(s=>s.member!==state.member);save();draw();
     inFlight=inFlight.catch(()=>{}).then(clearRemote).then(()=>sync()).catch(error);
   }
-  function start(){
+  function receivedFix(pos,token){
+    if(token!==seq||!enabled()||document.hidden)return;
+    const now=Date.now();
+    const samples=[pos.timestamp,pos.timestamp/1000,pos.timestamp*1000];
+    const measured=samples.find(n=>Number.isFinite(n)&&n>1e12&&n<=now+1000)??now;
+    if(now-measured>60000||now-lastSent<12000)return;
+    lastFix=now;lastSent=now;
+    const accuracy=Number.isFinite(pos.coords.accuracy)&&pos.coords.accuracy>=0?Math.min(1000000,pos.coords.accuracy):1000000;
+    const expires=state.shareAlways?now+900000:Math.min(state.until,now+900000);
+    if(measured>=expires)return;
+    const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy,measured:new Date(measured).toISOString(),expires:new Date(expires).toISOString()};
+    inFlight=inFlight.catch(()=>{}).then(async()=>{
+      if(token!==seq||!enabled())return;
+      await api('omra_positions','POST',data);
+      if(token===seq){notice(null);await sync();}
+    }).catch(()=>{if(token===seq){lastSent=lastFix=0;error();}});
+  }
+  function gpsError(err,token){
+    if(token!==seq)return;
+    if(err.code===1){
+      stop();notice(['Localisation refusée. Vous pouvez l’autoriser dans les réglages du site, puis réactiver le partage.','رُفض إذن الموقع. يمكنك السماح به في إعدادات الموقع ثم تفعيل المشاركة.']);
+    }else notice(['En attente du signal GPS. Gardez l’application visible.','بانتظار إشارة الموقع. أبق التطبيق ظاهرا.']);
+  }
+  async function start(initial){
+    if(!active()||!enabled()||pending||starting||watch!==null)return;
     if(!navigator.geolocation){notice(['Géolocalisation indisponible.','تحديد الموقع غير متاح.']);return;}
-    if(watch!==null||!active())return;
-    if(!(state.until>Date.now()))state.until=Date.now()+8*3600000;
-    state.stopPending=false;save();const token=++seq;lastSent=0;
-    watch=navigator.geolocation.watchPosition(pos=>{
+    const token=++seq;lastSent=lastFix=0;starting=true;
+    if(initial){
+      const fix=await initial;
       if(token!==seq)return;
-      if(Date.now()>=state.until){stop();return;}
-      if(Date.now()-lastSent<12000)return;
-      lastSent=Date.now();
-      const received=Date.now();
-      const samples=[pos.timestamp,pos.timestamp/1000,pos.timestamp*1000];
-      const measured=samples.find(n=>Number.isFinite(n)&&n>1e12&&n<=received+1000)??received;
-      if(received-measured>60000)return;
-      const accuracy=Number.isFinite(pos.coords.accuracy)&&pos.coords.accuracy>=0?Math.min(1000000,pos.coords.accuracy):1000000;
-      const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy,measured:new Date(measured).toISOString(),expires:new Date(state.until).toISOString()};
-      inFlight=inFlight.catch(()=>{}).then(async()=>{if(token===seq){await api('omra_positions','POST',data);await sync();}}).catch(error);
-    },e=>{if(e.code===1) stop();notice(e.code===1?['Autorisez la localisation dans les réglages de ce site.','اسمح بتحديد الموقع في إعدادات هذا الموقع.']:['En attente du signal GPS. Gardez l’application visible.','بانتظار إشارة الموقع. أبقِ التطبيق ظاهرًا.']);},{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
+      if(fix.err?.code===1){gpsError(fix.err,token);return;}
+      if(fix.pos)receivedFix(fix.pos,token);
+    }
+    starting=false;
+    if(document.hidden)return;
+    watch=navigator.geolocation.watchPosition(pos=>receivedFix(pos,token),err=>gpsError(err,token),gpsOptions);
     draw();
   }
-  async function join(){
+  function enable(initial){
+    state.shareAlways=true;state.until=0;state.stopPending=false;save();notice(null);draw();start(initial);
+  }
+  function renew(){
+    if(probing||watch===null||Date.now()-lastFix<60000)return;
+    const token=seq;probing=true;
+    firstFix().then(result=>{
+      if(token!==seq)return;
+      probing=false;
+      if(result.pos)receivedFix(result.pos,token);
+      else if(result.err)gpsError(result.err,token);
+    });
+  }
+  async function join(share){
+    if(joining)return;
     const name=el('family-name').value.trim().slice(0,40);
     if(!name){el('family-name').focus();return;}
     const previous=state;
@@ -77,24 +121,30 @@ function initFamily(ui) {
       if(!confirm(t('Quitter votre groupe pour rejoindre celui de cette invitation ?','هل تريد مغادرة مجموعتك والانضمام إلى مجموعة الدعوة؟')))return;
       try{await leave(false);}catch{error();return;}
     }
+    joining=true;
+    const initial=share?firstFix():null;
     state={room:pending||state.room||random(),writer:state.writer||random(),name};
     try{
       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.writer));
       state.member=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-      await api('omra_people','POST',{name});save();pending=null;notice(null);render();await sync();
-    }catch{state=active()&&previous.room===state.room?previous:{};error();}
+      await api('omra_people','POST',{name});save();pending=null;notice(null);render();if(share)enable(initial);await sync();
+    }catch{state=active()&&previous.room===state.room?previous:{};error();}finally{joining=false;}
   }
   async function leave(ask=true){
     if(ask&&!confirm(t('Quitter le groupe et retirer vos données partagées ?','هل تريد مغادرة المجموعة وحذف بياناتك المشتركة؟')))return;
+    leaving=true;
     if(watch!==null)navigator.geolocation.clearWatch(watch);
-    watch=null;seq++;await inFlight.catch(()=>{});
-    await api('omra_people','DELETE',null,'?member=eq.'+state.member);
+    watch=null;seq++;starting=false;probing=false;
+    try{await Promise.allSettled([inFlight,repair]);await api('omra_people','DELETE',null,'?member=eq.'+state.member);}
+    finally{leaving=false;}
     state={};save();people=[];spots=[];plans=[];seen='';notice(null);render();
   }
   const colors=['#185b81','#924018','#187047','#704094','#94671b','#1d6870','#913653'];
   function draw(){
     if(!active())return;
-    el('family-sharing').textContent=watch!==null?t('Arrêter le partage','إيقاف المشاركة'):t('Partager ma position · 8 h','مشاركة موقعي · 8 ساعات');
+    el('family-sharing').textContent=enabled()?t('Arrêter le partage','إيقاف المشاركة'):t('Activer le partage continu','تفعيل المشاركة المستمرة');
+    el('family-extend').hidden=!(state.until>Date.now()&&!state.shareAlways);
+    el('family-mode').textContent=state.shareAlways?t('Partage activé jusqu’à votre arrêt. Il reprend à la réouverture de l’application.','المشاركة مستمرة حتى توقفها، وتستأنف عند فتح التطبيق.'):enabled()?t('Partage temporaire en cours.','المشاركة المؤقتة مفعلة.'):t('Le partage familial est désactivé sur cet appareil.','المشاركة العائلية متوقفة على هذا الجهاز.');
     el('family-sync').textContent=seen?t('Groupe actualisé à ','آخر تحديث للمجموعة ')+seen:'';
     const list=el('family-people'),proposalList=el('family-proposals');list.replaceChildren();proposalList.replaceChildren();
     const current=spots.filter(s=>Date.parse(s.expires)>Date.now());
@@ -119,23 +169,44 @@ function initFamily(ui) {
   function render(){
     const joined=active()&&!pending;
     el('family-join').hidden=joined;el('family-group').hidden=!joined;
-    el('family-join-button').textContent=pending?t('Rejoindre la famille','الانضمام للعائلة'):t('Créer mon groupe familial','إنشاء مجموعة العائلة');
+    el('family-join-button').textContent=pending?t('Rejoindre et partager ma position','الانضمام ومشاركة موقعي'):t('Créer le groupe et partager ma position','إنشاء المجموعة ومشاركة موقعي');
     notice(statusPair);if(joined)draw();else ui.nearby.family([]);
   }
-  el('family-join-button').onclick=join;
+  el('family-join-button').onclick=()=>join(true);
+  el('family-join-only').onclick=()=>join(false);
   el('family-invite').onclick=async()=>{
     const url=location.origin+location.pathname+'#famille/'+state.room;
     try{if(navigator.share)await navigator.share({title:document.title,url});else await navigator.clipboard.writeText(url);
       notice([navigator.share?'Invitation partagée.':'Lien privé copié.',navigator.share?'تمت مشاركة الدعوة.':'تم نسخ الرابط الخاص.']);}
     catch(e){if(e.name!=='AbortError')window.prompt(t('Copier ce lien privé','انسخ الرابط الخاص'),url);}
   };
-  el('family-sharing').onclick=()=>watch!==null?stop():start();
+  el('family-sharing').onclick=()=>enabled()?stop():enable(firstFix());
+  el('family-extend').onclick=()=>enable();
   el('family-exit').onclick=()=>leave().catch(error);
   el('family-submit').onclick=async()=>{
     const body=el('family-plan').value.trim();if(!body){el('family-plan').focus();return;}
     try{await api('omra_plans','POST',{body,day:day()});el('family-plan').value='';await sync();notice(['Programme partagé avec la famille.','تمت مشاركة البرنامج مع العائلة.']);}catch{error();}
   };
-  const refresh=()=>{if(!active()||pending)return;if(watch!==null&&Date.now()>=state.until)stop();else if(state.until>Date.now()&&watch===null)start();sync();};
+  const refresh=()=>{
+    if(!active()||pending||document.hidden||joining||leaving)return;
+    if(enabled()){
+      if(watch===null)start();else renew();
+    }else if(watch!==null||state.until>0)stop();
+    sync();
+  };
+  window.addEventListener('storage',event=>{
+    if(event.key!==key)return;
+    let next;
+    try{next=JSON.parse(event.newValue)||{};}catch{return;}
+    const changedRoom=state.room!==next.room;
+    if(changedRoom||state.shareAlways!==next.shareAlways||state.until!==next.until){
+      if(watch!==null)navigator.geolocation.clearWatch(watch);
+      watch=null;seq++;starting=false;probing=false;
+      if(changedRoom){people=[];spots=[];plans=[];seen='';}
+    }
+    state=next;render();refresh();
+  });
+  window.addEventListener('pageshow',refresh);
   window.setInterval(refresh,20000);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);
   render();refresh();return {render,refresh};
 }
