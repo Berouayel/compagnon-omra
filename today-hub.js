@@ -32,7 +32,17 @@ function createTodayMap({el,t,node,link}){
     if(!visible||typeof L==='undefined'){framing='';return;}
     if(!map){
       map=L.map(el('family-map'),{scrollWheelZoom:false}).setView(anchor,15);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+      const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+      if(typeof IntersectionObserver==='undefined')tiles.addTo(map);
+      else{
+        const observer=new IntersectionObserver(entries=>{
+          if(entries.some(entry=>entry.isIntersecting)){
+            observer.disconnect();
+            tiles.addTo(map);
+          }
+        },{rootMargin:'140px'});
+        observer.observe(el('family-map'));
+      }
     }
     map.invalidateSize({pan:false});
     const active=new Set();

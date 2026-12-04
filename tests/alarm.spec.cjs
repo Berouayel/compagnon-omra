@@ -39,11 +39,11 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     expect(config).toEqual({code:200,valid:true,privateKey:false});
     await p.bringToFront();
     await p.evaluate(()=>{location.hash='hotel';});
-    const alarm=p.locator('header #alarm-send');
+    const alarm=p.locator('.app-toolbar #alarm-send');
     for(const label of ['Alerte','تنبيه']){
       await expect(alarm).toHaveText(label);
       const button=await alarm.boundingBox();
-      const row=await p.locator('header .header-row').boundingBox();
+      const row=await p.locator('.header-row').boundingBox();
       expect(button.x).toBeCloseTo(row.x);
       expect(button.y+button.height).toBeLessThan(row.y);
       await p.locator('#language-toggle').click();

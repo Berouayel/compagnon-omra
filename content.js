@@ -2,7 +2,7 @@ const arabicContent = {
   static: {
     'header .overline':'المدينة المنورة · مكة المكرمة · جدة',
     'header p':'مساركم من الوصول إلى المدينة حتى المغادرة من جدة.',
-    '#install':'إضافة إلى الشاشة الرئيسية',
+    '#install':'تثبيت',
     '#show-guide':'مساراتي',
     '#stories-title':'مساراتي',
     '#stories-tab':'قصص الزيارات الـ10',

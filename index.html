@@ -20,8 +20,13 @@
     button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #af591d;outline-offset:3px}
     [hidden]{display:none!important}
     .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
-    header{background:var(--pine);color:var(--white);padding:27px 0 24px;border-bottom:4px solid var(--gold)}
-    #alarm-send{display:flex;width:max-content;margin:0 auto 8px 0}
+    header{background:var(--pine);color:var(--white);padding:0 0 24px;border-bottom:4px solid var(--gold)}
+    .app-toolbar{background:var(--pine);padding-block:calc(8px + env(safe-area-inset-top)) 8px}
+    .toolbar-actions{display:flex;align-items:center;gap:8px;direction:ltr}
+    .toolbar-tools{display:flex;gap:8px;margin-left:auto}
+    #install-dialog{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:20px;border:1px solid var(--edge);border-radius:var(--radius);color:var(--ink);background:var(--white)}
+    #install-dialog::backdrop{background:rgb(13 37 30 / .62)}
+    #install-dialog form{display:flex;justify-content:flex-end}
     .header-row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
     .header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     .header-weather{display:grid;align-content:center;justify-items:center;gap:2px;width:90px;aspect-ratio:1;padding:5px;
@@ -210,9 +215,26 @@
     html[lang="ar"] h1,html[lang="ar"] h2{font-family:inherit;letter-spacing:normal;line-height:1.3;font-weight:700}
     html[lang="ar"] .overline{letter-spacing:normal}
     .reset{margin-top:11px}
-    @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits,.global{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:16px 0 20px}}
+    @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits,.global{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:0 0 16px}}
+    @media(max-width:770px), (max-width:900px) and (pointer:coarse){
+      html{scroll-padding-block-start:calc(64px + env(safe-area-inset-top))}
+      .wrap{width:auto;margin-left:max(13px,env(safe-area-inset-left));margin-right:max(13px,env(safe-area-inset-right))}
+      .app-toolbar{position:sticky;top:0;z-index:1100}
+      .header-row{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+      #app-name{font-size:clamp(1.9rem,7.6vw,3rem)}
+      header p{font-size:.9rem}
+      .header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .header-weather{width:100%;aspect-ratio:auto;min-height:52px;padding:6px 8px;grid-template-columns:minmax(0,1fr) auto;text-align:start;justify-items:start;column-gap:6px}
+      .header-weather bdi{grid-column:2;grid-row:1 / span 3;font-size:1.3rem}
+      .header-weather small:empty{display:none}
+      .panels{width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity}
+      .panels button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+      .trip-dashboard .btn,.day-box .btn{min-height:44px}
+      .trip-field textarea,.trip-dashboard input,.trip-dashboard select{font-size:16px}
+      .travel-actions a{flex:1 1 8rem}
+    }
     @media(max-width:420px){.panels button{font-size:.84rem;padding-inline:9px}}
-    @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{width:calc(100% - 18px)}}
+    @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{margin-left:max(9px,env(safe-area-inset-left));margin-right:max(9px,env(safe-area-inset-right))}}
     .trip-dashboard{padding:clamp(15px,3vw,26px);margin-block-end:14px}
     .trip-dashboard>p{color:var(--muted);max-width:70ch}
     .trip-dashboard .row{row-gap:8px}
@@ -291,18 +313,27 @@
   </style>
 </head>
 <body>
-  <header><div class="wrap">
-    <button class="btn alarm-trigger" type="button" id="alarm-send">Alerte</button>
-    <div class="header-row">
-      <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name" lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
-      <div class="header-actions">
+  <div class="app-toolbar">
+    <div class="wrap toolbar-actions">
+      <button class="btn alarm-trigger" type="button" id="alarm-send">Alerte</button>
+      <div class="toolbar-tools">
+        <button class="btn" type="button" id="install">Installer</button>
         <button class="btn" type="button" id="language-toggle" lang="ar">العربية</button>
-        <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
-        <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
-        <button class="btn" type="button" id="install" hidden>Ajouter à l’écran d’accueil</button>
       </div>
     </div>
+  </div>
+  <header><div class="wrap header-row">
+      <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name" lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
+      <div class="header-actions">
+        <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
+        <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
+      </div>
   </div></header>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <h2 id="install-title">Installer le guide</h2>
+    <p id="install-help"></p>
+    <form method="dialog"><button class="btn" id="install-close" autofocus>Fermer</button></form>
+  </dialog>
   <main class="wrap">
     <p id="alarm-status" role="status"></p>
     <div id="alarm-inbox" aria-live="polite" hidden></div>
@@ -555,7 +586,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=20"></script>
+  <script src="./content.js?v=31"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -575,9 +606,9 @@
   <script src="./stay.js?v=27"></script>
   <script src="./alarm.js?v=28"></script>
   <script src="./family.js?v=28"></script>
-  <script src="./today-hub.js?v=28"></script>
+  <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=30"></script>
+  <script src="./offline.js?v=31"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1410,6 +1441,10 @@
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
       byId('alarm-send').textContent=bilingual(['Alerte','تنبيه']);
+      byId('install-title').textContent=bilingual(['Installer le guide','تثبيت الدليل']);
+      byId('install-close').textContent=bilingual(['Fermer','إغلاق']);
+      byId('install-help').textContent=bilingual(installInstructions);
+      byId('install-dialog').dir=document.documentElement.dir;
       const toggle=byId('language-toggle');
       toggle.lang=ar?'fr':'ar';
       toggle.textContent=ar?'Français':'العربية';
@@ -1711,18 +1746,39 @@
       selectStage(0,true);
       setPanel('guide');
     });
+    const isAppleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||
+      (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const installInstructions=isAppleMobile?[
+      'Dans Safari, ouvrez Partager, puis Ajouter à l’écran d’accueil. Si l’option Ouvrir comme app web apparaît, activez-la avant de toucher Ajouter.',
+      'في سفاري، افتح المشاركة ثم إضافة إلى الشاشة الرئيسية. إذا ظهر خيار الفتح كتطبيق ويب، فعّله قبل الضغط على إضافة.'
+    ]:[
+      'Dans Chrome, ouvrez le menu ⋮, puis choisissez Ajouter à l’écran d’accueil ou Installer l’application.',
+      'في كروم، افتح القائمة ⋮، ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.'
+    ];
+    const installButton=byId('install');
+    const displayMode=window.matchMedia?.('(display-mode: standalone)');
+    const updateInstallButton=()=>{installButton.hidden=Boolean(displayMode?.matches||navigator.standalone);};
+    updateInstallButton();
+    displayMode?.addEventListener('change',updateInstallButton);
     window.addEventListener('beforeinstallprompt',event=>{
       event.preventDefault();
       installPrompt=event;
-      byId('install').hidden=false;
     });
-    byId('install').addEventListener('click',async ()=>{
-      if (!installPrompt) return;
-      await installPrompt.prompt();
+    installButton.addEventListener('click',async()=>{
+      const prompt=installPrompt;
       installPrompt=null;
-      byId('install').hidden=true;
+      if(prompt){
+        try{
+          await prompt.prompt();
+          return;
+        }catch{}
+      }
+      byId('install-dialog').showModal();
     });
-    window.addEventListener('appinstalled',()=>{byId('install').hidden=true;});
+    window.addEventListener('appinstalled',()=>{
+      installPrompt=null;
+      installButton.hidden=true;
+    });
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     const todayHub=initTodayHub();
