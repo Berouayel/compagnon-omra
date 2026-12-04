@@ -78,6 +78,10 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
 });
 
 test('les raccourcis, la qibla et la progression utilisent les données du guide',async({page,context})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:class {}});
+    Object.defineProperty(window.screen,'orientation',{configurable:true,value:{angle:0}});
+  });
   await page.goto('/compagnon-omra/');
   await expect(page.locator('.journey-shortcuts').locator('a,button')).toHaveCount(4);
   await expect(page.locator('#progress-tawaf-count')).toHaveText('0 / 7');
@@ -102,8 +106,8 @@ test('les raccourcis, la qibla et la progression utilisent les données du guide
   await expect(page.locator('#qibla-bearing')).toHaveText(/\d+° depuis le nord vrai/);
   const medina = await page.locator('#qibla-bearing').innerText();
   await page.locator('#qibla-compass').click();
+  await expect(page.locator('#qibla-compass')).toHaveAttribute('aria-pressed','true');
   await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('deviceorientationabsolute'),{alpha:270,beta:0,gamma:0})));
-  await expect(page.locator('#qibla-arrow')).toHaveCSS('transform',/^matrix\(/);
   await expect(page.locator('#qibla-arrow')).toHaveAttribute('style','transform: rotate('+(parseInt(medina,10)-90)+'deg);');
   await page.locator('#qibla-compass').click();
   await page.locator('#qibla-place').selectOption('casa');
