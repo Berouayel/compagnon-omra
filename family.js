@@ -84,16 +84,15 @@ function initFamily(ui) {
       stop();notice(['Localisation refusée. Vous pouvez l’autoriser dans les réglages du site, puis réactiver le partage.','رُفض إذن الموقع. يمكنك السماح به في إعدادات الموقع ثم تفعيل المشاركة.']);
     }else notice(['En attente du signal GPS. Gardez l’application visible.','بانتظار إشارة الموقع. أبق التطبيق ظاهرا.']);
   }
-  async function start(initial){
+  function start(initial){
     if(!active()||!enabled()||pending||starting||watch!==null)return;
     if(!navigator.geolocation){notice(['Géolocalisation indisponible.','تحديد الموقع غير متاح.']);return;}
     const token=++seq;lastSent=lastFix=0;starting=true;
-    if(initial){
-      const fix=await initial;
+    if(initial)initial.then(fix=>{
       if(token!==seq)return;
-      if(fix.err?.code===1){gpsError(fix.err,token);return;}
-      if(fix.pos)receivedFix(fix.pos,token);
-    }
+      if(fix.err?.code===1)gpsError(fix.err,token);
+      else if(fix.pos)receivedFix(fix.pos,token);
+    });
     starting=false;
     if(document.hidden)return;
     watch=navigator.geolocation.watchPosition(pos=>receivedFix(pos,token),err=>gpsError(err,token),gpsOptions);
@@ -207,7 +206,7 @@ function initFamily(ui) {
     state=next;render();refresh();
   });
   window.addEventListener('pageshow',refresh);
-  window.setInterval(refresh,20000);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);
+  window.setInterval(refresh,20000);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastFix=0;refresh();});
   render();refresh();return {render,refresh};
 }
 

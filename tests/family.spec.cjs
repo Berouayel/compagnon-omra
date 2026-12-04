@@ -33,6 +33,9 @@ test('deux téléphones partagent programme et GPS, puis retirent la position',a
   try{
     await p.goto('/compagnon-omra/#aujourdhui');await p.locator('#family-name').fill('Test A');await form(p).click();
     await expect(p.locator('#family-group')).toBeVisible();
+    await p.bringToFront();
+    await a.setGeolocation({latitude:24.4691,longitude:39.6112,accuracy:8});
+    await expect(p.locator('#family-people a')).toBeVisible({timeout:20000});
     const invite=await p.evaluate(()=>location.origin+location.pathname+'#famille/'+JSON.parse(localStorage.getItem('omra-family-1')).room);
     await q.goto(invite);await q.locator('#family-name').fill('Test B');await q.locator('#family-join-only').click();
     await expect(q.locator('#family-people')).toContainText('Test A');
