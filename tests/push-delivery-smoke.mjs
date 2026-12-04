@@ -14,7 +14,7 @@ let socket;
 try{
  for(const i of [0,1])await call(api+'omra_people',i,{name:'Automated push check '+i});
  const {key:k}=await alarm(1,{op:'config'});
- socket=new WebSocket('wss://push.services.mozilla.com/','push-notification');
+ socket=new WebSocket('wss://push.services.mozilla.com/');
  const waits=new Map(),queue=new Map();
  function next(type){
    if(queue.has(type)){const msg=queue.get(type);queue.delete(type);return Promise.resolve(msg);}
@@ -24,7 +24,7 @@ try{
  socket.onmessage=e=>{const msg=JSON.parse(e.data);const t=msg.messageType;
    if(waits.has(t)){waits.get(t)(msg);waits.delete(t);}else queue.set(t,msg);};
  await new Promise((yes,no)=>{const t=setTimeout(()=>no(Error('WebSocket open timeout')),18000);
- socket.onopen=()=>{clearTimeout(t);yes();};socket.onerror=()=>{clearTimeout(t);no(Error('WebSocket connection'));};});
+ socket.onopen=()=>{clearTimeout(t);yes();};socket.onerror=e=>{clearTimeout(t);no(Error('WebSocket: '+(e.message||e.error?.message||'connection')));};});
  const send=m=>socket.send(JSON.stringify(m));
  send({messageType:'hello',use_webpush:true,channelIDs:[]});
  if((await next('hello')).status!==200)throw Error('Push hello');
