@@ -95,12 +95,17 @@ test('les raccourcis, la qibla et la progression utilisent les données du guide
   await expect(page.locator('#bag-panel')).toHaveAttribute('open','');
   await page.locator('#bag-items input').first().check();
   await expect(page.locator('#bag-progress')).toContainText('1 / 4');
-  await expect(page.locator('#progress-checklist-count')).toHaveText('1 / 16');
+  await expect(page.locator('#progress-checklist-count')).toHaveText('1 / 15');
   await page.locator('#bag-phase').selectOption('1');
   await expect(page.locator('#bag-progress')).toContainText('0 / 4');
   await page.getByRole('link',{name:'Qibla',exact:true}).click();
   await expect(page.locator('#qibla-bearing')).toHaveText(/\d+° depuis le nord vrai/);
   const medina = await page.locator('#qibla-bearing').innerText();
+  await page.locator('#qibla-compass').click();
+  await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('deviceorientationabsolute'),{alpha:270,beta:0,gamma:0})));
+  await expect(page.locator('#qibla-arrow')).toHaveCSS('transform',/^matrix\(/);
+  await expect(page.locator('#qibla-arrow')).toHaveAttribute('style','transform: rotate('+(parseInt(medina,10)-90)+'deg);');
+  await page.locator('#qibla-compass').click();
   await page.locator('#qibla-place').selectOption('casa');
   await expect(page.locator('#qibla-bearing')).not.toHaveText(medina);
   await expect(page.locator('#offline-state')).toHaveText('Guide prêt hors connexion',{timeout:20000});
@@ -109,7 +114,7 @@ test('les raccourcis, la qibla et la progression utilisent les données du guide
   await expect(page.locator('#qibla-bearing')).toHaveText(medina);
   await expect(page.locator('#progress-tawaf-count')).toHaveText('1 / 7');
   await expect(page.locator('#progress-sai-count')).toHaveText('1 / 7');
-  await expect(page.locator('#progress-checklist-count')).toHaveText('1 / 16');
+  await expect(page.locator('#progress-checklist-count')).toHaveText('1 / 15');
   await page.locator('#language-toggle').click();
   await expect(page.locator('#qibla-bearing')).toHaveText(/\d+° من الشمال الجغرافي/);
   await page.locator('#alarm-shortcut').click();
