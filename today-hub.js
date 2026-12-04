@@ -172,7 +172,7 @@ function initNearby({el,t,node,link,stamp}){
   function around(member){
     selected=member;recenter++;message=null;render();el('near-title').scrollIntoView({block:'start'});
   }
-  return {render,around,setVisible,alerts:items=>{alerts=items;render();},family:members=>{group=members;render();}};
+  return {render,around,setVisible,lastPosition:()=>own&&Date.now()-Date.parse(own.measured)<60000?own:null,alerts:items=>{alerts=items;render();},family:members=>{group=members;render();}};
 
 }
 function bulletinIncludes(item,period,now){

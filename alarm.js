@@ -96,10 +96,23 @@ function initFamilyAlarm(ui,session,api){
   function gps(){
     return new Promise(resolve=>{
       if(!navigator.geolocation){resolve(null);return;}
-      const timer=setTimeout(()=>resolve(null),16000);
-      const finish=position=>{clearTimeout(timer);resolve(position);};
-      try{navigator.geolocation.getCurrentPosition(finish,()=>finish(null),{enableHighAccuracy:true,maximumAge:0,timeout:14000});}
-      catch{finish(null);}
+      let watch=null,done=false;
+      const cached=()=>{
+        const p=ui.nearby.lastPosition();
+        return p?{timestamp:Date.parse(p.measured),coords:{latitude:p.lat,longitude:p.lon,accuracy:p.accuracy}}:null;
+      };
+      const finish=position=>{
+        if(done)return;done=true;clearTimeout(timer);
+        if(watch!==null)navigator.geolocation.clearWatch(watch);
+        resolve(position);
+      };
+      const timer=setTimeout(()=>finish(cached()),16000);
+      const options={enableHighAccuracy:true,maximumAge:15000,timeout:14000};
+      const failed=err=>{if(err?.code===1){finish(null);return;}const last=cached();if(last)finish(last);};
+      try{
+        navigator.geolocation.getCurrentPosition(finish,failed,options);
+        if(!done&&navigator.geolocation.watchPosition)watch=navigator.geolocation.watchPosition(finish,failed,options);
+      }catch{finish(cached());}
     });
   }
   async function locate(id,s,fix=gps()){

@@ -13,6 +13,14 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     };
     if(window.Notification)Object.defineProperty(Notification,'requestPermission',{value:async()=>'denied',configurable:true});
   });
+  await a.addInitScript(()=>{
+    window.gpsLog=[];
+    for(const key of ['getCurrentPosition','watchPosition']){
+      const gps=navigator.geolocation,original=gps[key].bind(gps);
+      gps[key]=(ok,fail,options)=>original(value=>{window.gpsLog.push(key+' ok');ok(value);},
+        err=>{window.gpsLog.push(key+' '+err.code+' '+err.message);fail?.(err);},options);
+    }
+  });
   const p=await a.newPage(),q=await b.newPage();
   try{
     await p.goto(app+'#aujourdhui');await p.locator('#family-name').fill('Test égaré');await p.locator('#family-join-only').click();
@@ -57,7 +65,7 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     await expect(p.locator('#alarm-inbox')).toContainText('Test proche');
     await expect(p.locator('#alarm-inbox')).toContainText('Position GPS en attente');
     await expect(p.locator('#alarm-inbox a')).toHaveCount(0);
-  }catch(err){console.log('Alert state',await p.locator('#alarm-status').textContent(),await q.locator('#alarm-setup-status').textContent());throw err;}finally{
+  }catch(err){console.log('Alert state',await p.locator('#alarm-status').textContent(),await q.locator('#alarm-setup-status').textContent(),await p.evaluate(()=>[document.visibilityState,window.gpsLog]));throw err;}finally{
     for(const page of [q,p])if(await page.locator('#family-exit').isVisible()){
       page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(page.locator('#family-join-only')).toBeVisible();
     }
