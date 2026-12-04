@@ -96,8 +96,10 @@ function initFamilyAlarm(ui,session,api){
   function gps(){
     return new Promise(resolve=>{
       if(!navigator.geolocation){resolve(null);return;}
-      try{navigator.geolocation.getCurrentPosition(p=>resolve(p),()=>resolve(null),{enableHighAccuracy:true,maximumAge:0,timeout:14000});}
-      catch{resolve(null);}
+      const timer=setTimeout(()=>resolve(null),16000);
+      const finish=position=>{clearTimeout(timer);resolve(position);};
+      try{navigator.geolocation.getCurrentPosition(finish,()=>finish(null),{enableHighAccuracy:true,maximumAge:0,timeout:14000});}
+      catch{finish(null);}
     });
   }
   async function locate(id,s,fix=gps()){

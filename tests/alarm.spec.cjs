@@ -47,6 +47,16 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     await expect(p.locator('#alarm-inbox')).toBeHidden();
     await q.reload();await expect(q.locator('#family-group')).toBeVisible();
     await expect(q.locator('#alarm-inbox')).toBeHidden();
+    await q.bringToFront();
+    await q.evaluate(()=>Object.defineProperty(navigator,'geolocation',{configurable:true,value:{
+      getCurrentPosition(_ok,fail){fail({code:1});}
+    }}));
+    q.once('dialog',d=>d.accept());await q.locator('#alarm-send').click();
+    await expect(q.locator('#alarm-status')).toContainText('Position indisponible',{timeout:15000});
+    await p.bringToFront();await p.reload();
+    await expect(p.locator('#alarm-inbox')).toContainText('Test proche');
+    await expect(p.locator('#alarm-inbox')).toContainText('Position GPS en attente');
+    await expect(p.locator('#alarm-inbox a')).toHaveCount(0);
   }catch(err){console.log('Alert state',await p.locator('#alarm-status').textContent(),await q.locator('#alarm-setup-status').textContent());throw err;}finally{
     for(const page of [q,p])if(await page.locator('#family-exit').isVisible()){
       page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(page.locator('#family-join-only')).toBeVisible();
