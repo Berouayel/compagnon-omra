@@ -38,6 +38,8 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     });
     expect(config).toEqual({code:200,valid:true,privateKey:false});
     await p.bringToFront();
+    await p.evaluate(()=>{location.hash='hotel';});
+    await expect(p.locator('header #alarm-send')).toBeVisible();
     p.once('dialog',d=>d.accept());await p.locator('#alarm-send').click();
     await a.setGeolocation({latitude:24.469,longitude:39.611,accuracy:9});
     await expect(p.locator('#alarm-inbox')).toContainText('Ma famille',{timeout:18000});

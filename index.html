@@ -286,14 +286,14 @@
     .today-pin.map-me{z-index:2}
     .local-map{height:300px;position:relative;z-index:0;background:#eee9d9;margin:.75rem 0}.travel-actions{margin-block:.5rem}.travel-actions a{flex:1}.outing-card{border-block-end:1px solid var(--edge);padding:.5rem 0}.outing-card h4{margin:0}.outing-card .row{align-items:center}.travel-check{display:block;margin-block:.5rem}.travel-check input{margin-inline-end:.6rem}
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
-    .today-pin.map-alarm{background:#a82330;border:3px solid #fff;box-shadow:0 0 0 3px #a82330}.alarm-tools{margin-block:.75rem}.alarm-tools p:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
+    .today-pin.map-alarm{background:#a82330;border:3px solid #fff;box-shadow:0 0 0 3px #a82330}.alarm-tools{margin-block:.75rem}.alarm-tools p:empty,#alarm-status:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
   </style>
 </head>
 <body>
   <header><div class="wrap header-row">
     <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name" lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
     <div class="header-actions">
-      <a class="btn" id="hotel-global-link" href="#hotel">Mon hôtel</a>
+      <button class="btn alarm-trigger" type="button" id="alarm-send">Je suis perdu</button>
       <button class="btn" type="button" id="language-toggle" lang="ar">العربية</button>
       <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
       <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
@@ -301,6 +301,7 @@
     </div>
   </div></header>
   <main class="wrap">
+    <p id="alarm-status" role="status"></p>
     <div id="alarm-inbox" aria-live="polite" hidden></div>
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
@@ -320,8 +321,6 @@
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
 <section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
-<button class="btn alarm-trigger" type="button" id="alarm-send" data-fr="Je suis perdu" data-ar="أنا تائه">Je suis perdu</button>
-<p id="alarm-status" role="status"></p>
 <a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
 <div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
 <p id="alarm-setup-status" role="status"></p></section>
@@ -575,7 +574,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=28"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=28"></script>
+  <script src="./offline.js?v=29"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -860,7 +859,7 @@
     }
 
     function restoreLocation() {
-      if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-panel'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
+      if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
       if(location.hash==='#horaires'){
@@ -1407,7 +1406,7 @@
       const ar=lang==='ar';
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
-      byId('hotel-global-link').textContent=bilingual(['Mon hôtel','فندقي']);
+      byId('alarm-send').textContent=bilingual(['Je suis perdu','أنا تائه']);
       const toggle=byId('language-toggle');
       toggle.lang=ar?'fr':'ar';
       toggle.textContent=ar?'Français':'العربية';
