@@ -7,7 +7,7 @@ const offlineFiles = [
   './', './content.js?v=20', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=23', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=17',
   './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=28', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
-  './alarm.js?v=28', './family.js?v=28', './stay.js?v=27', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=27', './bulletin.json',
+  './alarm.js?v=28', './family.js?v=28', './stay.js?v=27', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=28', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);

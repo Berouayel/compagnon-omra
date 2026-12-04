@@ -28,7 +28,7 @@ function createTodayMap({el,t,node,link}){
   }
   el('map-group').onclick=()=>fit(true);
   return function show(items,anchor,key,visible){
-    points=items;el('map-group').hidden=!items.some(i=>i.kind==='person');
+    points=items;el('map-group').hidden=!items.some(i=>i.kind==='person'||i.kind==='alarm');
     if(!visible||typeof L==='undefined'){framing='';return;}
     if(!map){
       map=L.map(el('family-map'),{scrollWheelZoom:false}).setView(anchor,15);
@@ -65,7 +65,7 @@ function createTodayMap({el,t,node,link}){
 }
 function initNearby({el,t,node,link,stamp}){
   let origin=null,external=[],message=null,serial=0,group=[],own=null,selected='',visible=false,userWantsGPS=false;
-  let watch=null,epoch=0,recenter=0,sourceKey='',lastExternalOrigin=null,expanded=false;
+  let watch=null,epoch=0,recenter=0,sourceKey='',lastExternalOrigin=null,expanded=false,alerts=[];
   const showMap=createTodayMap({el,t,node,link});
   const current=()=>visible&&!document.hidden;
   function pauseGPS(){
@@ -109,8 +109,9 @@ function initNearby({el,t,node,link,stamp}){
     const live=group.filter(s=>todaySpotActive(s));
     const me=own&&todaySpotActive(own)?own:live.find(s=>s.self);
     const others=live.filter(s=>!s.self);
-    const focus=live.find(s=>s.member===selected)||me||others[0];
-    const key=focus?(focus===me||focus.self?'self':focus.member):'preview';
+    const alertPoints=alerts.filter(a=>Number.isFinite(a.lat)&&Number.isFinite(a.lon)&&Date.parse(a.created)>Date.now()-3600000);
+    const focus=alertPoints.find(a=>'alert:'+a.id===selected)||live.find(s=>s.member===selected)||me||others[0]||alertPoints[0];
+    const key=focus?(alertPoints.includes(focus)?'alert:'+focus.id:focus===me||focus.self?'self':focus.member):'preview';
     origin=focus?[focus.lat,focus.lon]:circuitPositions.millenniumTaiba;
     if(sourceKey!==key||(lastExternalOrigin&&distance(origin,lastExternalOrigin)>.1)){
       external=[];serial++;lastExternalOrigin=null;
@@ -136,6 +137,10 @@ function initNearby({el,t,node,link,stamp}){
       pins.push({id:self?'self':'member:'+spot.member,kind:self?'me':'person',anchor:spot===focus,point,
         name:self?t('Moi','أنا'):spot.name,detail:stamp(spot.measured)+(Number.isFinite(spot.accuracy)&&spot.accuracy<1000000?' · ± '+Math.round(spot.accuracy)+' m':''),
         url:self?null:'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')});
+    }
+    for(const a of alertPoints){
+      pins.push({id:'alert:'+a.id,kind:'alarm',point:[a.lat,a.lon],anchor:a===focus,name:a.name+' · '+t('Je suis perdu','أنا تائه'),
+        detail:stamp(a.measured)+' · ± '+Math.round(a.accuracy)+' m',url:'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+a.lat+','+a.lon});
     }
     showMap(pins,origin,[key,radius,recenter].join('/'),current());
     el('near-count').textContent=rows.length+' '+t('lieux dans le rayon choisi · distances à vol d’oiseau','مكانًا ضمن النطاق المحدد · مسافات بخط مستقيم');
@@ -167,7 +172,7 @@ function initNearby({el,t,node,link,stamp}){
   function around(member){
     selected=member;recenter++;message=null;render();el('near-title').scrollIntoView({block:'start'});
   }
-  return {render,around,setVisible,family:members=>{group=members;render();}};
+  return {render,around,setVisible,alerts:items=>{alerts=items;render();},family:members=>{group=members;render();}};
 
 }
 function bulletinIncludes(item,period,now){

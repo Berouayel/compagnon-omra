@@ -53,6 +53,7 @@ function initFamilyAlarm(ui,session,api){
     const active=rows.filter(x=>Date.parse(x.created)>Date.now()-3600000);
     const signature=JSON.stringify([identity,active,[...muted],networkUncertain,document.documentElement.lang]);
     if(signature===lastDraw)return;lastDraw=signature;
+    ui.nearby.alerts(active);
     const box=el('alarm-inbox');box.replaceChildren();box.hidden=!active.length;
     const own=active.find(x=>x.member===s?.member);
     el('alarm-send').hidden=Boolean(own);
@@ -68,6 +69,7 @@ function initFamilyAlarm(ui,session,api){
           node('span',' · '),link(t('Rejoindre à pied','الاتجاهات مشيًا'),'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+row.lat+','+row.lon));
       }else card.append(node('p',t('Position GPS en attente.','في انتظار موقع GPS.')));
       const actions=node('div');actions.className='row';
+      if(Number.isFinite(row.lat)&&Number.isFinite(row.lon))actions.append(button(t('Voir sur la carte familiale','عرض على خريطة العائلة'),()=>{setPanel('today');ui.nearby.around('alert:'+row.id);}));
       if(mine){
         actions.append(button(t('Actualiser ma position','تحديث موقعي'),()=>locate(row.id,s)),button(t('Réessayer les notifications','إعادة محاولة إرسال الإشعارات'),()=>send(row.id)),
           button(t('On m’a retrouvé','تم العثور عليّ'),async()=>{
@@ -92,15 +94,15 @@ function initFamilyAlarm(ui,session,api){
   function gps(){
     return new Promise(resolve=>{
       if(!navigator.geolocation){resolve(null);return;}
-      try{navigator.geolocation.getCurrentPosition(p=>resolve(p),()=>resolve(null),{enableHighAccuracy:true,maximumAge:15000,timeout:14000});}
+      try{navigator.geolocation.getCurrentPosition(p=>resolve(p),()=>resolve(null),{enableHighAccuracy:true,maximumAge:0,timeout:14000});}
       catch{resolve(null);}
     });
   }
   async function locate(id,s,fix=gps()){
     const p=await fix;if(session()!==s)return;
     if(!p){notify(['Alerte active. Position indisponible. Autorisez le GPS puis touchez « Actualiser ma position ».','التنبيه نشط. الموقع غير متاح. اسمح بتحديد الموقع ثم اضغط «تحديث موقعي».']);return;}
-    const ts=[p.timestamp,p.timestamp/1000,p.timestamp*1000].find(n=>n>1e12&&n<=Date.now()+30000);
-    if(!ts||Date.now()-ts>300000){notify(['Position trop ancienne. Actualisez votre position.','الموقع قديم. حدّث موقعك.']);return;}
+    const ts=[p.timestamp,p.timestamp/1000,p.timestamp*1000].find(n=>n>1e12&&n<=Date.now()+30000)??Date.now();
+    if(Date.now()-ts>300000){notify(['Position trop ancienne. Actualisez votre position.','الموقع قديم. حدّث موقعك.']);return;}
     try{await request('fix',{id,lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,measured:new Date(ts).toISOString()},s);await refresh();}
     catch{if(session()===s)notify(['Position non transmise. Actualisez-la avec une connexion.','لم يُرسل الموقع. أعد المحاولة عند الاتصال.']);}
   }

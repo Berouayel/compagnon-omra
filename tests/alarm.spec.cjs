@@ -29,20 +29,25 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
       const body=await response.json();return {code:response.status,valid:/^[A-Za-z0-9_-]{87}$/.test(body.key),privateKey:!!body.d};
     });
     expect(config).toEqual({code:200,valid:true,privateKey:false});
+    await p.bringToFront();
     p.once('dialog',d=>d.accept());await p.locator('#alarm-send').click();
+    await a.setGeolocation({latitude:24.469,longitude:39.611,accuracy:9});
     await expect(p.locator('#alarm-inbox')).toContainText('Ma famille',{timeout:18000});
-    await expect(p.locator('#alarm-inbox a').first()).toHaveAttribute('href',/24\.469,39\.611/);
+    await expect(p.locator('#alarm-inbox a').first()).toHaveAttribute('href',/24\.469,39\.611/,{timeout:20000});
+    await q.bringToFront();
     await q.evaluate(()=>navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:{type:'omra-alarm'}})));
     await expect(q.locator('#alarm-inbox')).toContainText('Test égaré',{timeout:15000});
     await expect(q.locator('#alarm-inbox a').last()).toHaveAttribute('href',/travelmode=walking/);
+    await q.getByRole('button',{name:'Voir sur la carte familiale'}).click();
+    await expect(q.locator('#family-map .map-alarm')).toHaveCount(1);
     await expect.poll(()=>q.evaluate(()=>window.alarmTones)).toBeGreaterThan(3);
     await q.getByRole('button',{name:'Couper cette sonnerie'}).click();
     await expect(q.getByRole('button',{name:'Couper cette sonnerie'})).toHaveCount(0);
-    await p.getByRole('button',{name:'On m’a retrouvé'}).click();
+    await p.bringToFront();await p.getByRole('button',{name:'On m’a retrouvé'}).click();
     await expect(p.locator('#alarm-inbox')).toBeHidden();
     await q.reload();await expect(q.locator('#family-group')).toBeVisible();
     await expect(q.locator('#alarm-inbox')).toBeHidden();
-  }finally{
+  }catch(err){console.log('Alert state',await p.locator('#alarm-status').textContent(),await q.locator('#alarm-setup-status').textContent());throw err;}finally{
     for(const page of [q,p])if(await page.locator('#family-exit').isVisible()){
       page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(page.locator('#family-join-only')).toBeVisible();
     }
