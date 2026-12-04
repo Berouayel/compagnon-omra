@@ -1,12 +1,12 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v35';
+const version = 'v36';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v34';
+const previousCache = prefix + 'v35';
 const offlineFiles = [
-  './', './content.js?v=31', './travel.js?v=17', './visits-access.js?v=11',
+  './', './content.js?v=36', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=23', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=17',
-  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=35', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
+  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=36', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
   './alarm.js?v=35', './family.js?v=28', './stay.js?v=35', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=31', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './qibla.js?v=35', './dua-audio.js?v=34', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',

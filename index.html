@@ -311,6 +311,7 @@
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
     .haram-crowd{display:grid;justify-items:start;gap:2px;width:100%;padding:10px 14px;background:#edf3ea;border-color:#b8cbbd;text-align:start}
     .haram-crowd small{color:var(--muted);font-weight:500}
+    #omra-progress{margin-block:12px;background:var(--white)}
     .journey-progress,.journey-shortcuts{display:grid;gap:8px}
     .journey-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
     .journey-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -375,26 +376,6 @@
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
-        <section class="day-box" aria-labelledby="journey-progress-title">
-          <h3 id="journey-progress-title" data-fr="Ma progression" data-ar="تقدّمي">Ma progression</h3>
-          <div class="journey-progress">
-            <button type="button" class="btn" id="progress-tawaf">
-              <span id="progress-tawaf-label" data-fr="Tawaf" data-ar="الطواف">Tawaf</span>
-              <output id="progress-tawaf-count" dir="ltr">0 / 7</output>
-              <progress id="progress-tawaf-bar" aria-labelledby="progress-tawaf-label" value="0" max="7"></progress>
-            </button>
-            <button type="button" class="btn" id="progress-sai">
-              <span id="progress-sai-label" data-fr="Sa’i" data-ar="السعي">Sa’i</span>
-              <output id="progress-sai-count" dir="ltr">0 / 7</output>
-              <progress id="progress-sai-bar" aria-labelledby="progress-sai-label" value="0" max="7"></progress>
-            </button>
-            <a class="btn" href="#checklist" id="progress-checklist">
-              <span id="progress-checklist-label" data-fr="Checklist" data-ar="قائمة التجهيز">Checklist</span>
-              <output id="progress-checklist-count" dir="ltr"></output>
-              <progress id="progress-checklist-bar" aria-labelledby="progress-checklist-label" value="0"></progress>
-            </a>
-          </div>
-        </section>
         <div class="journey-shortcuts">
           <a class="btn" href="#qibla" data-fr="Qibla" data-ar="القبلة">Qibla</a>
           <a class="btn" href="#douas-audio" data-fr="Douas audio" data-ar="الأدعية الصوتية">Douas audio</a>
@@ -541,6 +522,26 @@
         <div id="story-list"></div>
       </div>
       <div id="rites-view"><button type="button" class="btn" id="ritual-mode"></button><div class="ritual-shortcuts"><a class="btn" href="#rendezvous" id="ritual-meet"></a><a class="btn" href="#hotel" id="ritual-hotel"></a></div>
+      <section class="day-box" id="omra-progress" aria-labelledby="journey-progress-title">
+        <h3 id="journey-progress-title">Ma progression</h3>
+        <div class="journey-progress">
+          <button type="button" class="btn" id="progress-tawaf">
+            <span id="progress-tawaf-label">Tawaf</span>
+            <output id="progress-tawaf-count" dir="ltr">0 / 7</output>
+            <progress id="progress-tawaf-bar" aria-labelledby="progress-tawaf-label" value="0" max="7"></progress>
+          </button>
+          <button type="button" class="btn" id="progress-sai">
+            <span id="progress-sai-label">Sa’i</span>
+            <output id="progress-sai-count" dir="ltr">0 / 7</output>
+            <progress id="progress-sai-bar" aria-labelledby="progress-sai-label" value="0" max="7"></progress>
+          </button>
+          <a class="btn" href="#checklist" id="progress-checklist">
+            <span id="progress-checklist-label">Checklist</span>
+            <output id="progress-checklist-count" dir="ltr"></output>
+            <progress id="progress-checklist-bar" aria-labelledby="progress-checklist-label" value="0"></progress>
+          </a>
+        </div>
+      </section>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
         <aside class="card" aria-label="Repères du parcours">
@@ -668,7 +669,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=31"></script>
+  <script src="./content.js?v=36"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -692,7 +693,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=35"></script>
+  <script src="./offline.js?v=36"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
