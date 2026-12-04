@@ -75,16 +75,92 @@ function renderSalatGuide(){
     guide.append(group);
   }
 }
+function salatCalendarEnd(day){
+  const start=new Date(day+'T12:00:00Z');
+  const month=start.getUTCMonth()+2, year=start.getUTCFullYear();
+  const last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  return new Date(Date.UTC(year,month,Math.min(start.getUTCDate(),last))).toISOString().slice(0,10);
+}
+function salatCalendarDays(start,end){
+  const result=[];
+  for(const date=new Date(start+'T12:00:00Z');date.toISOString().slice(0,10)<=end;date.setUTCDate(date.getUTCDate()+1)){
+    result.push(date.toISOString().slice(0,10));
+  }
+  return result;
+}
+function createSalatCalendar(changeCity){
+  let month='', stamp='';
+  const root=byId('salat-calendar');
+  return function update(city,today){
+    const key=[city,today,lang].join('/');
+    if(key===stamp)return;
+    stamp=key;
+    const end=salatCalendarEnd(today),days=salatCalendarDays(today,end);
+    const months=[...new Set(days.map(day=>day.slice(0,7)))];
+    if(!months.includes(month))month=months[0];
+    const format=options=>new Intl.DateTimeFormat(lang==='ar'?'ar-SA':'fr-FR',{
+      timeZone:'Asia/Riyadh',calendar:'gregory',numberingSystem:'latn',...options
+    });
+    const monthName=format({month:'long',year:'numeric'}), dateName=format({day:'numeric',month:'long',year:'numeric'}), shortDate=format({weekday:'short',day:'numeric'});
+    const atNoon=day=>new Date(day+'T12:00:00+03:00');
+    const title=salatNode('h3',['Calendrier des 2 prochains mois','تقويم الصلاة للشهرين المقبلين']);
+    const range=salatNode('p');
+    range.textContent=bilingual(salatCities[city].label)+' · '+dateName.formatRange(atNoon(today),atNoon(end))+' · '+bilingual(['heure saoudienne','بتوقيت السعودية']);
+    const label=salatNode('label'),select=salatNode('select');
+    const cityLabel=salatNode('label'),cityPicker=salatNode('select'),controls=salatNode('div');
+    cityLabel.className='trip-field';cityLabel.append(salatNode('span',['Ville du calendrier','مدينة التقويم']),cityPicker);
+    for(const [id,info] of Object.entries(salatCities)){
+      const option=salatNode('option',info.label);option.value=id;cityPicker.append(option);
+    }
+    cityPicker.value=city;cityPicker.addEventListener('change',()=>{changeCity(cityPicker.value);root.querySelector('select')?.focus();});
+    label.className='trip-field';label.append(salatNode('span',['Mois à consulter','اختر الشهر']),select);
+    for(const m of months){
+      const opt=salatNode('option');opt.value=m;opt.textContent=monthName.format(atNoon(m+'-01'));select.append(opt);
+    }
+    select.value=month;
+    const scroller=salatNode('div');scroller.className='salat-calendar-scroll';scroller.tabIndex=0;
+    scroller.setAttribute('role','region');scroller.setAttribute('aria-label',bilingual(['Tableau des horaires de prière','جدول مواقيت الصلاة']));
+    const table=salatNode('table'),caption=salatNode('caption'),head=salatNode('thead'),row=salatNode('tr'),body=salatNode('tbody');
+    const columns=[salatDaily[0],['sunrise',['Lever du soleil','الشروق']],...salatDaily.slice(1)];
+    for(const text of [['Date','التاريخ'],...columns.map(c=>c[1])]){
+      const header=salatNode('th',text);header.scope='col';row.append(header);
+    }
+    head.append(row);table.append(caption,head,body);scroller.append(table);
+    function showMonth(){
+      caption.textContent=bilingual(salatCities[city].label)+' · '+monthName.format(atNoon(month+'-01'));
+      body.replaceChildren();
+      for(const day of days.filter(value=>value.startsWith(month))){
+        const line=salatNode('tr'),header=salatNode('th'),times=salatTimetable(city,day);
+        header.scope='row';header.textContent=shortDate.format(atNoon(day));line.append(header);
+        if(day===today){line.className='salat-upcoming';header.setAttribute('aria-current','date');}
+        for(const [name] of columns){
+          const cell=salatNode('td');cell.dir='ltr';cell.textContent=salatClock.format(times[name]);line.append(cell);
+        }
+        body.append(line);
+      }
+    }
+    select.addEventListener('change',()=>{month=select.value;showMonth();});
+    controls.className='salat-calendar-controls';controls.append(cityLabel,label);
+    showMonth();root.replaceChildren(title,range,controls,scroller);
+  };
+}
 function createSalatPanel(){
   let city='med';
   try{const saved=localStorage.getItem('omra-salat-city');if(Object.hasOwn(salatCities,saved)) city=saved;}catch{}
   let stamp='';
   const slots=[];
+  const updateCalendar=createSalatCalendar(changeCity);
+  function changeCity(value){
+    city=value;
+    try{localStorage.setItem('omra-salat-city',city);}catch{}
+    refresh(true);
+  }
   function refresh(force=false){
     const now=new Date(), data=salatSchedule(city,now);
     const version=[data.day,data.next[0],data.tomorrow,city,lang].join('/');
     if(!force && stamp===version)return;
     stamp=version;
+    updateCalendar(city,data.day);
     const date=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'fr-FR',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
     for(const {picker,content} of slots){
       picker.value=city;
@@ -109,10 +185,12 @@ function createSalatPanel(){
       const root=byId(id), label=salatNode('label'),picker=salatNode('select'),content=salatNode('div');
       label.className='trip-field';label.append(salatNode('span',['Ville des horaires','مدينة المواقيت']),picker);
       for(const [key,info] of Object.entries(salatCities)){const opt=salatNode('option',info.label);opt.value=key;picker.append(opt);}
-      picker.addEventListener('change',()=>{city=picker.value;try{localStorage.setItem('omra-salat-city',city);}catch{}refresh(true);});
+      picker.addEventListener('change',()=>changeCity(picker.value));
       slots.push({picker,content});
       root.replaceChildren(salatNode('h3',['Horaires des 5 prières','مواقيت الصلوات الخمس']),label,content,salatNode('p',['Début des temps de prière calculé selon Umm al-Qura. Pour l’iqāma et la prière du vendredi, suivez l’annonce de votre mosquée. Les rakʿat indiquées sont celles du résident.','المواقيت المحسوبة حسب تقويم أم القرى هي لدخول الوقت. تابع إعلان المسجد للإقامة والجمعة. وعدد الركعات المعروض للمقيم.']));
       if(id==='salat-today'){
+        const calendarLink=salatNode('a',['Calendrier des 2 prochains mois','تقويم الصلاة للشهرين المقبلين']);
+        calendarLink.href='#horaires';const action=salatNode('p');action.append(calendarLink);root.append(action);
         const link=salatNode('a',['Voir les prières et les lieux du Prophète ﷺ','عرض الصلوات والمواضع التي صلى فيها النبي ﷺ']);
         link.href='#douas';root.append(link);
       }

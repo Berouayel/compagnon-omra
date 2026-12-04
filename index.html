@@ -268,6 +268,14 @@
     .salat-grid>div{border:1px solid #cad7cd;border-radius:.5rem;padding:.5rem;text-align:center}
     .salat-grid dt,.salat-grid dd{margin:0}.salat-grid dd{font-variant-numeric:tabular-nums;font-weight:700}.salat-grid small{font-weight:400}
     .salat-upcoming{background:#e4f0e6}
+    .salat-calendar-controls{display:flex;gap:.7rem;flex-wrap:wrap}
+    .salat-calendar-scroll{max-width:100%;max-height:23rem;overflow:auto;margin-block:.8rem}
+    .salat-calendar-scroll thead th{position:sticky;top:0;background:#edf2ec}
+    .salat-calendar-scroll:focus-visible{outline:3px solid #af591d}
+    .salat-calendar-scroll table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+    .salat-calendar-scroll caption{font-weight:700;text-align:start;margin-block:.4rem}
+    .salat-calendar-scroll th,.salat-calendar-scroll td{white-space:nowrap;text-align:center;padding:.4rem;border-bottom:1px solid var(--edge)}
+    .salat-calendar-scroll th:first-child{text-align:start}.salat-calendar-scroll thead{background:#edf2ec}
     .salat-section{margin-block:1.5rem}.salat-group,.salat-topic{margin-block:.65rem}.salat-group h4{margin-block:.8rem .3rem}
     .salat-group details,.salat-topic{border-block-end:1px solid #d5ded6;padding:.5rem 0}
     .salat-group summary,.salat-topic summary{cursor:pointer;font-weight:700}.salat-links{display:flex;gap:.9rem;flex-wrap:wrap;margin-block:.55rem}
@@ -428,6 +436,7 @@
       <div class="overline">Arabe · prononciation · sens</div><h2>Prières et douas</h2>
       <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
       <section id="salat-hours" class="day-box salat-hours"></section>
+      <section id="salat-calendar" class="day-box salat-hours" tabindex="-1"></section>
       <section id="salat-sites" class="salat-section"></section>
       <section id="salat-types" class="salat-section"></section>
       <section class="place-prayer-picker" aria-labelledby="place-prayer-title">
@@ -513,7 +522,7 @@
   <script src="./road-traces.js?v=17"></script>
   <script src="./vendor/adhan.js?v=3.0.0"></script>
   <script src="./prayer-guide.js?v=23"></script>
-  <script src="./salat.js?v=23"></script>
+  <script src="./salat.js?v=24"></script>
   <script src="./circuit.js?v=23"></script>
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
@@ -521,7 +530,7 @@
   <script src="./family.js?v=22"></script>
   <script src="./today-hub.js?v=19"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=23"></script>
+  <script src="./offline.js?v=24"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -805,6 +814,12 @@
     }
 
     function restoreLocation() {
+      if(location.hash==='#horaires'){
+        setPanel('duas',null);
+        byId('salat-calendar').focus();
+        byId('salat-calendar').scrollIntoView({block:'start'});
+        return;
+      }
       const id=location.hash.match(/^#(?:lieu|adresse)\/([\w-]+)$/)?.[1];
       if (id&&tripDirectoryById.has(id)) {
         setPanel('explore',null);

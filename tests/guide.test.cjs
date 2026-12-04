@@ -23,6 +23,15 @@ test('les horaires saoudiens, la nuit suivante, Ramadan et les lieux de prière'
   assert.ok(run("salatPlaceCard('badrMartyrs') && salatPlaceCard('haram').children.length===3"));
 });
 
+test('le calendrier couvre deux mois civils, bornes incluses, en changeant d’année',()=>{
+  const {run,ids}=guide('#horaires');
+  assert.equal(ids['duas-panel'].hidden,false);
+  assert.equal(run("salatCalendarEnd('2026-12-04')"),'2027-02-04');
+  assert.equal(run("salatCalendarDays('2026-12-04','2027-02-04').length"),63);
+  assert.equal(run("salatCalendarEnd('2026-12-31')"),'2027-02-28');
+  assert.equal(run("salatCalendarEnd('2027-12-31')"),'2028-02-29');
+});
+
 class Element {
   constructor(tag) {
     this.tag=tag;
@@ -194,7 +203,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v23'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v24'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

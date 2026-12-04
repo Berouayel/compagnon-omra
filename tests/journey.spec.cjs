@@ -3,6 +3,28 @@ const AxeBuilder=require('@axe-core/playwright').default;
 
 const site='/compagnon-omra/';
 
+test('le calendrier mobile va du jour saoudien au même jour deux mois plus tard',async({page,context})=>{
+  await page.clock.setFixedTime(new Date('2026-12-03T22:15:00Z'));
+  await page.goto(site+'#horaires');
+  const cal=page.locator('#salat-calendar');
+  await expect(cal).toBeVisible();
+  const month=cal.locator('select').nth(1);
+  await expect(month.locator('option')).toHaveCount(3);
+  await expect(cal.locator('tbody tr')).toHaveCount(28);
+  await month.selectOption('2027-02');
+  await expect(cal.locator('tbody tr')).toHaveCount(4);
+  await cal.locator('select').first().selectOption('jed');
+  await expect(month).toHaveValue('2027-02');
+  await expect(cal.locator('caption')).toContainText('Djeddah');
+  await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
+  await context.setOffline(true);
+  await page.locator('#language-toggle').click();
+  await expect(month).toHaveValue('2027-02');
+  await expect(cal.locator('tbody td').first()).toHaveText(/^[0-9]{2}:[0-9]{2}$/);
+  await month.selectOption('2027-01');
+  await expect(cal.locator('tbody tr')).toHaveCount(31);
+});
+
 test('horaires, récit de Quba et source consultables en famille hors connexion',async({page,context})=>{
   await page.goto(site+'#aujourdhui');
   const today=page.locator('#salat-today');
