@@ -1,0 +1,39 @@
+const {test,expect}=require('@playwright/test');
+const app='/compagnon-omra/';
+test('alerte privée, position ponctuelle et clôture synchronisée',async({browser,baseURL})=>{
+  test.setTimeout(90000);
+  const a=await browser.newContext({baseURL,permissions:['geolocation'],geolocation:{latitude:24.469,longitude:39.611,accuracy:9}});
+  const b=await browser.newContext({baseURL});
+  const p=await a.newPage(),q=await b.newPage();
+  try{
+    await p.goto(app+'#aujourdhui');await p.locator('#family-name').fill('Test égaré');await p.locator('#family-join-only').click();
+    await expect(p.locator('#family-group')).toBeVisible();
+    const group=await p.evaluate(()=>JSON.parse(localStorage.getItem('omra-family-1')).room);
+    await q.goto(app+'#famille/'+group);await q.locator('#family-name').fill('Test proche');await q.locator('#family-join-only').click();
+    await expect(q.locator('#family-group')).toBeVisible();
+    const config=await q.evaluate(async()=>{
+      const s=JSON.parse(localStorage.getItem('omra-family-1')),headers={apikey:familyKey,'Content-Type':'application/json','x-omra-room':s.room,'x-omra-member':s.writer};
+      const endpoint=familyApi.replace('/rest/v1/','/functions/v1/family-alarm');
+      const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({op:'config'})});
+      const body=await response.json();return {code:response.status,valid:/^[A-Za-z0-9_-]{87}$/.test(body.key),privateKey:!!body.d};
+    });
+    expect(config).toEqual({code:200,valid:true,privateKey:false});
+    p.once('dialog',d=>d.accept());await p.locator('#alarm-send').click();
+    await expect(p.locator('#alarm-inbox')).toContainText('Ma famille',{timeout:18000});
+    await expect(p.locator('#alarm-inbox a').first()).toHaveAttribute('href',/24\.469,39\.611/);
+    await q.reload();
+    await expect(q.locator('#alarm-inbox')).toContainText('Test égaré',{timeout:15000});
+    await expect(q.locator('#alarm-inbox a').last()).toHaveAttribute('href',/travelmode=walking/);
+    await q.getByRole('button',{name:'Couper cette sonnerie'}).click();
+    await expect(q.getByRole('button',{name:'Couper cette sonnerie'})).toHaveCount(0);
+    await p.getByRole('button',{name:'On m’a retrouvé'}).click();
+    await expect(p.locator('#alarm-inbox')).toBeHidden();
+    await q.reload();await expect(q.locator('#family-group')).toBeVisible();
+    await expect(q.locator('#alarm-inbox')).toBeHidden();
+  }finally{
+    for(const page of [q,p])if(await page.locator('#family-exit').isVisible()){
+      page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();await expect(page.locator('#family-join-only')).toBeVisible();
+    }
+    await Promise.all([a.close(),b.close()]);
+  }
+});

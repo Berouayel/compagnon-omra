@@ -286,6 +286,7 @@
     .today-pin.map-me{z-index:2}
     .local-map{height:300px;position:relative;z-index:0;background:#eee9d9;margin:.75rem 0}.travel-actions{margin-block:.5rem}.travel-actions a{flex:1}.outing-card{border-block-end:1px solid var(--edge);padding:.5rem 0}.outing-card h4{margin:0}.outing-card .row{align-items:center}.travel-check{display:block;margin-block:.5rem}.travel-check input{margin-inline-end:.6rem}
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
+    .alarm-tools{margin-block:.75rem}.alarm-tools p:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
   </style>
 </head>
 <body>
@@ -300,6 +301,7 @@
     </div>
   </div></header>
   <main class="wrap">
+    <div id="alarm-inbox" aria-live="polite" hidden></div>
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
         <button type="button" id="show-today" aria-pressed="true">Aujourd’hui</button>
@@ -317,6 +319,12 @@
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
+<section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
+<button class="btn alarm-trigger" type="button" id="alarm-send" data-fr="Je suis perdu" data-ar="أنا تائه">Je suis perdu</button>
+<p id="alarm-status" role="status"></p>
+<a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
+<div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
+<p id="alarm-setup-status" role="status"></p></section>
 <div class="row travel-actions"><a class="btn" href="#depart" data-fr="Notre prochain départ" data-ar="موعد خروجنا">Notre prochain départ</a><a class="btn" href="#rendezvous" data-fr="On se retrouve ici" data-ar="نلتقي هنا">On se retrouve ici</a><a class="btn" href="#hotel" data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</a></div>
 <a id="outing-preview" href="#depart" hidden></a>
 <section id="outing-panel" class="day-box" tabindex="-1" hidden>
@@ -563,10 +571,11 @@
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=27"></script>
   <script src="./stay.js?v=27"></script>
-  <script src="./family.js?v=27"></script>
+  <script src="./alarm.js?v=28"></script>
+  <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=27"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=27"></script>
+  <script src="./offline.js?v=28"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -851,6 +860,7 @@
     }
 
     function restoreLocation() {
+      if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-panel'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
       if(location.hash==='#horaires'){

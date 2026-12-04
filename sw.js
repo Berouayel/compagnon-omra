@@ -1,13 +1,13 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v27';
+const version = 'v28';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v26';
+const previousCache = prefix + 'v27';
 const offlineFiles = [
   './', './content.js?v=20', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=23', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=17',
-  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=27', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
-  './family.js?v=27', './stay.js?v=27', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=27', './bulletin.json',
+  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=28', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
+  './alarm.js?v=28', './family.js?v=28', './stay.js?v=27', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=27', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);
@@ -61,4 +61,26 @@ self.addEventListener('fetch', event => {
     event.respondWith((async()=>await caches.match(request,{cacheName})??
       await caches.match(request,{cacheName:previousCache})??fetch(request))());
   }
+});
+
+self.addEventListener('push',event=>{
+  event.waitUntil((async()=>{
+    await self.registration.showNotification('Alerte familiale · تنبيه عائلي',{
+      body:'Un proche demande de l’aide. Ouvrez sa position. أحد أفراد عائلتك يطلب المساعدة.',
+      icon:new URL('icon-192.png',base).href,tag:'omra-family-alarm',renotify:true,
+      requireInteraction:true,vibrate:[300,150,300,150,450],data:{kind:'omra-family-alarm'}
+    });
+    const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    for(const tab of tabs)if(tab.url.startsWith(base.href))tab.postMessage({type:'omra-alarm'});
+  })());
+});
+self.addEventListener('notificationclick',event=>{
+  if(event.notification.data?.kind!=='omra-family-alarm')return;
+  event.notification.close();
+  event.waitUntil((async()=>{
+    const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    const tab=tabs.find(c=>c.url.startsWith(base.href));
+    if(tab){await tab.focus();tab.postMessage({type:'omra-alarm-open'});}
+    else await self.clients.openWindow(new URL('#alerte',base).href);
+  })());
 });

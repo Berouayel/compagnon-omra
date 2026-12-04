@@ -24,6 +24,7 @@ function initFamily(ui) {
   const active=()=>valid(state.room)&&valid(state.writer)&&Boolean(state.name);
   const notice=pair=>{statusPair=pair;el('family-message').textContent=pair?t(...pair):'';};
   const error=()=>notice(['Synchronisation indisponible. Réessayez avec une connexion.','تعذّرت المزامنة. حاول عند توفر الاتصال.']);
+  const alarm=initFamilyAlarm(ui,()=>active()&&!pending&&!leaving?state:null,api);
   const stay=initStay(ui,()=>active()&&!pending?state:null,api);
   async function api(table,method='GET',data,query='',prefer='resolution=merge-duplicates,return=minimal') {
     const res=await fetch(familyApi+table+query,{method,cache:'no-store',referrerPolicy:'no-referrer',
@@ -127,7 +128,7 @@ function initFamily(ui) {
     try{
       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.writer));
       state.member=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-      await api('omra_people','POST',{name});save();pending=null;notice(null);render();if(share)enable(initial);await sync();
+      await api('omra_people','POST',{name});save();pending=null;notice(null);render();if(share)enable(initial);await sync();alarm.refresh();
     }catch{state=active()&&previous.room===state.room?previous:{};error();}finally{joining=false;}
   }
   async function leave(ask=true){
@@ -171,7 +172,7 @@ function initFamily(ui) {
     const joined=active()&&!pending;
     el('family-join').hidden=joined;el('family-group').hidden=!joined;
     el('family-join-button').textContent=pending?t('Rejoindre et partager ma position','الانضمام ومشاركة موقعي'):t('Créer le groupe et partager ma position','إنشاء المجموعة ومشاركة موقعي');
-    notice(statusPair);if(joined)draw();else {ui.nearby.family([]);stay.setMembers([]);}stay.render();
+    alarm.draw();notice(statusPair);if(joined)draw();else {ui.nearby.family([]);stay.setMembers([]);}stay.render();
   }
   el('family-join-button').onclick=()=>join(true);
   el('family-join-only').onclick=()=>join(false);
@@ -193,7 +194,7 @@ function initFamily(ui) {
     if(enabled()){
       if(watch===null)start();else renew();
     }else if(watch!==null||state.until>0)stop();
-    sync();
+    alarm.refresh();sync();
   };
   window.addEventListener('storage',event=>{
     if(event.key!==key)return;
