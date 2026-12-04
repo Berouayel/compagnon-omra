@@ -69,7 +69,7 @@ function guide(hash='') {
   const ids=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([,id])=>[id,new Element()]));
   const document={
     documentElement:{},
-    querySelector:selector=>ids[selector.slice(1)]??new Element(),
+    querySelector:selector=>/^#[\w-]+$/.test(selector) ? ids[selector.slice(1)]??null : new Element(),
     querySelectorAll:()=>[],
     createElement:tag=>new Element(tag),
     createElementNS:(_,tag)=>new Element(tag),
@@ -214,7 +214,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v39'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v40'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
