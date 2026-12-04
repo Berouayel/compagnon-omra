@@ -279,6 +279,11 @@
     .salat-section{margin-block:1.5rem}.salat-group,.salat-topic{margin-block:.65rem}.salat-group h4{margin-block:.8rem .3rem}
     .salat-group details,.salat-topic{border-block-end:1px solid #d5ded6;padding:.5rem 0}
     .salat-group summary,.salat-topic summary{cursor:pointer;font-weight:700}.salat-links{display:flex;gap:.9rem;flex-wrap:wrap;margin-block:.55rem}
+    #family-map{height:clamp(280px,43vh,480px);border:1px solid var(--edge);border-radius:10px;background:#e5eae6}
+    .map-legend{display:flex;flex-wrap:wrap;gap:1rem}.map-legend span:before,.today-pin{display:inline-block;box-sizing:border-box;border:2px solid white;box-shadow:0 0 0 1px #37463f}
+    .map-legend span:before{content:'';margin-inline-end:.35rem;width:12px;height:12px}.map-me:before,.today-pin.map-me{background:#0874bf;border-radius:100%}
+    .map-person:before,.today-pin.map-person{background:#873b85;border-radius:3px}.map-place:before,.today-pin.map-place{background:#9c5700;border-radius:50% 50% 0 50%}
+    .today-pin.map-me{z-index:2}
   </style>
 </head>
 <body>
@@ -308,8 +313,18 @@
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
-      <section id="salat-today" class="day-box salat-hours"></section>
       <div id="today-hub">
+        <section class="day-box" aria-labelledby="near-title">
+          <h3 id="near-title" data-fr="Ma carte, ma famille et les lieux proches" data-ar="خريطتي وعائلتي والأماكن القريبة">Ma carte, ma famille et les lieux proches</h3>
+          <div class="row"><button class="btn" type="button" id="near-locate" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button><label><span data-fr="Rayon" data-ar="نطاق البحث">Rayon</span> <select id="near-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option></select></label></div>
+          <div id="family-map" aria-labelledby="near-title"></div>
+          <p id="map-legend" class="map-legend"><span class="map-me" data-fr="Moi" data-ar="أنا">Moi</span><span class="map-person" data-fr="Famille active" data-ar="العائلة النشطة">Famille active</span><span class="map-place" data-fr="Lieu proche" data-ar="مكان قريب">Lieu proche</span></p>
+          <p id="map-status"></p><button class="btn" type="button" id="map-group" hidden data-fr="Voir tout le groupe sur la carte" data-ar="عرض المجموعة كاملة على الخريطة">Voir tout le groupe sur la carte</button>
+          <p id="near-count"></p><ul id="near-list"></ul><button type="button" class="btn" id="near-more" hidden data-fr="Voir tous les résultats" data-ar="عرض كل النتائج">Voir tous les résultats</button>
+          <button type="button" class="btn" id="near-external" hidden data-fr="Chercher aussi sur OpenStreetMap autour de moi" data-ar="البحث أيضًا في OpenStreetMap حولي">Chercher aussi sur OpenStreetMap autour de moi</button>
+          <p id="near-info" role="status"></p>
+        </section>
+      <section id="salat-today" class="day-box salat-hours"></section>
         <section class="day-box" aria-labelledby="family-title">
           <h3 id="family-title" data-fr="Où est ma famille ?" data-ar="أين عائلتي؟">Où est ma famille ?</h3>
           <div id="family-join"><p data-fr="Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position." data-ar="استخدموا رابط الدعوة الخاص نفسه. يختار كل شخص متى يشارك موقعه.">Rejoignez le même groupe avec le lien privé. Chaque téléphone choisit quand partager sa position.</p>
@@ -319,18 +334,11 @@
           <div id="family-group" hidden>
             <div class="row"><button class="btn" type="button" id="family-invite" data-fr="Inviter la famille" data-ar="دعوة العائلة">Inviter la famille</button><button class="btn" id="family-sharing" type="button">Partager ma position</button><button class="btn" type="button" id="family-exit" data-fr="Quitter le groupe" data-ar="مغادرة المجموعة">Quitter le groupe</button></div>
             <p data-fr="Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite." data-ar="تتحدّث المواقع عند ظهور التطبيق على الشاشة. وقت كل موقع هو توقيت آخر قراءة في السعودية.">Les positions se mettent à jour lorsque l’application est visible. L’heure affichée est celle du dernier relevé, en Arabie saoudite.</p>
-            <div id="family-map" hidden></div><small id="family-sync"></small><ul id="family-people"></ul>
+            <small id="family-sync"></small><ul id="family-people"></ul>
             <h4 data-fr="Le programme proposé par la famille" data-ar="برنامج اليوم المقترح من العائلة">Le programme proposé par la famille</h4>
             <ul id="family-proposals"></ul><label class="trip-field"><span data-fr="Ma proposition pour aujourd’hui" data-ar="اقتراحي لليوم">Ma proposition pour aujourd’hui</span><textarea id="family-plan" maxlength="800" rows="2"></textarea></label>
             <button class="btn" type="button" id="family-submit" data-fr="Partager ma proposition" data-ar="مشاركة اقتراحي">Partager ma proposition</button>
           </div><p role="status" id="family-message"></p>
-        </section>
-        <section class="day-box" aria-labelledby="near-title">
-          <h3 id="near-title" data-fr="Autour de moi" data-ar="بالقرب مني">Autour de moi</h3>
-          <div class="row"><button class="btn" type="button" id="near-locate" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button><label><span data-fr="Rayon" data-ar="نطاق البحث">Rayon</span> <select id="near-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option></select></label></div>
-          <p id="near-count"></p><ul id="near-list"></ul><button type="button" class="btn" id="near-more" hidden data-fr="Voir tous les résultats" data-ar="عرض كل النتائج">Voir tous les résultats</button>
-          <button type="button" class="btn" id="near-external" hidden data-fr="Chercher aussi sur OpenStreetMap autour de moi" data-ar="البحث أيضًا في OpenStreetMap حولي">Chercher aussi sur OpenStreetMap autour de moi</button>
-          <p id="near-info" role="status"></p>
         </section>
         <section class="day-box" aria-labelledby="bulletin-title">
           <h3 id="bulletin-title" data-fr="Bulletin des 3 villes" data-ar="نشرة المدن الـ3">Bulletin des 3 villes</h3>
@@ -527,10 +535,10 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./family.js?v=22"></script>
-  <script src="./today-hub.js?v=19"></script>
+  <script src="./family.js?v=25"></script>
+  <script src="./today-hub.js?v=25"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=24"></script>
+  <script src="./offline.js?v=25"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -804,6 +812,7 @@
       if (hash&&location.hash!==hash) history.pushState(null,'',hash);
       if (panel==='global') circuitMap.show();
       if (panel==='weather') weatherPanel.load();
+      todayHub.setVisible(panel==='today');
       if (panel==='today') todayHub.refresh();
     }
 

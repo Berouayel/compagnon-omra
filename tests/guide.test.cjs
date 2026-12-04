@@ -32,6 +32,17 @@ test('le calendrier couvre deux mois civils, bornes incluses, en changeant d’a
   assert.equal(run("salatCalendarEnd('2027-12-31')"),'2028-02-29');
 });
 
+test('la carte retire les partages expirés, anciens et les coordonnées invalides',()=>{
+  const {run}=guide();
+  const now=Date.now();
+  const spot={lat:24.469,lon:39.611,measured:new Date(now-2000),expires:new Date(now+60000)};
+  const active=s=>run('todaySpotActive('+JSON.stringify(s)+','+now+')');
+  assert.ok(active(spot));
+  assert.equal(active({...spot,measured:new Date(now-300001)}),false);
+  assert.equal(active({...spot,expires:new Date(now-1)}),false);
+  assert.equal(active({...spot,lat:91}),false);
+});
+
 class Element {
   constructor(tag) {
     this.tag=tag;
@@ -203,7 +214,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v24'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v25'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

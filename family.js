@@ -11,7 +11,7 @@ function initFamily(ui) {
   if(invitation) history.replaceState(null,'','#aujourdhui');
   let pending=invitation!==state.room?invitation:null;
   const save=()=>localStorage.setItem(key,JSON.stringify(state));
-  let people=[],spots=[],plans=[],watch=null,lastSent=0,map,layer,boundsKey='',busy=false,seq=0;
+  let people=[],spots=[],plans=[],watch=null,lastSent=0,busy=false,seq=0;
   let refreshAgain=false;
   let statusPair=null,inFlight=Promise.resolve(),seen='';
   const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'}).format(new Date());
@@ -61,7 +61,8 @@ function initFamily(ui) {
       lastSent=Date.now();
       const received=Date.now();
       const samples=[pos.timestamp,pos.timestamp/1000,pos.timestamp*1000];
-      const measured=samples.find(n=>Number.isFinite(n)&&n>received-60000&&n<=received+1000)??received;
+      const measured=samples.find(n=>Number.isFinite(n)&&n>1e12&&n<=received+1000)??received;
+      if(received-measured>60000)return;
       const accuracy=Number.isFinite(pos.coords.accuracy)&&pos.coords.accuracy>=0?Math.min(1000000,pos.coords.accuracy):1000000;
       const data={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy,measured:new Date(measured).toISOString(),expires:new Date(state.until).toISOString()};
       inFlight=inFlight.catch(()=>{}).then(async()=>{if(token===seq){await api('omra_positions','POST',data);await sync();}}).catch(error);
@@ -97,32 +98,29 @@ function initFamily(ui) {
     el('family-sync').textContent=seen?t('Groupe actualisé à ','آخر تحديث للمجموعة ')+seen:'';
     const list=el('family-people'),proposalList=el('family-proposals');list.replaceChildren();proposalList.replaceChildren();
     const current=spots.filter(s=>Date.parse(s.expires)>Date.now());
-    if(current.length&&!map&&typeof L!=='undefined'){
-      map=L.map(el('family-map'),{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);
-    }
-    el('family-map').hidden=!current.length;
-    layer?.clearLayers();const points=[];
+    ui.nearby.family(people.flatMap(p=>{
+      const spot=current.find(s=>s.member===p.member);
+      return spot&&!(p.member===state.member&&state.stopPending)?[{...spot,name:p.name,self:p.member===state.member}]:[];
+    }));
     people.forEach((p,i)=>{
       const spot=current.find(s=>s.member===p.member),row=node('li');
       const name=node('strong',p.name);name.style.color=colors[i%colors.length];row.append(name);
       if(spot){
-        const point=[spot.lat,spot.lon];points.push(point);
-        row.append(' · '+stamp(spot.measured)+' · ± '+(spot.accuracy===1000000?'?':Math.round(spot.accuracy))+' m · ',link(t('Rejoindre','الاتجاهات'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')));
-        const near=node('button',t('Lieux proches','الأماكن القريبة'));near.type='button';near.className='btn';near.onclick=()=>ui.nearby.around(point,p.name,spot.measured);row.append(' ',near);
-        if(layer)L.circleMarker(point,{color:colors[i%colors.length],radius:9,fillOpacity:.85}).bindTooltip(node('span',p.name)).addTo(layer);
+        const point=[spot.lat,spot.lon];
+        row.append(' · '+(todaySpotActive(spot)?'':t('Dernière position connue · ','آخر موقع معروف · '))+stamp(spot.measured)+' · ± '+(spot.accuracy===1000000?'?':Math.round(spot.accuracy))+' m · ',link(t('Rejoindre','الاتجاهات'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')));
+        const near=node('button',t('Lieux proches','الأماكن القريبة'));near.type='button';near.className='btn';near.onclick=()=>ui.nearby.around(p.member);if(todaySpotActive(spot))row.append(' ',near);
       }else row.append(' · '+t('Position non partagée','الموقع غير مشارك'));
       list.append(row);
       const plan=plans.find(x=>x.member===p.member);
       if(plan){const li=node('li');li.append(node('strong',p.name),' · ',plan.body);proposalList.append(li);}
     });
-    if(points.length&&map){map.invalidateSize();const k=points.map(p=>p.map(n=>n.toFixed(3)).join(',')).join('|');if(k!==boundsKey){map.fitBounds(points,{maxZoom:16,padding:[20,20]});boundsKey=k;}}
     if(!plans.length)proposalList.append(node('li',t('Aucune proposition pour aujourd’hui.','لا توجد مقترحات لليوم.')));
   }
   function render(){
     const joined=active()&&!pending;
     el('family-join').hidden=joined;el('family-group').hidden=!joined;
     el('family-join-button').textContent=pending?t('Rejoindre la famille','الانضمام للعائلة'):t('Créer mon groupe familial','إنشاء مجموعة العائلة');
-    notice(statusPair);if(joined)draw();
+    notice(statusPair);if(joined)draw();else ui.nearby.family([]);
   }
   el('family-join-button').onclick=join;
   el('family-invite').onclick=async()=>{

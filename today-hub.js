@@ -10,10 +10,93 @@ function initTodayHub(){
     for(const n of document.querySelectorAll('#today-hub [data-fr]'))n.textContent=t(n.dataset.fr,n.dataset.ar);
     family.render();nearby.render();bulletin.render();
   }
-  render();return {render,refresh:()=>{family.refresh();bulletin.refresh();}};
+  render();return {render,setVisible:nearby.setVisible,refresh:()=>{family.refresh();bulletin.refresh();}};
+}
+const todayFreshMs=5*60000;
+function todaySpotActive(spot,now=Date.now()){
+  const measured=Date.parse(spot.measured);
+  return Number.isFinite(spot.lat)&&Math.abs(spot.lat)<=90&&Number.isFinite(spot.lon)&&Math.abs(spot.lon)<=180&&
+    measured>=now-todayFreshMs&&measured<=now+1000&&Date.parse(spot.expires)>now;
+}
+function createTodayMap({el,t,node,link}){
+  let map=null,framing='',points=[],previousAnchor=null;
+  const markers=new Map();
+  function fit(group){
+    if(!map||!points.length)return;
+    const items=group?points.filter(p=>p.kind!=='place'):points.filter(p=>p.kind==='place'||p.anchor);
+    if(items.length)map.fitBounds(items.map(p=>p.point),{padding:[32,32],maxZoom:16,animate:false});
+  }
+  el('map-group').onclick=()=>fit(true);
+  return function show(items,anchor,key,visible){
+    points=items;el('map-group').hidden=!items.some(i=>i.kind==='person');
+    if(!visible||typeof L==='undefined'){framing='';return;}
+    if(!map){
+      map=L.map(el('family-map'),{scrollWheelZoom:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    }
+    map.invalidateSize({pan:false});
+    const active=new Set();
+    for(const item of items){
+      active.add(item.id);
+      let marker=markers.get(item.id);
+      if(!marker){
+        const size=item.kind==='place'?14:22;
+        const icon=L.divIcon({className:'today-pin map-'+item.kind,iconSize:[size,size],iconAnchor:[size/2,size/2]});
+        marker=L.marker(item.point,{icon,title:item.name,alt:item.name,zIndexOffset:item.kind==='place'?0:500}).addTo(map);
+        marker.bindTooltip(node('span',item.name),{permanent:item.kind!=='place',direction:'top',offset:[0,-10]});
+        markers.set(item.id,marker);
+      }else marker.setLatLng(item.point);
+      const signature=[item.name,item.detail,item.url,t('fr','ar')].join('|');
+      if(marker.todayContent!==signature){
+        marker.todayContent=signature;
+        const box=node('div');box.append(node('strong',item.name),node('p',item.detail));
+        if(item.url)box.append(link(item.kind==='place'?t('Voir le lieu','عرض المكان'):t('Itinéraire','الاتجاهات'),item.url));
+        marker.setTooltipContent(node('span',item.name));marker.getElement().title=item.name;marker.getElement().setAttribute('aria-label',item.name);
+        if(marker.getPopup())marker.setPopupContent(box);else marker.bindPopup(box);
+      }
+    }
+    for(const [id,marker] of markers)if(!active.has(id)){marker.remove();markers.delete(id);}
+    const moved=previousAnchor&&L.latLng(previousAnchor).distanceTo(anchor)>150;
+    if(framing!==key||(moved&&!map.getBounds().contains(anchor))){
+      framing=key;previousAnchor=anchor.slice();
+      map.setView(anchor,15,{animate:false});fit(false);
+    }
+  };
 }
 function initNearby({el,t,node,link,stamp}){
-  let origin=null,external=[],message=null,serial=0;
+  let origin=null,external=[],message=null,serial=0,group=[],own=null,selected='',visible=false,userWantsGPS=false;
+  let watch=null,epoch=0,recenter=0,sourceKey='',lastExternalOrigin=null,expanded=false;
+  const showMap=createTodayMap({el,t,node,link});
+  const current=()=>visible&&!document.hidden;
+  function pauseGPS(){
+    epoch++;
+    if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;}
+  }
+  function watchGPS(){
+    if(!current()||watch!==null)return;
+    const gps=navigator.geolocation;
+    if(!gps){message=['Localisation indisponible.','تحديد الموقع غير متاح.'];render();return;}
+    const token=++epoch;
+    watch=gps.watchPosition(pos=>{
+      if(token!==epoch)return;
+      const now=Date.now(), timestamp=[pos.timestamp,pos.timestamp/1000,pos.timestamp*1000].find(n=>n>1e12&&n<=now+1000);
+      const sample={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,measured:new Date(timestamp??now).toISOString(),expires:new Date(now+todayFreshMs).toISOString()};
+      if(!todaySpotActive(sample))return;
+      own=sample;message=null;render();
+    },err=>{
+      if(token!==epoch)return;
+      if(err.code===1){pauseGPS();userWantsGPS=false;own=null;}
+      message=err.code===1?['Localisation refusée. Autorisez-la dans les réglages du navigateur pour afficher votre point.','رُفض إذن الموقع. اسمح به في إعدادات المتصفح لعرض موقعك.']:['En attente du signal GPS.','بانتظار إشارة الموقع.'];render();
+    },{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+  }
+  async function resume(){
+    if(!current()){pauseGPS();return;}
+    if(userWantsGPS){watchGPS();return;}
+    try{const permission=await navigator.permissions?.query({name:'geolocation'});if(current()&&permission?.state==='granted')watchGPS();}catch{}
+  }
+  function setVisible(flag){visible=flag;resume();if(flag)render();}
+  document.addEventListener('visibilitychange',()=>{resume();if(current())render();});
+  window.setInterval(()=>{if(current())render();},20000);
   const distance=(a,b)=>{
     const r=Math.PI/180;
     const h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;
@@ -23,7 +106,20 @@ function initNearby({el,t,node,link,stamp}){
     const list=el('near-list');list.replaceChildren();
     el('near-info').textContent=message?t(...message):'';
     el('near-external').hidden=!origin;el('near-more').hidden=true;
-    if(!origin)return;
+    const live=group.filter(s=>todaySpotActive(s));
+    const me=own&&todaySpotActive(own)?own:live.find(s=>s.self);
+    const others=live.filter(s=>!s.self);
+    const focus=live.find(s=>s.member===selected)||me||others[0];
+    const key=focus?(focus===me||focus.self?'self':focus.member):'preview';
+    origin=focus?[focus.lat,focus.lon]:circuitPositions.millenniumTaiba;
+    if(sourceKey!==key||(lastExternalOrigin&&distance(origin,lastExternalOrigin)>.1)){
+      external=[];serial++;lastExternalOrigin=null;
+    }
+    if(sourceKey!==key)expanded=false;
+    sourceKey=key;
+    el('near-external').hidden=!focus;
+    const named=focus?(key==='self'?t('moi','موقعي'):focus.name):'';
+    el('map-status').textContent=(focus?t('Autour de ','بالقرب من ')+named+' · '+stamp(focus.measured):t('Aperçu autour du Millennium Taiba à Médine. Utilisez votre position pour voir vos alentours.','معاينة حول فندق ميلينيوم طيبة بالمدينة. استخدم موقعك لعرض الأماكن القريبة منك.'))+' · '+others.length+' '+t('autre(s) téléphone(s) actif(s) · signal de moins de 5 min','من الهواتف الأخرى النشطة · إشارة خلال آخر 5 دقائق');
     const radius=Number(el('near-radius').value)||2;
     const catalog=tripDirectory.map(e=>({name:bilingual(e.name),point:e.address?.position||circuitPositions[e.id],url:tripUI.entryHash(e.id)})).filter(e=>e.point);
     const known=new Set();const rows=[];
@@ -33,23 +129,30 @@ function initNearby({el,t,node,link,stamp}){
       if(!known.has(dedup)){known.add(dedup);rows.push({...place,km});}
     }
     rows.sort((a,b)=>a.km-b.km);
+    const formatDistance=km=>km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km';
+    const pins=rows.map(r=>({id:'place:'+r.url,kind:'place',name:r.name,point:r.point,url:r.url,detail:formatDistance(r.km)}));
+    for(const spot of [...(me?[me]:[]),...others]){
+      const self=spot===me,point=[spot.lat,spot.lon];
+      pins.push({id:self?'self':'member:'+spot.member,kind:self?'me':'person',anchor:spot===focus,point,
+        name:self?t('Moi','أنا'):spot.name,detail:stamp(spot.measured)+(Number.isFinite(spot.accuracy)&&spot.accuracy<1000000?' · ± '+Math.round(spot.accuracy)+' m':''),
+        url:self?null:'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')});
+    }
+    showMap(pins,origin,[key,radius,recenter].join('/'),current());
     el('near-count').textContent=rows.length+' '+t('lieux dans le rayon choisi · distances à vol d’oiseau','مكانًا ضمن النطاق المحدد · مسافات بخط مستقيم');
     for(const [i,item] of rows.entries()){
-      const li=node('li');li.hidden=i>=8;
+      const li=node('li');li.hidden=i>=8&&!expanded;
       li.append(link(item.name,item.url),' · '+(item.km<1?Math.round(item.km*1000)+' m':item.km.toFixed(1)+' km'));list.append(li);
     }
-    el('near-more').hidden=rows.length<=8;
+    el('near-more').hidden=expanded||rows.length<=8;
   }
-  el('near-more').onclick=()=>{for(const li of el('near-list').children)li.hidden=false;el('near-more').hidden=true;};
-  el('near-radius').onchange=()=>{serial++;external=[];message=null;render();};
+  el('near-more').onclick=()=>{expanded=true;for(const li of el('near-list').children)li.hidden=false;el('near-more').hidden=true;};
+  el('near-radius').onchange=()=>{expanded=false;serial++;external=[];message=null;render();};
   el('near-locate').onclick=()=>{
-    if(!navigator.geolocation){message=['Localisation indisponible.','تحديد الموقع غير متاح.'];render();return;}
-    message=['Recherche de votre position…','جارٍ تحديد موقعك…'];render();
-    navigator.geolocation.getCurrentPosition(pos=>{origin=[pos.coords.latitude,pos.coords.longitude];external=[];serial++;message=null;render();},
-      ()=>{message=['Localisation indisponible. Vérifiez l’autorisation du téléphone.','تعذّر تحديد الموقع. تحقق من إذن الهاتف.'];render();},{enableHighAccuracy:true,timeout:20000,maximumAge:30000});
+    selected='';recenter++;userWantsGPS=true;message=null;watchGPS();render();
   };
   el('near-external').onclick=async()=>{
     if(!origin)return;
+    lastExternalOrigin=origin.slice();
     const ticket=++serial,meters=Number(el('near-radius').value)*1000,area='(around:'+meters+','+origin.map(n=>n.toFixed(4)).join(',')+')';
     message=['Recherche dans OpenStreetMap…','جارٍ البحث في OpenStreetMap…'];render();
     try{
@@ -61,12 +164,11 @@ function initNearby({el,t,node,link,stamp}){
     }catch{if(ticket!==serial)return;message=['OpenStreetMap indisponible. Les lieux du guide restent affichés.','خريطة OpenStreetMap غير متاحة. أماكن الدليل تبقى ظاهرة.'];}
     render();
   };
-  function around(point,name,time){
-    serial++;external=[];origin=point;
-    message=['Autour de '+name+' · position du '+stamp(time),'بالقرب من '+name+' · موقع بتاريخ '+stamp(time)];
-    render();el('near-title').scrollIntoView({block:'start'});
+  function around(member){
+    selected=member;recenter++;message=null;render();el('near-title').scrollIntoView({block:'start'});
   }
-  return {render,around};
+  return {render,around,setVisible,family:members=>{group=members;render();}};
+
 }
 function bulletinIncludes(item,period,now){
   const published=Date.parse(item.published),start=Date.parse(item.start),end=Date.parse(item.end);
@@ -121,3 +223,4 @@ function initBulletin({el,t,node,link,stamp}){
   el('bulletin-refresh').onclick=()=>refresh(true);window.addEventListener('online',()=>refresh(true));window.setInterval(()=>refresh(),600000);refresh();
   return {render,refresh};
 }
+

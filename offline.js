@@ -1,5 +1,5 @@
 function createOfflinePackage({byId,bilingual,numeral}) {
-  const version='v24';
+  const version='v25';
   const worker=navigator.serviceWorker;
   const button=byId('prepare-offline');
   let status='idle';
