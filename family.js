@@ -127,7 +127,7 @@ function initFamily(ui) {
   el('family-join-button').onclick=join;
   el('family-invite').onclick=async()=>{
     const url=location.origin+location.pathname+'#famille/'+state.room;
-    try{if(navigator.share)await navigator.share({title:'Rafik el Omra',url});else await navigator.clipboard.writeText(url);
+    try{if(navigator.share)await navigator.share({title:document.title,url});else await navigator.clipboard.writeText(url);
       notice([navigator.share?'Invitation partagée.':'Lien privé copié.',navigator.share?'تمت مشاركة الدعوة.':'تم نسخ الرابط الخاص.']);}
     catch(e){if(e.name!=='AbortError')window.prompt(t('Copier ce lien privé','انسخ الرابط الخاص'),url);}
   };
@@ -141,3 +141,4 @@ function initFamily(ui) {
   window.setInterval(refresh,20000);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);
   render();refresh();return {render,refresh};
 }
+

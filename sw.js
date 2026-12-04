@@ -1,13 +1,13 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v21';
+const version = 'v22';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v20';
+const previousCache = prefix + 'v21';
 const offlineFiles = [
   './', './content.js?v=20', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=17', './road-traces.js?v=17',
-  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=21', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
-  './family.js?v=19', './today-hub.js?v=19', './bulletin.json',
+  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=22', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
+  './family.js?v=22', './today-hub.js?v=19', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123b30">
   <meta name="description" content="Préparez votre Omra de Médine à Djeddah via La Mecque. Circuit, accès, compteurs et invocations disponibles hors connexion.">
-  <title>Rafik el omra</title>
+  <title lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="apple-mobile-web-app-title" content="Rafik el omra">
+  <meta name="apple-mobile-web-app-title" content="وَأَرِنَا مَنَاسِكَنَا">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <style>
@@ -266,7 +266,7 @@
 </head>
 <body>
   <header><div class="wrap header-row">
-    <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name">Rafik el omra</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
+    <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name" lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
     <div class="header-actions">
       <button class="btn" type="button" id="language-toggle" lang="ar">العربية</button>
       <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
@@ -502,10 +502,10 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./family.js?v=19"></script>
+  <script src="./family.js?v=22"></script>
   <script src="./today-hub.js?v=19"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=21"></script>
+  <script src="./offline.js?v=22"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1322,10 +1322,6 @@
       const ar=lang==='ar';
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
-      const appName=ar?'رفيق العمرة':'Rafik el omra';
-      byId('app-name').textContent=appName;
-      document.title=appName;
-      document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute('content',appName);
       const toggle=byId('language-toggle');
       toggle.lang=ar?'fr':'ar';
       toggle.textContent=ar?'Français':'العربية';

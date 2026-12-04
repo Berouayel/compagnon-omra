@@ -71,8 +71,10 @@ test('le catalogue, les liens directs, la recherche et les favoris bilingues',()
   assert.deepEqual(JSON.parse(storage.get('compagnon-omra-travel-v1')).favorites,['hiraCave']);
   ids['language-toggle'].click();
   assert.equal(document.documentElement.dir,'rtl');
-  assert.equal(document.title,'رفيق العمرة');
-  assert.equal(ids['app-name'].textContent,document.title);
+  const name='وَأَرِنَا مَنَاسِكَنَا';
+  assert.ok(html.includes('<h1 id="app-name" lang="ar" dir="rtl">'+name+'</h1>'));
+  assert.ok(html.includes('<title lang="ar" dir="rtl">'+name+'</title>'));
+  assert.equal(JSON.parse(read('manifest.webmanifest')).short_name,name);
   assert.equal(run('numeral(66)'),'66');
   assert.equal(location.hash,'#lieu/hiraCave');
 });
@@ -180,7 +182,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v21'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v22'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
