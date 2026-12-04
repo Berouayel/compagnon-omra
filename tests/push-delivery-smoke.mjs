@@ -1,0 +1,44 @@
+import {readFileSync} from 'node:fs';
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
+const conf=readFileSync('family.js','utf8'),api=conf.match(/familyApi='([^']+)'/)[1],key=conf.match(/familyKey='([^']+)'/)[1];
+const token=()=>randomBytes(32).toString('hex'),room=token(),members=[token(),token()],c=randomUUID();
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const headers=i=>({apikey:key,'Content-Type':'application/json','x-omra-room':room,'x-omra-member':members[i]});
+async function call(url,i,data,method='POST'){
+ const r=await fetch(url,{method,headers:headers(i),body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(18000)});
+ if(!r.ok)throw Error('Service returned '+r.status+' '+(await r.text()).slice(0,80));
+ const s=await r.text();return s?JSON.parse(s):null;
+}
+const alarm=(i,data)=>call(api.replace('/rest/v1/','/functions/v1/family-alarm'),i,data);
+let socket;
+try{
+ for(const i of [0,1])await call(api+'omra_people',i,{name:'Automated push check '+i});
+ const {key:k}=await alarm(1,{op:'config'});
+ socket=new WebSocket('wss://push.services.mozilla.com/','push-notification');
+ const waits=new Map(),queue=new Map();
+ function next(type){
+   if(queue.has(type)){const msg=queue.get(type);queue.delete(type);return Promise.resolve(msg);}
+   return new Promise((yes,no)=>{const timer=setTimeout(()=>{waits.delete(type);no(Error('Timeout at '+type));},16000);
+     waits.set(type,msg=>{clearTimeout(timer);yes(msg);});});
+ }
+ socket.onmessage=e=>{const msg=JSON.parse(e.data);const t=msg.messageType;
+   if(waits.has(t)){waits.get(t)(msg);waits.delete(t);}else queue.set(t,msg);};
+ await new Promise((yes,no)=>{const t=setTimeout(()=>no(Error('WebSocket open timeout')),18000);
+ socket.onopen=()=>{clearTimeout(t);yes();};socket.onerror=()=>{clearTimeout(t);no(Error('WebSocket connection'));};});
+ const send=m=>socket.send(JSON.stringify(m));
+ send({messageType:'hello',use_webpush:true,channelIDs:[]});
+ if((await next('hello')).status!==200)throw Error('Push hello');
+ send({messageType:'register',channelID:c,key:k});
+ const reg=await next('register');if(reg.status!==200||!reg.pushEndpoint)throw Error('Push register '+reg.status);
+ await alarm(1,{op:'register',endpoint:reg.pushEndpoint});
+ const result=await alarm(0,{op:'start',id:randomUUID()});
+ if(result.accepted!==1||result.enabled!==1)throw Error('Push acceptance '+JSON.stringify({accepted:result.accepted,enabled:result.enabled}));
+ const msg=await next('notification');if(msg.channelID!==c)throw Error('Wrong channel');
+ send({messageType:'ack',updates:[{channelID:c,version:msg.version,code:100}]});
+ await alarm(0,{op:'resolve',id:result.id});await alarm(1,{op:'disable'});
+ send({messageType:'unregister',channelID:c,code:200});
+ console.log('End-to-end: family alert received by the subscribed Mozilla test device');
+}finally{
+ if(socket?.readyState===1)socket.close();
+ await Promise.allSettled(members.map((m,i)=>call(api+'omra_people?member=eq.'+hash(m),i,null,'DELETE')));
+}
