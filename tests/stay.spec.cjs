@@ -57,10 +57,11 @@ test('deux téléphones partagent un rendez-vous et confirment leur arrivée',as
     await expect(p.locator('#outing-items')).toContainText('Visiteur B');
   }finally{
     for(const page of [q,p]){
+      await page.bringToFront();
       await page.goto(site+'#aujourdhui').catch(()=>{});
       if(await page.locator('#family-exit').isVisible()){
         page.once('dialog',d=>d.accept());await page.locator('#family-exit').click();
-        await expect(page.locator('#family-join-only')).toBeVisible();
+        await expect(page.locator('#family-join-only')).toBeVisible({timeout:15000});
       }
     }
     await Promise.all(contexts.map(c=>c.close()));

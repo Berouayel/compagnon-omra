@@ -130,6 +130,7 @@ function initFamilyAlarm(ui,session,api){
     busy=true;el('alarm-send').disabled=true;
     const id=existing||localRequest||crypto.randomUUID();localRequest=id;
     const fix=gps();notify(['Envoi de l’alerte à la famille…','جارٍ إرسال التنبيه إلى العائلة…']);
+    if(!existing)el('alarm-status').scrollIntoView({block:'nearest'});
     try{
       const result=await request('start',{id},s);if(s!==session())return;
       localRequest='';

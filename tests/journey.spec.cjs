@@ -154,8 +154,12 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   await expect(medina).toContainText('21°');
   await expect(makkah).toContainText('Dégagé');
   await expect(medina).toContainText('Couvert');
-  const box=await makkah.boundingBox();
-  expect(Math.abs(box.width-box.height)).toBeLessThan(2);
+  const first=await makkah.boundingBox();
+  const second=await medina.boundingBox();
+  expect(first.width).toBeCloseTo(second.width);
+  expect(first.y).toBeCloseTo(second.y);
+  expect(first.height).toBeGreaterThanOrEqual(44);
+  expect(first.x+first.width).toBeLessThan(second.x);
   await page.locator('#trip-start').fill(dateAt(21));
   await makkah.click();
   await expect(page).toHaveURL(/#meteo$/);

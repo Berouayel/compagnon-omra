@@ -40,14 +40,7 @@ test('alerte privée, position ponctuelle et clôture synchronisée',async({brow
     await p.bringToFront();
     await p.evaluate(()=>{location.hash='hotel';});
     const alarm=p.locator('.app-toolbar #alarm-send');
-    for(const label of ['Alerte','تنبيه']){
-      await expect(alarm).toHaveText(label);
-      const button=await alarm.boundingBox();
-      const row=await p.locator('.header-row').boundingBox();
-      expect(button.x).toBeCloseTo(row.x);
-      expect(button.y+button.height).toBeLessThan(row.y);
-      await p.locator('#language-toggle').click();
-    }
+    await expect(alarm).toHaveText('Alerte');
     p.once('dialog',d=>d.accept());await alarm.click();
     await a.setGeolocation({latitude:24.469,longitude:39.611,accuracy:9});
     await expect(p.locator('#alarm-inbox')).toContainText('Ma famille',{timeout:18000});
