@@ -309,6 +309,8 @@
     .today-pin.map-me{z-index:2}
     .local-map{height:300px;position:relative;z-index:0;background:#eee9d9;margin:.75rem 0}.travel-actions{margin-block:.5rem}.travel-actions a{flex:1}.outing-card{border-block-end:1px solid var(--edge);padding:.5rem 0}.outing-card h4{margin:0}.outing-card .row{align-items:center}.travel-check{display:block;margin-block:.5rem}.travel-check input{margin-inline-end:.6rem}
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
+    .haram-crowd{display:grid;justify-items:start;gap:2px;width:100%;padding:10px 14px;background:#edf3ea;border-color:#b8cbbd;text-align:start}
+    .haram-crowd small{color:var(--muted);font-weight:500}
     .today-pin.map-alarm{background:#a82330;border:3px solid #fff;box-shadow:0 0 0 3px #a82330}.alarm-tools{margin-block:.75rem}.alarm-tools p:empty,#alarm-status:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
   </style>
 </head>
@@ -354,6 +356,10 @@
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
+        <a id="haram-crowd" class="btn haram-crowd" href="https://alharamain.gov.sa/public/?module=mataf_say_en" target="_blank" rel="noopener noreferrer">
+          <span data-fr="Affluence au Haram" data-ar="الازدحام في المسجد الحرام">Affluence au Haram</span>
+          <small data-fr="Tawaf et Sa’i · Indicateurs officiels · Internet requis" data-ar="الطواف والسعي · المؤشرات الرسمية · يتطلب اتصالاً بالإنترنت">Tawaf et Sa’i · Indicateurs officiels · Internet requis</small>
+        </a>
 <section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
 <a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
 <div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
@@ -608,7 +614,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=32"></script>
+  <script src="./offline.js?v=33"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {

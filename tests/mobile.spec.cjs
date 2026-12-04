@@ -8,8 +8,16 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
   const alert=page.locator('#alarm-send');
   const language=page.locator('#language-toggle');
   const dialog=page.locator('#install-dialog');
-  for(const [alertLabel,installLabel] of [['Alerte','Installer'],['تنبيه','تثبيت']]){
+  const crowd=page.locator('#haram-crowd');
+  await expect(crowd).toHaveAttribute('href','https://alharamain.gov.sa/public/?module=mataf_say_en');
+  await expect(crowd).toHaveAttribute('target','_blank');
+  for(const [alertLabel,installLabel,crowdLabel] of [
+    ['Alerte','Installer','Affluence au Haram'],
+    ['تنبيه','تثبيت','الازدحام في المسجد الحرام']
+  ]){
     await expect(alert).toHaveText(alertLabel);
+    await expect(crowd).toBeVisible();
+    await expect(crowd).toContainText(crowdLabel);
     await expect(page.locator('#install')).toHaveText(installLabel);
     await page.locator('#install').click();
     await expect(dialog).toBeVisible();
