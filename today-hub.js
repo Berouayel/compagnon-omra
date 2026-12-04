@@ -31,7 +31,7 @@ function createTodayMap({el,t,node,link}){
     points=items;el('map-group').hidden=!items.some(i=>i.kind==='person');
     if(!visible||typeof L==='undefined'){framing='';return;}
     if(!map){
-      map=L.map(el('family-map'),{scrollWheelZoom:false});
+      map=L.map(el('family-map'),{scrollWheelZoom:false}).setView(anchor,15);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     }
     map.invalidateSize({pan:false});
