@@ -44,15 +44,35 @@ function initStay(ui,session,api){
   const info=pair=>{el('outing-status').textContent=pair?t(...pair):'';};
   let view='',room='',rows=[],answers=[],names=[],self='',last=0,loading=false,again=false,writing=false,offline=false;
   let lastDraw=null;
-  let selected=null,picker=null,pin=null,hotelMap=null,hotelLayer=null,hotelKey='',uiLang='',bag=read('omra-bag-phase')||0;
+  let selected=null,picker=null,pin=null,hotelMap=null,hotelLayer=null,hotelKey='',uiLang='';
+  const savedBag=read('omra-bag-phase');
+  let bag=Number.isInteger(savedBag)&&stayBags[savedBag]?savedBag:0;
   const marks=read('omra-bag-checks')||{};
+  function updateBagProgress(){
+    const counts=stayBags.map(([,items],phase)=>({
+      total:items.length,
+      done:items.filter((_,index)=>marks[phase+'-'+index]).length
+    }));
+    const done=counts.reduce((sum,item)=>sum+item.done,0);
+    const total=counts.reduce((sum,item)=>sum+item.total,0);
+    el('progress-checklist-count').textContent=done+' / '+total;
+    const bar=el('progress-checklist-bar');
+    bar.max=total;
+    bar.value=done;
+    const phase=counts[bag];
+    el('bag-progress').textContent=t(
+      phase.done+' / '+phase.total+' cochés pour cette étape',
+      phase.done+' / '+phase.total+' من عناصر هذه المرحلة'
+    );
+  }
   function drawBag(){
     const select=el('bag-phase');select.replaceChildren();
     stayBags.forEach(([label],i)=>{const o=text('option',label);o.value=i;select.append(o);});
     select.value=String(bag);
     const list=el('bag-items');list.replaceChildren();
     stayBags[bag][1].forEach((label,i)=>{const line=node('label'),check=node('input');line.className='travel-check';check.type='checkbox';check.checked=Boolean(marks[bag+'-'+i]);
-      check.onchange=()=>{marks[bag+'-'+i]=check.checked;save('omra-bag-checks',marks);};line.append(check,text('span',label));list.append(line);});
+      check.onchange=()=>{marks[bag+'-'+i]=check.checked;save('omra-bag-checks',marks);updateBagProgress();};line.append(check,text('span',label));list.append(line);});
+    updateBagProgress();
   }
   el('bag-phase').onchange=()=>{bag=Number(el('bag-phase').value);save('omra-bag-phase',bag);drawBag();};
   function hotel(){

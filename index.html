@@ -311,6 +311,19 @@
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
     .haram-crowd{display:grid;justify-items:start;gap:2px;width:100%;padding:10px 14px;background:#edf3ea;border-color:#b8cbbd;text-align:start}
     .haram-crowd small{color:var(--muted);font-weight:500}
+    .journey-progress,.journey-shortcuts{display:grid;gap:8px}
+    .journey-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .journey-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .journey-progress .btn{min-width:0;min-height:96px;flex-direction:column;gap:4px;padding:8px 5px;background:#edf3ea}
+    .journey-progress output{font-size:clamp(1.14rem,3vw,1.45rem);font-weight:750}
+    .journey-progress progress{width:min(100%,7.5rem);height:8px;accent-color:var(--pine)}
+    .journey-shortcuts .btn{min-width:0;overflow-wrap:anywhere}
+    .qibla-dial{position:relative;width:132px;aspect-ratio:1;margin:.75rem auto;border:2px solid #a8bfb0;border-radius:50%;background:#edf3ea;color:var(--pine)}
+    .qibla-north,.qibla-arrow{position:absolute;inset:0;display:grid;justify-items:center}
+    .qibla-north{align-items:start;font-size:.85rem;font-weight:700}
+    .qibla-arrow{align-items:center;font-size:3.5rem;line-height:1}
+    #qibla-bearing{text-align:center;font-size:1.1rem;font-weight:700}
+    @media(max-width:600px){.journey-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .hotel-points{display:flex;gap:6px;flex-wrap:wrap;margin-block:.75rem}
     .hotel-points .btn{min-height:44px}
     .dua-audio{padding:.75rem;display:grid;gap:.5rem;border:1px solid var(--edge);border-radius:10px;margin-block:.7rem;background:#edf3ea}
@@ -362,13 +375,60 @@
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
+        <section class="day-box" aria-labelledby="journey-progress-title">
+          <h3 id="journey-progress-title" data-fr="Ma progression" data-ar="تقدّمي">Ma progression</h3>
+          <div class="journey-progress">
+            <button type="button" class="btn" id="progress-tawaf">
+              <span id="progress-tawaf-label" data-fr="Tawaf" data-ar="الطواف">Tawaf</span>
+              <output id="progress-tawaf-count" dir="ltr">0 / 7</output>
+              <progress id="progress-tawaf-bar" aria-labelledby="progress-tawaf-label" value="0" max="7"></progress>
+            </button>
+            <button type="button" class="btn" id="progress-sai">
+              <span id="progress-sai-label" data-fr="Sa’i" data-ar="السعي">Sa’i</span>
+              <output id="progress-sai-count" dir="ltr">0 / 7</output>
+              <progress id="progress-sai-bar" aria-labelledby="progress-sai-label" value="0" max="7"></progress>
+            </button>
+            <a class="btn" href="#checklist" id="progress-checklist">
+              <span id="progress-checklist-label" data-fr="Checklist" data-ar="قائمة التجهيز">Checklist</span>
+              <output id="progress-checklist-count" dir="ltr"></output>
+              <progress id="progress-checklist-bar" aria-labelledby="progress-checklist-label" value="0"></progress>
+            </a>
+          </div>
+        </section>
+        <div class="journey-shortcuts">
+          <a class="btn" href="#qibla" data-fr="Qibla" data-ar="القبلة">Qibla</a>
+          <a class="btn" href="#douas-audio" data-fr="Douas audio" data-ar="الأدعية الصوتية">Douas audio</a>
+          <a class="btn" href="#hotel" data-fr="Plans hors ligne" data-ar="خرائط دون اتصال">Plans hors ligne</a>
+          <button type="button" class="btn alarm-trigger" id="alarm-shortcut" data-fr="SOS Famille" data-ar="تنبيه العائلة">SOS Famille</button>
+        </div>
+        <details class="day-box" id="qibla">
+          <summary><strong data-fr="Direction de la qibla" data-ar="اتجاه القبلة">Direction de la qibla</strong></summary>
+          <label class="trip-field">
+            <span data-fr="Lieu de départ" data-ar="الموقع المرجعي">Lieu de départ</span>
+            <select id="qibla-place">
+              <option value="med" data-fr="Médine · Millennium Taiba" data-ar="المدينة · ميلينيوم طيبة">Médine · Millennium Taiba</option>
+              <option value="mek" data-fr="La Mecque · Fairmont" data-ar="مكة · فيرمونت">La Mecque · Fairmont</option>
+              <option value="jeddah" data-fr="Djeddah · Al-Balad" data-ar="جدة · البلد">Djeddah · Al-Balad</option>
+              <option value="casa" data-fr="Casablanca · Centre-ville" data-ar="الدار البيضاء · وسط المدينة">Casablanca · Centre-ville</option>
+              <option value="gps" id="qibla-gps-option" hidden data-fr="Ma position GPS" data-ar="موقعي الحالي">Ma position GPS</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="button" class="btn" id="qibla-gps" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button>
+            <button type="button" class="btn" id="qibla-compass" aria-pressed="false"></button>
+          </div>
+          <div class="qibla-dial" aria-hidden="true">
+            <span class="qibla-north" id="qibla-north">N</span>
+            <span class="qibla-arrow" id="qibla-arrow">↑</span>
+          </div>
+          <p id="qibla-bearing" role="status"></p>
+          <p id="qibla-status" role="status"></p>
+          <p id="qibla-hint"></p>
+        </details>
         <a id="haram-crowd" class="btn haram-crowd" href="https://alharamain.gov.sa/public/?module=mataf_say_en" target="_blank" rel="noopener noreferrer">
           <span data-fr="Affluence au Haram" data-ar="الازدحام في المسجد الحرام">Affluence au Haram</span>
           <small data-fr="Tawaf et Sa’i · Indicateurs officiels · Internet requis" data-ar="الطواف والسعي · المؤشرات الرسمية · يتطلب اتصالاً بالإنترنت">Tawaf et Sa’i · Indicateurs officiels · Internet requis</small>
         </a>
-        <div class="row">
-          <a class="btn" href="#douas-audio" data-fr="Douas audio" data-ar="الأدعية الصوتية">Douas audio</a>
-        </div>
 <section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
 <a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
 <div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
@@ -394,7 +454,7 @@
 <div id="hotel-points" class="hotel-points" aria-label="Repères / معالم"></div>
 <small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors · ODbL</a></small></section>
 <details class="day-box" id="bag-panel"><summary><strong  data-fr="Mon sac pour cette étape" data-ar="حقيبتي لهذه المرحلة">Mon sac pour cette étape</strong></summary>
-<label class="trip-field"><span  data-fr="Étape du voyage" data-ar="مرحلة السفر">Étape du voyage</span><select id="bag-phase"></select></label><div id="bag-items"></div></details>
+<label class="trip-field"><span  data-fr="Étape du voyage" data-ar="مرحلة السفر">Étape du voyage</span><select id="bag-phase"></select></label><p id="bag-progress" role="status"></p><div id="bag-items"></div></details>
         <section class="day-box" aria-labelledby="near-title">
           <h3 id="near-title" data-fr="Ma carte, ma famille et les lieux proches" data-ar="خريطتي وعائلتي والأماكن القريبة">Ma carte, ma famille et les lieux proches</h3>
           <div class="row"><button class="btn" type="button" id="near-locate" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button><label><span data-fr="Rayon" data-ar="نطاق البحث">Rayon</span> <select id="near-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option></select></label></div>
@@ -625,13 +685,14 @@
   <script src="./trip-ui.js?v=17"></script>
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=27"></script>
-  <script src="./stay.js?v=34"></script>
+  <script src="./stay.js?v=35"></script>
   <script src="./dua-audio.js?v=34"></script>
-  <script src="./alarm.js?v=32"></script>
+  <script src="./alarm.js?v=35"></script>
+  <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=34"></script>
+  <script src="./offline.js?v=35"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -905,6 +966,7 @@
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
       }
       if (hash&&location.hash!==hash) history.pushState(null,'',hash);
+      if (panel!=='today') qibla.stop();
       if (panel==='global') circuitMap.show();
       if (panel==='weather') weatherPanel.load();
       todayHub.setVisible(panel==='today');
@@ -921,6 +983,15 @@
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
+      const expandable={'#checklist':'bag-panel','#qibla':'qibla'}[location.hash];
+      if(expandable){
+        setPanel('today',null);
+        const target=byId(expandable);
+        target.open=true;
+        target.querySelector?.('summary')?.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+        return;
+      }
       if(location.hash==='#douas-audio'){
         setPanel('duas',null);
         const target=byId('douas-audio');
@@ -1499,6 +1570,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      qibla.render();
       updateRitualMode();
       salatPanel.render();
       renderStoryRoutes();
@@ -1563,6 +1635,10 @@
     }
 
     function updateCounter() {
+      for(const key of ['tawaf','sai']){
+        byId('progress-'+key+'-count').textContent=numeral(state[key])+' / 7';
+        byId('progress-'+key+'-bar').value=state[key];
+      }
       const rite = stages[state.stage].count;
       if (!rite) return;
       const n = state[rite];
@@ -1818,6 +1894,14 @@
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     const todayHub=initTodayHub();
+    const qibla=initQibla({el:byId,t:bilingual});
+    for(const rite of ['tawaf','sai']){
+      byId('progress-'+rite).addEventListener('click',()=>{
+        setPanel('guide');
+        selectStage(stages.findIndex(stage=>stage.count===rite),true);
+        byId('stage-title').scrollIntoView({block:'start'});
+      });
+    }
     let ritualFocus=false;
     function updateRitualMode(){
       byId('rites-view').className=ritualFocus?'immersive':'';

@@ -46,7 +46,7 @@ function initFamilyAlarm(ui,session,api){
       identity=key;rows=[];heard.clear();muted.clear();for(const id of timers.keys())silence(id);
       localRequest='';networkUncertain=false;notify(null);setting(null);lastDraw='';
     }
-    el('alarm-send').disabled=busy;el('alarm-enable').hidden=!s;el('alarm-disable').hidden=!s||(!registered()&&!get('omra-alarm-sound'));
+    el('alarm-send').disabled=busy;el('alarm-shortcut').disabled=busy;el('alarm-enable').hidden=!s;el('alarm-disable').hidden=!s||(!registered()&&!get('omra-alarm-sound'));
     el('alarm-enable').textContent=pref()?t('Vérifier la sonnerie','اختبار الرنين'):t('Activer les notifications et la sonnerie','تفعيل الإشعارات والرنين');
     el('alarm-join').hidden=Boolean(s);
     el('alarm-setup-status').textContent=activation?t(...activation):pref()?t('Notifications activées sur ce téléphone.','الإشعارات مفعّلة على هذا الهاتف.'):'';
@@ -127,7 +127,7 @@ function initFamilyAlarm(ui,session,api){
     const s=session();if(!s){location.hash='groupe';return;}
     if(busy)return;
     if(!existing&&!confirm(t('Alerter votre famille et partager votre position actuelle ?','هل تريد تنبيه عائلتك ومشاركة موقعك الحالي؟')))return;
-    busy=true;el('alarm-send').disabled=true;
+    busy=true;el('alarm-send').disabled=true;el('alarm-shortcut').disabled=true;
     const id=existing||localRequest||crypto.randomUUID();localRequest=id;
     const fix=gps();notify(['Envoi de l’alerte à la famille…','جارٍ إرسال التنبيه إلى العائلة…']);
     if(!existing)el('alarm-status').scrollIntoView({block:'nearest'});
@@ -140,6 +140,12 @@ function initFamilyAlarm(ui,session,api){
     finally{busy=false;draw();}
   }
   el('alarm-send').onclick=()=>send();
+  el('alarm-shortcut').onclick=()=>{
+    if(el('alarm-send').hidden){
+      location.hash='alerte';
+      el('alarm-inbox').scrollIntoView({block:'start'});
+    }else send();
+  };
   el('alarm-enable').onclick=async()=>{
     const s=session();if(!s||settingsBusy)return;settingsBusy=true;unlock();tone();put('omra-alarm-sound','1');
     try{
