@@ -1,8 +1,8 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v36';
+const version = 'v37';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v35';
+const previousCache = prefix + 'v36';
 const offlineFiles = [
   './', './content.js?v=36', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=23', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=17',

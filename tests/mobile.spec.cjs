@@ -134,3 +134,59 @@ test('les raccourcis, la qibla et la progression utilisent les données du guide
   await page.locator('#alarm-shortcut').click();
   await expect(page).toHaveURL(/#groupe$/);
 });
+
+test('le comptage GPS détecte les deux rites sans appui entre les deux',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('compagnon-omra-v1',JSON.stringify({stage:2,tawaf:6,sai:6,done:false}));
+    let update,failed,cleared=0,hidden=false;
+    let clock=Date.now();
+    Date.now=()=>clock;
+    Object.defineProperty(document,'hidden',{configurable:true,get:()=>hidden});
+    Object.defineProperties(navigator.geolocation,{
+      watchPosition:{value:(success,error)=>{update=success;failed=error;return 1;}},
+      clearWatch:{value:()=>{cleared++;}}
+    });
+    window.riteGPS={
+      emit(latitude,longitude,seconds=5,accuracy=5){clock+=seconds*1000;update({coords:{latitude,longitude,accuracy},timestamp:clock});},
+      deny(){failed({code:1});},
+      hide(value){hidden=value;document.dispatchEvent(new Event('visibilitychange'));},
+      clearCount:()=>cleared
+    };
+  });
+  await page.goto('/compagnon-omra/#omra');
+  const toggle=page.locator('#rite-auto-toggle');
+  const status=page.locator('#rite-auto-status');
+  await toggle.click();
+  await page.evaluate(()=>window.riteGPS.deny());
+  await expect(status).toContainText('Autorisez la localisation');
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+
+  await toggle.click();
+  await page.evaluate(()=>window.riteGPS.hide(true));
+  await expect(status).toContainText('en pause');
+  await page.evaluate(()=>window.riteGPS.hide(false));
+  await expect(status).toContainText('Recherche');
+  await page.evaluate(()=>{
+    const {kaaba,blackStone,safa,marwa}=window.riteTracking;
+    const scale=111195, eastScale=scale*Math.cos(kaaba[0]*Math.PI/180);
+    const start=Math.atan2((blackStone[0]-kaaba[0])*scale,(blackStone[1]-kaaba[1])*eastScale);
+    for(let i=0;i<=33;i++){
+      const angle=start-0.08+i*Math.PI/16;
+      window.riteGPS.emit(kaaba[0]+35*Math.sin(angle)/scale,kaaba[1]+35*Math.cos(angle)/eastScale);
+    }
+    for(let i=0;i<=20;i++){
+      const part=i/20;
+      window.riteGPS.emit(safa[0]+(marwa[0]-safa[0])*part,safa[1]+(marwa[1]-safa[1])*part,10);
+    }
+    window.riteGPS.emit(...marwa);
+  });
+  await expect(page.locator('#progress-tawaf-count')).toHaveText('7 / 7');
+  await expect(page.locator('#progress-sai-count')).toHaveText('7 / 7');
+  await expect(status).toHaveText('Les deux compteurs indiquent 7 sur 7.');
+  await expect(toggle).toBeDisabled();
+  expect(await page.evaluate(()=>window.riteGPS.clearCount())).toBe(3);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('compagnon-omra-v1'))))
+    .toEqual({stage:2,tawaf:7,sai:7,done:false});
+  await page.locator('#language-toggle').click();
+  await expect(status).toHaveText('يشير العدّادان إلى 7 من 7.');
+});

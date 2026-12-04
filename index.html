@@ -318,6 +318,10 @@
     .journey-progress .btn{min-width:0;min-height:96px;flex-direction:column;gap:4px;padding:8px 5px;background:#edf3ea}
     .journey-progress output{font-size:clamp(1.14rem,3vw,1.45rem);font-weight:750}
     .journey-progress progress{width:min(100%,7.5rem);height:8px;accent-color:var(--pine)}
+    .rite-auto{margin-block-start:12px;padding-block-start:12px;border-block-start:1px solid #d9e2da}
+    .rite-auto h4,.rite-auto p{margin-block:0 8px}
+    .rite-auto button{min-height:44px}
+    .rite-auto [role="status"]{margin-block:8px 0;font-weight:650}
     .journey-shortcuts .btn{min-width:0;overflow-wrap:anywhere}
     .qibla-dial{position:relative;width:132px;aspect-ratio:1;margin:.75rem auto;border:2px solid #a8bfb0;border-radius:50%;background:#edf3ea;color:var(--pine)}
     .qibla-north,.qibla-arrow{position:absolute;inset:0;display:grid;justify-items:center}
@@ -541,6 +545,12 @@
             <progress id="progress-checklist-bar" aria-labelledby="progress-checklist-label" value="0"></progress>
           </a>
         </div>
+        <div class="rite-auto">
+          <h4 id="rite-auto-title">Comptage automatique · essai GPS</h4>
+          <p id="rite-auto-help"></p>
+          <button type="button" class="btn" id="rite-auto-toggle" aria-describedby="rite-auto-help" aria-pressed="false">Activer le comptage automatique</button>
+          <p id="rite-auto-status" role="status"></p>
+        </div>
       </section>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
@@ -669,7 +679,8 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=36"></script>
+  <script src="./content.js?v=37"></script>
+  <script src="./rite-tracking.js?v=37"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
@@ -693,7 +704,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=36"></script>
+  <script src="./offline.js?v=37"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -764,7 +775,7 @@
         graphic:'overview',active:'gate',prayers:['entrance']},
       {label:'Tawaf',title:'Faire le tawaf',lead:'Alignez-vous à hauteur de la Pierre Noire et gardez la Kaaba à votre gauche.',
         instructions:['Tournez dans le sens inverse des aiguilles d’une montre, en restant dans le flux des pèlerins.','Chaque retour à la hauteur de la Pierre Noire termine un tour.'],
-        note:'Validez chaque tour après l’avoir terminé. Le GPS ne peut pas compter les tours dans le Haram.',
+        note:'Pour utiliser le comptage GPS, activez-le avant le premier tour, à hauteur de la Pierre Noire. Utilisez les boutons du compteur pour toute correction.',
         graphic:'tawaf',count:'tawaf',prayers:['takbir','rabbana']},
       {label:'Prière',title:'Prier deux rak‘ats',lead:'Après le septième tour, cherchez un endroit où vous pouvez prier sans gêner le passage.',
         instructions:['Si vous le pouvez, priez derrière le Maqam Ibrahim en gardant l’espace de circulation libre.','Rejoignez ensuite Safa en suivant les panneaux du sa’i.'],
@@ -966,6 +977,7 @@
         byId(name+'-panel').hidden = name!==panel;
         byId('show-'+name).setAttribute('aria-pressed',String(name===panel));
       }
+      riteTrackingUI.setVisible(panel==='guide'&&!stories);
       if (hash&&location.hash!==hash) history.pushState(null,'',hash);
       if (panel!=='today') qibla.stop();
       if (panel==='global') circuitMap.show();
@@ -1627,15 +1639,16 @@
       const atEnd=state.stage === stages.length-1;
       byId('next').disabled = atEnd && state.done;
       byId('next').textContent = tr(atEnd?(state.done?'done':'finish'):'next');
-      const completion=byId('completion-status');
-      completion.hidden=!atEnd||state.done||countsComplete();
-      completion.textContent=bilingual(['Compteurs incomplets sur cet appareil. Vérifiez-les avant de marquer la Omra terminée.',
-        'العدّادات غير مكتملة على هذا الجهاز. تحقّق منها قبل تسجيل انتهاء العمرة.']);
       updateCounter();
       renderDiagram();
     }
 
     function updateCounter() {
+      const completion=byId('completion-status');
+      completion.hidden=state.stage!==stages.length-1||state.done||countsComplete();
+      completion.textContent=bilingual(['Compteurs incomplets sur cet appareil. Vérifiez-les avant de marquer la Omra terminée.',
+        'العدّادات غير مكتملة على هذا الجهاز. تحقّق منها قبل تسجيل انتهاء العمرة.']);
+      riteTrackingUI.render();
       for(const key of ['tawaf','sai']){
         byId('progress-'+key+'-count').textContent=numeral(state[key])+' / 7';
         byId('progress-'+key+'-bar').value=state[key];
@@ -1661,13 +1674,18 @@
     function changeCount(delta) {
       const rite = stages[state.stage].count;
       if (!rite) return;
-      const nextCount=Math.max(0,Math.min(7,state[rite]+delta));
-      if (nextCount===state[rite]) return;
+      if (setRiteCount(rite,state[rite]+delta)) riteTrackingUI.resetAfterManualChange();
+    }
+
+    function setRiteCount(rite,count) {
+      const nextCount=Math.max(0,Math.min(7,count));
+      if (nextCount===state[rite]) return false;
       state[rite]=nextCount;
       state.done=false;
       save();
       updateCounter();
       renderDiagram();
+      return true;
     }
 
     function countsComplete() {
@@ -1856,6 +1874,7 @@
       if (!confirm(tr('resetConfirm'))) return;
       stopGps();
       state={stage:0,tawaf:0,sai:0,done:false};
+      riteTrackingUI.stop();
       selectStage(0,true);
       setPanel('guide');
     });
@@ -1912,6 +1931,9 @@
     }
     byId('ritual-mode').onclick=()=>{ritualFocus=!ritualFocus;updateRitualMode();};
     const salatPanel=createSalatPanel();
+    const riteTrackingUI=initRiteTracking({
+      el:byId,t:bilingual,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
+    });
     applyLanguage();
     restoreLocation();
     offlinePackage.start();

@@ -214,7 +214,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v36'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v37'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
@@ -244,4 +244,75 @@ test('une notification privée ouvre la bonne alerte, application fermée ou ouv
   tabs=[{url:site+'#omra',focus:async()=>{},postMessage:m=>messages.push(m.type)}];
   handlers.push({waitUntil});await task;click();await task;
   assert.deepEqual(messages,['omra-alarm','omra-alarm-open']);
+});
+
+test('le GPS compte deux rotations continues dans le sens du Tawaf',()=>{
+  const {createDetector,kaaba,blackStone}=require('../rite-tracking.js');
+  const detector=createDetector();
+  const scale=111195, eastScale=scale*Math.cos(kaaba[0]*Math.PI/180);
+  const bearing=Math.atan2((blackStone[0]-kaaba[0])*scale,(blackStone[1]-kaaba[1])*eastScale);
+  let count=0;
+  for(let i=0;i<=65;i++){
+    const angle=bearing-0.08+i*Math.PI/16;
+    const coords={latitude:kaaba[0]+35*Math.sin(angle)/scale,longitude:kaaba[1]+35*Math.cos(angle)/eastScale,accuracy:5};
+    if(detector.accept({coords,timestamp:i*4600},'tawaf',count)==='counted') detector.next('tawaf',++count);
+  }
+  assert.equal(count,2);
+});
+
+test('le suivi ignore le sens inverse, les bonds GPS, et une boucle interrompue',()=>{
+  const {createDetector,kaaba,blackStone}=require('../rite-tracking.js');
+  const scale=111195, eastScale=scale*Math.cos(kaaba[0]*Math.PI/180);
+  const bearing=Math.atan2((blackStone[0]-kaaba[0])*scale,(blackStone[1]-kaaba[1])*eastScale);
+  const scenarios=[
+    {direction:-1},
+    {direction:1,gap:65000},
+    {direction:1,accuracy:26},
+    {direction:1,teleport:true}
+  ];
+  for(const {direction,gap=0,accuracy=5,teleport=false} of scenarios){
+    const detector=createDetector();
+    let counted=0;
+    for(let i=0;i<=33;i++){
+      if(teleport&&i>9&&i<23) continue;
+      const angle=bearing-0.08+direction*i*Math.PI/16;
+      const coords={latitude:kaaba[0]+35*Math.sin(angle)/scale,longitude:kaaba[1]+35*Math.cos(angle)/eastScale,accuracy};
+      if(detector.accept({coords,timestamp:i*4300+(i>=16?gap:0)},'tawaf',0)==='counted') counted++;
+    }
+    assert.equal(counted,0);
+  }
+});
+
+test('le Sa’i compte chaque traversée avec ses deux extrémités et ses points intermédiaires',()=>{
+  const {createDetector,safa,marwa}=require('../rite-tracking.js');
+  const detector=createDetector();
+  let time=0, count=0;
+  function point(part) {
+    time+=10000;
+    const coords={latitude:safa[0]+(marwa[0]-safa[0])*part,longitude:safa[1]+(marwa[1]-safa[1])*part,accuracy:8};
+    if(detector.accept({coords,timestamp:time},'sai',count)==='counted') detector.next('sai',++count);
+  }
+  // A partial walk starting halfway cannot seed the first leg.
+  for(let i=10;i<=20;i++) point(i/20);
+  point(1);
+  assert.equal(count,0);
+  detector.reset();
+  for(let leg=0;leg<7;leg++){
+    const reverse=leg%2===1;
+    for(let i=0;i<=20;i++) point(reverse?1-i/20:i/20);
+    point(reverse?0:1);
+    assert.equal(count,leg+1);
+  }
+  point(1);
+  assert.equal(count,7);
+});
+
+test('un saut entre Safa et Marwa et les oscillations à une extrémité ne comptent pas',()=>{
+  const {createDetector,safa,marwa}=require('../rite-tracking.js');
+  const detector=createDetector();
+  for(let i=0;i<25;i++){
+    const [latitude,longitude]=i<12||i%2===0?safa:marwa;
+    const status=detector.accept({coords:{latitude,longitude,accuracy:4},timestamp:(i+1)*8000},'sai',0);
+    assert.notEqual(status,'counted');
+  }
 });
