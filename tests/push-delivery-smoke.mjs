@@ -44,3 +44,17 @@ try{
  if(socket?.readyState===1)socket.close();
  await Promise.allSettled(members.map((m,i)=>call(api+'omra_people?member=eq.'+hash(m),i,null,'DELETE')));
 }
+
+const app='https://berouayel.github.io/compagnon-omra/';
+let published=false;
+for(let n=0;n<10&&!published;n++){
+  const res=await fetch(app+'?release=v28-'+Date.now(),{signal:AbortSignal.timeout(7000)});
+  const page=await res.text();
+  if(res.ok&&page.includes('id="alarm-send"')&&page.includes('./alarm.js?v=28')){
+    const [alarm,sw]=await Promise.all(['alarm.js?v=28','sw.js?v=28'].map(async path=>(await fetch(app+path)).text()));
+    published=alarm.includes('initFamilyAlarm')&&sw.includes("addEventListener('push'")&&sw.includes("const version = 'v28'");
+  }
+  if(!published)await new Promise(r=>setTimeout(r,4500));
+}
+if(!published)throw Error('Release not visible at the published URL');
+console.log('Production verified: live alert button, family alert client and push service worker');
