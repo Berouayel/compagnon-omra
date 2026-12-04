@@ -5,7 +5,8 @@ function initFamilyAlarm(ui,session,api){
   const heard=new Set(),muted=new Set(),timers=new Map();
   const get=(key)=>{try{return localStorage.getItem(key);}catch{return null;}};
   const put=(key,value)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch{}};
-  const pref=()=>Boolean(identity&&get('omra-alarm-ready')===identity);
+  const registered=()=>Boolean(identity&&get('omra-alarm-ready')===identity);
+  const pref=()=>registered()&&pushSupported()&&Notification.permission==='granted';
   const pushSupported=()=>'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
   function notify(pair){message=pair;el('alarm-status').textContent=pair?t(...pair):'';}
   function setting(pair){activation=pair;el('alarm-setup-status').textContent=pair?t(...pair):'';}
@@ -45,7 +46,7 @@ function initFamilyAlarm(ui,session,api){
       identity=key;rows=[];heard.clear();muted.clear();for(const id of timers.keys())silence(id);
       localRequest='';networkUncertain=false;notify(null);setting(null);lastDraw='';
     }
-    el('alarm-send').disabled=busy;el('alarm-enable').hidden=!s;el('alarm-disable').hidden=!s||(!pref()&&!get('omra-alarm-sound'));
+    el('alarm-send').disabled=busy;el('alarm-enable').hidden=!s;el('alarm-disable').hidden=!s||(!registered()&&!get('omra-alarm-sound'));
     el('alarm-enable').textContent=pref()?t('Vérifier la sonnerie','اختبار الرنين'):t('Activer les notifications et la sonnerie','تفعيل الإشعارات والرنين');
     el('alarm-join').hidden=Boolean(s);
     el('alarm-setup-status').textContent=activation?t(...activation):pref()?t('Notifications activées sur ce téléphone.','الإشعارات مفعّلة على هذا الهاتف.'):'';
@@ -54,7 +55,7 @@ function initFamilyAlarm(ui,session,api){
     const signature=JSON.stringify([identity,active,[...muted],networkUncertain,document.documentElement.lang]);
     if(signature===lastDraw)return;lastDraw=signature;
     ui.nearby.alerts(active);
-    const box=el('alarm-inbox');box.replaceChildren();box.hidden=!active.length;
+    const box=el('alarm-inbox'),wasHidden=box.hidden;box.replaceChildren();box.hidden=!active.length;
     const own=active.find(x=>x.member===s?.member);
     el('alarm-send').hidden=Boolean(own);
     const button=(label,fn)=>{const b=node('button',label);b.type='button';b.className='btn';b.onclick=fn;return b;};
@@ -81,6 +82,7 @@ function initFamilyAlarm(ui,session,api){
       }
       card.append(actions);box.append(card);ring(row);
     }
+    if(wasHidden&&active.length&&location.hash==='#alerte')box.scrollIntoView({block:'start'});
     for(const id of timers.keys())if(!active.some(x=>x.id===id))silence(id);
   }
   async function refresh(){
@@ -138,7 +140,7 @@ function initFamilyAlarm(ui,session,api){
   };
   el('alarm-disable').onclick=async()=>{
     const s=session();if(!s||settingsBusy)return;settingsBusy=true;
-    try{if(pref())await request('disable',{},s);if(s!==session())return;
+    try{if(registered())await request('disable',{},s);if(s!==session())return;
       put('omra-alarm-ready',null);put('omra-alarm-sound',null);for(const id of timers.keys())silence(id);
       setting(['Notifications et sonnerie désactivées.','تم إيقاف الإشعارات والرنين.']);
     }catch{setting(['Désactivation non confirmée. Réessayez avec une connexion.','لم يتأكد إيقاف الإشعارات. أعد المحاولة عند الاتصال.']);}
