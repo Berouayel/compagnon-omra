@@ -3,6 +3,25 @@ const AxeBuilder=require('@axe-core/playwright').default;
 
 const site='/compagnon-omra/';
 
+test('horaires, récit de Quba et source consultables en famille hors connexion',async({page,context})=>{
+  await page.goto(site+'#aujourdhui');
+  const today=page.locator('#salat-today');
+  await today.locator('select').selectOption('mek');
+  await expect(today.locator('.salat-grid dt')).toHaveCount(5);
+  await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
+  await context.setOffline(true);
+  await today.locator('a[href="#douas"]').click();
+  await expect(page.locator('#salat-hours select')).toHaveValue('mek');
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('#salat-hours .salat-grid dd').first()).toHaveText(/^[0-9]{2}:[0-9]{2}$/);
+  const quba=page.locator('#salat-sites details').filter({has:page.getByText('مسجد قباء',{exact:true})});
+  await quba.locator('summary').click();
+  await expect(quba.locator('a[href="https://sunnah.com/bukhari:1194"]')).toBeVisible();
+  await expect(quba.locator('a[href*="google.com/maps"]')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#salat-hours select')).toHaveValue('mek');
+});
+
 test('Mes parcours conserve les récits ouverts en arabe et les anciens liens de la Omra',async({page})=>{
   await page.goto(site+'#omra');
   await expect(page.locator('#steps')).toBeVisible();

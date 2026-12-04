@@ -222,6 +222,8 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
     popup.append(title);
     const placePrayer=placeDuaCard(id,true);
     if (placePrayer) popup.append(placePrayer);
+    const salatNote=salatPlaceCard(id);
+    if (salatNote) popup.append(salatNote);
     popup.append(visitAccessCard(id));
     const arrival=arrivalCard(id);
     if (arrival) popup.append(arrival);

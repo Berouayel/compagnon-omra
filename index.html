@@ -262,6 +262,15 @@
     .story-row summary{font-weight:650;cursor:pointer}.story-row>p{max-width:70ch}.story-path{font-weight:600}
     .story-row blockquote{margin:1em 0;border-inline-start:3px solid var(--pine);padding-inline-start:1em;font-size:1.25em}
     .story-sources{margin-block:1em}.story-row a{overflow-wrap:anywhere}
+    .salat-hours .trip-field{max-width:18rem}
+    .salat-next{display:block;color:#264f3d;margin-block:.6rem}
+    .salat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:.4rem;margin:.7rem 0}
+    .salat-grid>div{border:1px solid #cad7cd;border-radius:.5rem;padding:.5rem;text-align:center}
+    .salat-grid dt,.salat-grid dd{margin:0}.salat-grid dd{font-variant-numeric:tabular-nums;font-weight:700}.salat-grid small{font-weight:400}
+    .salat-upcoming{background:#e4f0e6}
+    .salat-section{margin-block:1.5rem}.salat-group,.salat-topic{margin-block:.65rem}.salat-group h4{margin-block:.8rem .3rem}
+    .salat-group details,.salat-topic{border-block-end:1px solid #d5ded6;padding:.5rem 0}
+    .salat-group summary,.salat-topic summary{cursor:pointer;font-weight:700}.salat-links{display:flex;gap:.9rem;flex-wrap:wrap;margin-block:.55rem}
   </style>
 </head>
 <body>
@@ -291,6 +300,7 @@
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
+      <section id="salat-today" class="day-box salat-hours"></section>
       <div id="today-hub">
         <section class="day-box" aria-labelledby="family-title">
           <h3 id="family-title" data-fr="Où est ma famille ?" data-ar="أين عائلتي؟">Où est ma famille ?</h3>
@@ -417,6 +427,9 @@
     <section id="duas-panel" class="card prayers" hidden>
       <div class="overline">Arabe · prononciation · sens</div><h2>Prières et douas</h2>
       <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
+      <section id="salat-hours" class="day-box salat-hours"></section>
+      <section id="salat-sites" class="salat-section"></section>
+      <section id="salat-types" class="salat-section"></section>
       <section class="place-prayer-picker" aria-labelledby="place-prayer-title">
         <h3 id="place-prayer-title">Douas et versets par lieu</h3>
         <label class="trip-field"><span id="place-prayer-label">Choisir un lieu</span><select id="place-prayer-picker"></select></label>
@@ -498,14 +511,17 @@
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
   <script src="./road-traces.js?v=17"></script>
-  <script src="./circuit.js?v=17"></script>
+  <script src="./vendor/adhan.js?v=3.0.0"></script>
+  <script src="./prayer-guide.js?v=23"></script>
+  <script src="./salat.js?v=23"></script>
+  <script src="./circuit.js?v=23"></script>
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
   <script src="./family.js?v=22"></script>
   <script src="./today-hub.js?v=19"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=22"></script>
+  <script src="./offline.js?v=23"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1222,6 +1238,8 @@
       if (arrival) article.append(arrival);
       const placePrayer=placeDuaCard(id,embedded);
       if (placePrayer) article.append(placePrayer);
+      const salatNote=salatPlaceCard(id);
+      if (salatNote) article.append(salatNote);
       article.append(reviewCard(id));
       article.append(visitReviews(id));
       if (visitsOnSite[id]) article.append(visitOnSite(id));
@@ -1340,6 +1358,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      salatPanel.render();
       renderStoryRoutes();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
@@ -1636,6 +1655,7 @@
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     const todayHub=initTodayHub();
+    const salatPanel=createSalatPanel();
     applyLanguage();
     restoreLocation();
     offlinePackage.start();

@@ -11,6 +11,18 @@ const scripts=[...html.matchAll(/<script src="\.\/([^"?]+)[^"]*"><\/script>/g)]
   .map(([,file])=>file).filter(file=>file!=='vendor/leaflet.js');
 const inline=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
+test('les horaires saoudiens, la nuit suivante, Ramadan et les lieux de prière',()=>{
+  const {run}=guide();
+  // Makkah, Umm al-Qura reference timetable (Batoul Apps verification fixture).
+  assert.equal(run("['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>salatClock.format(salatTimetable('mek','2016-01-05')[k])).join()"),'05:38,07:00,12:26,15:31,17:52,19:22');
+  assert.equal(run("salatSchedule('med',new Date('2026-12-26T21:15:00Z')).day"),'2026-12-27');
+  assert.ok(run("salatSchedule('jed',new Date('2026-12-26T20:00:00Z')).tomorrow"));
+  assert.ok(run("salatSchedule('jed',new Date('2026-12-26T20:00:00Z')).at.getTime()===salatTimetable('jed','2026-12-27').fajr.getTime()"));
+  assert.equal(run("['2025-02-28','2025-03-01','2025-03-30'].map(day=>{const t=salatTimetable('mek',day);return (t.isha-t.maghrib)/60000}).join()"),'90,120,90');
+  assert.ok(run("salatSites.every(([id])=>!id||Object.hasOwn(travelPlaces,id))"));
+  assert.ok(run("salatPlaceCard('badrMartyrs') && salatPlaceCard('haram').children.length===3"));
+});
+
 class Element {
   constructor(tag) {
     this.tag=tag;
@@ -182,7 +194,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v22'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v23'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
