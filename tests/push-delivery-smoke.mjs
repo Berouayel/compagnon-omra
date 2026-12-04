@@ -24,14 +24,16 @@ try{
  socket.onmessage=e=>{const msg=JSON.parse(e.data);const t=msg.messageType;
    if(waits.has(t)){waits.get(t)(msg);waits.delete(t);}else queue.set(t,msg);};
  await new Promise((yes,no)=>{const t=setTimeout(()=>no(Error('WebSocket open timeout')),18000);
- socket.onopen=()=>{clearTimeout(t);yes();};socket.onerror=e=>{clearTimeout(t);no(Error('WebSocket: '+(e.message||e.error?.message||'connection')));};});
+ socket.onopen=()=>{clearTimeout(t);yes();};socket.onerror=()=>{clearTimeout(t);no(Error('WebSocket connection'));};});
  const send=m=>socket.send(JSON.stringify(m));
  send({messageType:'hello',use_webpush:true,channelIDs:[]});
  if((await next('hello')).status!==200)throw Error('Push hello');
  send({messageType:'register',channelID:c,key:k});
  const reg=await next('register');if(reg.status!==200||!reg.pushEndpoint)throw Error('Push register '+reg.status);
+ const first=await alarm(0,{op:'start',id:randomUUID()});
+ if(first.enabled!==0)throw Error('Unexpected test subscriber');
  await alarm(1,{op:'register',endpoint:reg.pushEndpoint});
- const result=await alarm(0,{op:'start',id:randomUUID()});
+ const result=await alarm(0,{op:'start',id:first.id});
  if(result.accepted!==1||result.enabled!==1)throw Error('Push acceptance '+JSON.stringify({accepted:result.accepted,enabled:result.enabled}));
  const msg=await next('notification');if(msg.channelID!==c)throw Error('Wrong channel');
  send({messageType:'ack',updates:[{channelID:c,version:msg.version,code:100}]});
