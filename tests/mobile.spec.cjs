@@ -18,6 +18,8 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
     await expect(alert).toHaveText(alertLabel);
     await expect(crowd).toBeVisible();
     await expect(crowd).toContainText(crowdLabel);
+    const officialLocale=alertLabel==='Alerte'?'en':'ar';
+    await expect(crowd).toHaveAttribute('href','https://alharamain.gov.sa/public/?module=mataf_say_'+officialLocale);
     await expect(page.locator('#install')).toHaveText(installLabel);
     await page.locator('#install').click();
     await expect(dialog).toBeVisible();
@@ -46,6 +48,23 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await expect(alert).toHaveText('Alerte');
+  await page.getByRole('link',{name:'Douas audio',exact:true}).click();
+  const audioList=page.locator('#douas-audio-list');
+  await expect(audioList).toBeVisible();
+  const safa=audioList.locator('details').filter({hasText:'Invocation à Safa et à Marwa'});
+  await safa.locator('summary').click();
+  await safa.locator('select').selectOption('safa-marwa');
+  await expect(safa.locator('audio')).toHaveAttribute('src','./audio/safa-marwa.mp3');
+  await safa.getByRole('button',{name:'Vitesse lente'}).click();
+  await safa.getByRole('button',{name:'Répéter le passage'}).click();
+  expect(await safa.locator('audio').evaluate(a=>[a.playbackRate,a.loop])).toEqual([.75,true]);
+  const audioRange=await page.evaluate(async()=>{
+    const response=await fetch('./audio/safa-marwa.mp3',{headers:{Range:'bytes=0-63'}});
+    return [response.status,response.headers.get('Content-Range'),(await response.arrayBuffer()).byteLength];
+  });
+  expect(audioRange[0]).toBe(206);
+  expect(audioRange[1]).toMatch(/^bytes 0-63\/[1-9]\d+$/);
+  expect(audioRange[2]).toBe(64);
   await page.locator('#show-guide').click();
   await expect(page.locator('#guide-panel')).toBeVisible();
   await expect(page.locator('#offline-state')).toHaveText('Guide prêt hors connexion');

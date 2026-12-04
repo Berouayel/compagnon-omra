@@ -9,7 +9,11 @@ test('les plans des deux hôtels et le sac personnel restent disponibles hors co
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('#hotel-streets svg path').first()).toBeAttached();
+  await expect(page.locator('#hotel-points')).toContainText('bloc 211');
+  await page.getByRole('button',{name:/Bab As-Salam/}).click();
+  await expect(page.locator('#hotel-streets .leaflet-tooltip').filter({hasText:'Bab As-Salam'})).toBeVisible();
   await page.locator('#hotel-choice').selectOption('fairmont');
+  await expect(page.locator('#hotel-points')).toContainText('Toilettes femmes 4');
   await expect(page.locator('#hotel-info')).toContainText('فيرمونت');
   expect(await page.locator('#hotel-streets svg path').count()).toBeGreaterThan(15);
   await page.locator('#bag-panel summary').click();

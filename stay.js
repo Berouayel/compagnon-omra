@@ -17,6 +17,22 @@ const stayBags=[
   [['Omra depuis le Fairmont','العمرة من فيرمونت'],[['Sac à chaussures','حقيبة للأحذية'],['Point de retour convenu','الاتفاق على نقطة العودة'],['Téléphone chargé','هاتف مشحون'],['Carte de chambre','بطاقة الغرفة']]],
   [['Route vers Djeddah','الطريق إلى جدة'],[['Documents personnels','الوثائق الشخصية'],['Bagages et chargeurs','الأمتعة والشواحن'],['Réservation ou terminal vérifié','مراجعة الحجز أو مبنى المطار']]]
 ];
+// Selected checkpoints for the vector plans. The prayer hall gates and courtyard gates use different numbering.
+const hotelPoints={
+  fairmont:[
+    [['Porte 1 · Roi Abdulaziz','باب 1 · الملك عبد العزيز'],[21.42104,39.82584],'#1c6a51'],
+    [['Toilettes hommes 3 · sous-sol','دورات مياه الرجال 3 · تحت الأرض'],[21.41998,39.82627],'#684675'],
+    [['Toilettes femmes 4 · sous-sol','دورات مياه النساء 4 · تحت الأرض'],[21.41994,39.82509],'#684675'],
+    [['Ablutions hommes · sous-sol','وضوء الرجال · تحت الأرض'],[21.42049,39.82557],'#684675']
+  ],
+  millenniumTaiba:[
+    [['Bab As-Salam · porte 1','باب السلام · 1'],[24.46744,39.61066],'#1c6a51'],
+    [['Bab Al-Hijra · porte 4','باب الهجرة · 4'],[24.46786,39.61056],'#1c6a51'],
+    [['Toilettes et ablutions · bloc 211','دورات المياه والوضوء · 211'],[24.467261,39.608709],'#684675'],
+    [['Toilettes et ablutions · bloc 201','دورات المياه والوضوء · 201'],[24.466889,39.612548],'#684675'],
+    [['Point d’eau Zamzam · cour ouest','نقطة مياه زمزم · الساحة الغربية'],[24.466126,39.607918],'#155f8e']
+  ]
+};
 function initStay(ui,session,api){
   const {el,t,node,link,stamp}=ui;
   const text=(tag,pair)=>node(tag,t(...pair));
@@ -47,7 +63,16 @@ function initStay(ui,session,api){
     box.replaceChildren(driver,node('p',bilingual(arrivalGuides[id].arrival)),node('p',bilingual(arrivalGuides[id].walk)),
       node('p',t('Qibla depuis l’hôtel','القبلة من الفندق')+' · '+angle+'° '+t('depuis le nord vrai','من الشمال الجغرافي')),
       link(t('Trajet vers l’hôtel','المسار إلى الفندق'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')),
-      node('span',' · '),link(bilingual(arrivalGuides[id].source[0]),arrivalGuides[id].source[1]));
+      node('span',' · '),link(bilingual(arrivalGuides[id].source[0]),arrivalGuides[id].source[1]),
+      text('p',['Point de rendez-vous suggéré · réception de l’hôtel.','مكان اللقاء المقترح · استقبال الفندق.']),
+      text('p',['Plan hors connexion. Les accès et services peuvent changer. Sur place, suivez la signalétique.',
+        'خريطة دون اتصال. قد تتغير المداخل والخدمات. اتبع اللوحات الإرشادية في الموقع.']),
+      link(t('Carte officielle des mosquées · ascenseurs et services','الخريطة الرسمية للحرمين · المصاعد والخدمات'),
+        'https://alharamain.gov.sa/public/?page=interactive_maps_'+(document.documentElement.lang==='ar'?'ar':'en')));
+    const attribution=text('small',['Repères indicatifs · ','معالم إرشادية · ']);
+    attribution.append(link('UmrahMap',med?'https://maps.umrahcore.com/madinah/gates':'https://maps.umrahcore.com/facilities'));
+    if(med)attribution.append(' · ',link('ZiyarahCheck','https://www.ziyarahcheck.com/cities/madinah'));
+    box.append(attribution);
     if(typeof L==='undefined')return;
     if(!hotelMap){hotelMap=L.map(el('hotel-streets'),{scrollWheelZoom:false,minZoom:14,maxZoom:19}).setView(point,16);hotelLayer=L.layerGroup().addTo(hotelMap);}
     hotelMap.invalidateSize();
@@ -61,8 +86,20 @@ function initStay(ui,session,api){
       const p=places().find(x=>x.id===key),name=p?.name||(key==='kingGate'?t('Porte King Abdulaziz','باب الملك عبد العزيز'):key);
       L.circleMarker(circuitPositions[key],{radius:key===id?9:6,color:key===id?'#154c74':'#695020',fillOpacity:1}).addTo(hotelLayer).bindTooltip(node('span',name),{permanent:key===id,direction:'top'});
     }
-    hotelMap.fitBounds([point,circuitPositions[target]],{padding:[26,26],maxZoom:17,animate:false});
-    hotelMap.setMaxBounds(L.latLngBounds(point,circuitPositions[target]).pad(1.8));
+    const points=hotelPoints[id];
+    function mapPoint(label,coordinates,color){
+      const marker=L.circleMarker(coordinates,{radius:6,color,weight:2,fillOpacity:.82}).addTo(hotelLayer)
+        .bindTooltip(text('span',label),{direction:'top'});
+      return action(label,()=>{
+        hotelMap.setView(coordinates,Math.max(17,hotelMap.getZoom()),{animate:false});
+        marker.openTooltip();
+      });
+    }
+    el('hotel-points').replaceChildren(...points.map(([label,coordinates,color])=>mapPoint(label,coordinates,color)));
+    const bounds=L.latLngBounds([point,circuitPositions[target],...points.map(([,coordinates])=>coordinates)]);
+    hotelMap.setMaxBounds(null);
+    hotelMap.fitBounds(bounds,{padding:[26,26],maxZoom:17,animate:false});
+    hotelMap.setMaxBounds(bounds.pad(.65));
   }
   el('hotel-choice').onchange=()=>{save('omra-stay-hotel',el('hotel-choice').value);if(hotelMap)hotelMap.setMaxBounds(null);hotel();};
   el('hotel-choice').value=read('omra-stay-hotel')==='fairmont'?'fairmont':'millenniumTaiba';

@@ -311,6 +311,12 @@
     .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
     .haram-crowd{display:grid;justify-items:start;gap:2px;width:100%;padding:10px 14px;background:#edf3ea;border-color:#b8cbbd;text-align:start}
     .haram-crowd small{color:var(--muted);font-weight:500}
+    .hotel-points{display:flex;gap:6px;flex-wrap:wrap;margin-block:.75rem}
+    .hotel-points .btn{min-height:44px}
+    .dua-audio{padding:.75rem;display:grid;gap:.5rem;border:1px solid var(--edge);border-radius:10px;margin-block:.7rem;background:#edf3ea}
+    .dua-audio audio{width:100%}
+    .dua-audio select{min-height:44px;max-width:100%;font:inherit;color:inherit}
+    .dua-audio [role="status"]:empty{display:none}
     .today-pin.map-alarm{background:#a82330;border:3px solid #fff;box-shadow:0 0 0 3px #a82330}.alarm-tools{margin-block:.75rem}.alarm-tools p:empty,#alarm-status:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
   </style>
 </head>
@@ -360,6 +366,9 @@
           <span data-fr="Affluence au Haram" data-ar="الازدحام في المسجد الحرام">Affluence au Haram</span>
           <small data-fr="Tawaf et Sa’i · Indicateurs officiels · Internet requis" data-ar="الطواف والسعي · المؤشرات الرسمية · يتطلب اتصالاً بالإنترنت">Tawaf et Sa’i · Indicateurs officiels · Internet requis</small>
         </a>
+        <div class="row">
+          <a class="btn" href="#douas-audio" data-fr="Douas audio" data-ar="الأدعية الصوتية">Douas audio</a>
+        </div>
 <section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
 <a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
 <div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
@@ -380,7 +389,10 @@
 <section id="hotel-panel" class="day-box" tabindex="-1" hidden>
 <h3  data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</h3>
 <label class="trip-field"><span  data-fr="Hôtel du séjour" data-ar="فندق الإقامة">Hôtel du séjour</span><select id="hotel-choice"><option value="millenniumTaiba">Millennium Taiba · المدينة</option><option value="fairmont">Fairmont · مكة</option></select></label>
-<div id="hotel-info"></div><div id="hotel-streets" class="local-map" aria-label="Plan / خريطة"></div><small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors · ODbL</a></small></section>
+<div id="hotel-info"></div>
+<div id="hotel-streets" class="local-map" aria-label="Plan / خريطة"></div>
+<div id="hotel-points" class="hotel-points" aria-label="Repères / معالم"></div>
+<small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors · ODbL</a></small></section>
 <details class="day-box" id="bag-panel"><summary><strong  data-fr="Mon sac pour cette étape" data-ar="حقيبتي لهذه المرحلة">Mon sac pour cette étape</strong></summary>
 <label class="trip-field"><span  data-fr="Étape du voyage" data-ar="مرحلة السفر">Étape du voyage</span><select id="bag-phase"></select></label><div id="bag-items"></div></details>
         <section class="day-box" aria-labelledby="near-title">
@@ -515,6 +527,10 @@
     <section id="duas-panel" class="card prayers" hidden>
       <div class="overline">Arabe · prononciation · sens</div><h2>Prières et douas</h2>
       <p>Vous pouvez aussi invoquer Allah avec vos propres mots pendant le tawaf et le sa’i.</p>
+      <section id="douas-audio" class="day-box" aria-labelledby="douas-audio-title" tabindex="-1">
+        <h3 id="douas-audio-title">Douas audio</h3>
+        <div id="douas-audio-list"></div>
+      </section>
       <section id="salat-hours" class="day-box salat-hours"></section>
       <section id="salat-calendar" class="day-box salat-hours" tabindex="-1"></section>
       <section id="salat-sites" class="salat-section"></section>
@@ -609,12 +625,13 @@
   <script src="./trip-ui.js?v=17"></script>
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=27"></script>
-  <script src="./stay.js?v=27"></script>
+  <script src="./stay.js?v=34"></script>
+  <script src="./dua-audio.js?v=34"></script>
   <script src="./alarm.js?v=32"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=33"></script>
+  <script src="./offline.js?v=34"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -785,6 +802,7 @@
       const text = lang==='ar' ? {...original,...arabicContent.duas[id],pronunciation:null,meaning:null} : original;
       const dua={...text,sources:[[[original.source[0],text.ref??original.source[0]],original.source[1]]]};
       if (tag) dua.kind=id==='prayer'?'rite':'narrated';
+      if (duaAudio[id]) dua.audioId=id;
       return renderDua(dua);
     }
 
@@ -808,6 +826,7 @@
         if (key === 'arabic') { paragraph.dir = 'rtl'; paragraph.lang = 'ar'; }
         details.append(paragraph);
       }
+      if (dua.audioId) details.append(createDuaAudio(dua.audioId,bilingual));
       for (const [label,url] of dua.sources) {
         const link=visitLink(label,url);
         link.className='source';
@@ -902,6 +921,13 @@
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
+      if(location.hash==='#douas-audio'){
+        setPanel('duas',null);
+        const target=byId('douas-audio');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+        return;
+      }
       if(location.hash==='#horaires'){
         setPanel('duas',null);
         byId('salat-calendar').focus();
@@ -1443,6 +1469,7 @@
     }
 
     function applyLanguage() {
+      playingDua?.pause();
       const ar=lang==='ar';
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
@@ -1462,6 +1489,9 @@
       });
       renderPlaceDuaPicker();
       byId('all-duas').replaceChildren(...Object.keys(duas).map(id=>duaCard(id)));
+      byId('haram-crowd').href='https://alharamain.gov.sa/public/?module=mataf_say_'+(ar?'ar':'en');
+      byId('douas-audio-title').textContent=bilingual(['Douas audio','الأدعية الصوتية']);
+      byId('douas-audio-list').replaceChildren(...Object.keys(duaAudio).map(id=>duaCard(id)));
       renderVisits();
       renderGlobal();
       renderAddresses();

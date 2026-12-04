@@ -1,14 +1,15 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v33';
+const version = 'v34';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v32';
+const previousCache = prefix + 'v33';
 const offlineFiles = [
   './', './content.js?v=31', './travel.js?v=17', './visits-access.js?v=11',
   './bons-plans.js?v=13', './reviews.js?v=17', './circuit.js?v=23', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=17',
-  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=33', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
-  './alarm.js?v=32', './family.js?v=28', './stay.js?v=27', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=31', './bulletin.json',
+  './trip.js?v=17', './trip-ui.js?v=17', './offline.js?v=34', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=20',
+  './alarm.js?v=32', './family.js?v=28', './stay.js?v=34', './vendor/qrcode.js?v=27', './hotel-streets.js?v=27', './today-hub.js?v=31', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
+  './dua-audio.js?v=34', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);
 const appAssets = new Set(offlineFiles);
@@ -45,6 +46,22 @@ self.addEventListener('message',event=>{
   })());
 });
 
+async function playCachedAudio(response,range) {
+  if(!range)return response;
+  const bytes=await response.arrayBuffer();
+  const size=bytes.byteLength;
+  const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+  const invalid=()=>new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  if(!match||(!match[1]&&!match[2]))return invalid();
+  const start=match[1]?Number(match[1]):Math.max(size-Number(match[2]),0);
+  const end=match[1]&&match[2]?Math.min(Number(match[2]),size-1):size-1;
+  if(start>end||start>=size)return invalid();
+  return new Response(bytes.slice(start,end+1),{status:206,headers:{
+    'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(end-start+1),
+    'Content-Range':'bytes '+start+'-'+end+'/'+size
+  }});
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -56,6 +73,11 @@ self.addEventListener('fetch', event => {
         if (response.ok) return response;
       } catch {}
       return await caches.match(base.href,{cacheName})??Response.error();
+    })());
+  } else if (appAssets.has(url.href)&&url.pathname.endsWith('.mp3')) {
+    event.respondWith((async()=>{
+      const saved=await caches.match(url.href,{cacheName});
+      return saved?playCachedAudio(saved,request.headers.get('Range')):fetch(request);
     })());
   } else if (appAssets.has(url.href)||url.pathname.startsWith(base.pathname)&&url.search&&/\.(js|css)$/.test(url.pathname)) {
     event.respondWith((async()=>await caches.match(request,{cacheName})??
