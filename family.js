@@ -24,10 +24,11 @@ function initFamily(ui) {
   const active=()=>valid(state.room)&&valid(state.writer)&&Boolean(state.name);
   const notice=pair=>{statusPair=pair;el('family-message').textContent=pair?t(...pair):'';};
   const error=()=>notice(['Synchronisation indisponible. Réessayez avec une connexion.','تعذّرت المزامنة. حاول عند توفر الاتصال.']);
-  async function api(table,method='GET',data,query='') {
+  const stay=initStay(ui,()=>active()&&!pending?state:null,api);
+  async function api(table,method='GET',data,query='',prefer='resolution=merge-duplicates,return=minimal') {
     const res=await fetch(familyApi+table+query,{method,cache:'no-store',referrerPolicy:'no-referrer',
       headers:{apikey:familyKey,'x-omra-room':state.room,'x-omra-member':state.writer,
-      ...(data?{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}:{})},
+      ...(data?{'Content-Type':'application/json',Prefer:prefer}:{})},
       ...(data?{body:JSON.stringify(data)}:{})});
     if(!res.ok) throw Error(String(res.status));
     return method==='GET'?res.json():null;
@@ -161,15 +162,16 @@ function initFamily(ui) {
       }else row.append(' · '+t('Position non partagée','الموقع غير مشارك'));
       list.append(row);
       const plan=plans.find(x=>x.member===p.member);
-      if(plan){const li=node('li');li.append(node('strong',p.name),' · ',plan.body);proposalList.append(li);}
+      if(plan){const li=node('li'),use=node('button',t('Organiser cette sortie','تنظيم هذا الخروج'));use.className='btn';use.type='button';use.onclick=()=>stay.propose(plan.body);li.append(node('strong',p.name),' · ',plan.body,' ',use);proposalList.append(li);}
     });
+    stay.setMembers(people);
     if(!plans.length)proposalList.append(node('li',t('Aucune proposition pour aujourd’hui.','لا توجد مقترحات لليوم.')));
   }
   function render(){
     const joined=active()&&!pending;
     el('family-join').hidden=joined;el('family-group').hidden=!joined;
     el('family-join-button').textContent=pending?t('Rejoindre et partager ma position','الانضمام ومشاركة موقعي'):t('Créer le groupe et partager ma position','إنشاء المجموعة ومشاركة موقعي');
-    notice(statusPair);if(joined)draw();else ui.nearby.family([]);
+    notice(statusPair);if(joined)draw();else {ui.nearby.family([]);stay.setMembers([]);}stay.render();
   }
   el('family-join-button').onclick=()=>join(true);
   el('family-join-only').onclick=()=>join(false);
@@ -207,6 +209,6 @@ function initFamily(ui) {
   });
   window.addEventListener('pageshow',refresh);
   window.setInterval(refresh,20000);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastFix=0;refresh();});
-  render();refresh();return {render,refresh};
+  render();refresh();return {render,refresh,open:stay.open};
 }
 

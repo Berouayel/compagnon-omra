@@ -93,6 +93,8 @@ def inside(lat,lon,polygon):
     return hit
 
 def cap(url):
+    from route_alerts import traces, crosses_area
+    roads=traces()
     root=ET.fromstring(get(url))
     for e in root.iter():e.tag=e.tag.split("}")[-1]
     if root.tag not in ("feed","rss","alert"):raise ValueError("not CAP or Atom/RSS")
@@ -119,6 +121,9 @@ def cap(url):
             start=info.findtext("onset") or info.findtext("effective") or alert.findtext("sent")
             end=info.findtext("expires")
             if not parse_time(start) or not parse_time(end):continue
+            for route,line in roads.items():
+                if any(crosses_area(line,area) for area in info.findall("area")):
+                    rows.append(dict(city=route,cap=alert.findtext("identifier"),kind="warning",start=start,end=end,published=alert.findtext("sent"),title=info.findtext("headline") or info.findtext("event"),source="NCM",url="https://www.ncm.gov.sa/ar/early-warning"))
             for city,(_,_,lat,lon) in CITIES.items():
                 matched=False
                 for area in info.findall("area"):
@@ -276,6 +281,7 @@ def main():
         if useful(item) and item.get("cap") not in cancel and str(item.get("url","")).startswith("https://"):
             key=(item["city"],item.get("cap") or item["url"],json.dumps(item["title"],ensure_ascii=False),item.get("start",""))
             unique.setdefault(key,item)
-    data=dict(checked=NOW.isoformat(),sources=sorted(sources,key=lambda s:s["name"]),items=list(unique.values()))
+    data=dict(routeCoverage="cap-v1",checked=NOW.isoformat(),sources=sorted(sources,key=lambda s:s["name"]),items=list(unique.values()))
     Path(os.environ.get("BULLETIN_OUT","bulletin-output.json")).write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),"utf-8")
 if __name__=="__main__":main()
+

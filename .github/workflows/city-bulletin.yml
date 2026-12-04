@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'rafik-v*-validation']
-    paths: ['scripts/city_bulletin.py', 'bulletin.json', '.github/workflows/city-bulletin.yml']
+    paths: ['scripts/city_bulletin.py', 'scripts/route_alerts.py', 'road-traces.js', 'bulletin.json', '.github/workflows/city-bulletin.yml']
 concurrency:
   group: rafik-city-bulletin
   cancel-in-progress: false
@@ -35,3 +35,4 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git fetch "$RUNNER_TEMP/rafik-bulletin" HEAD
           git push --force origin FETCH_HEAD:refs/heads/rafik-bulletin
+

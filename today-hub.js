@@ -10,7 +10,7 @@ function initTodayHub(){
     for(const n of document.querySelectorAll('#today-hub [data-fr]'))n.textContent=t(n.dataset.fr,n.dataset.ar);
     family.render();nearby.render();bulletin.render();
   }
-  render();return {render,setVisible:nearby.setVisible,refresh:()=>{family.refresh();bulletin.refresh();}};
+  render();return {render,open:family.open,setVisible:nearby.setVisible,refresh:()=>{family.refresh();bulletin.refresh();}};
 }
 const todayFreshMs=5*60000;
 function todaySpotActive(spot,now=Date.now()){
@@ -175,6 +175,20 @@ function bulletinIncludes(item,period,now){
   if(period==='next')return Number.isFinite(start)&&Number.isFinite(end)&&start<=now+48*3600000&&end>now;
   return (published>=now-86400000&&published<=now)||(start<=now&&end>now-86400000);
 }
+function stayRouteNotice(ui,data,route){
+  const {node,t,link,stamp}=ui,box=node('div');
+  if(!route)return box;
+  const labels={medinaMakkah:['Médine → La Mecque','المدينة ← مكة'],medinaBadrMakkah:['Médine → Badr → La Mecque','المدينة ← بدر ← مكة'],makkahJeddah:['La Mecque → Djeddah','مكة ← جدة']};
+  if(!labels[route])return box;
+  box.append(node('strong',t(...labels[route])));
+  const now=Date.now(),fresh=Number.isFinite(Date.parse(data?.checked))&&now-Date.parse(data.checked)<3*3600000;
+  const covered=data?.routeCoverage==='cap-v1'&&data.sources?.some(s=>s.id==='cap'&&s.ok);
+  const rows=(data?.items||[]).filter(e=>e.city===route&&e.kind==='warning'&&bulletinIncludes(e,'next',now));
+  const label=!fresh?t('Collecte ancienne ou indisponible. Vérifiez auprès du NCM.','الرصد قديم أو غير متاح. راجع المركز الوطني للأرصاد.'):!covered?t('Couverture géographique non vérifiée pour ce trajet.','لم يتم التحقق من تغطية التنبيهات لهذا المسار.'):rows.length?t('Alertes recoupant le tracé dans les 48 h.','تنبيهات تتقاطع مع المسار خلال 48 ساعة.'):t('Aucune alerte géolocalisée recueillie sur ce tracé pour les 48 h.','لم يرد تنبيه محدد الموقع على هذا المسار خلال 48 ساعة.');
+  box.append(node('p',label));
+  for(const row of rows)box.append(node('p',(Array.isArray(row.title)?bilingual(row.title):row.title)+' · '+stamp(row.start)+' – '+stamp(row.end)));
+  box.append(link(t('Vérifier au NCM','التحقق لدى الأرصاد'),'https://www.ncm.gov.sa/ar/early-warning'));return box;
+}
 function initBulletin({el,t,node,link,stamp}){
   let data=null,last=0,busy=false,failed=false;
   const cache='omra-bulletin-v1';
@@ -185,6 +199,7 @@ function initBulletin({el,t,node,link,stamp}){
     el('bulletin-info').textContent=(data?t('Dernière collecte · ','آخر جمع · ')+stamp(time)+' · '+t('heure saoudienne','بتوقيت السعودية'):t('Collecte en cours ou indisponible.','جمع البيانات جارٍ أو غير متاح.'))+
       ((failed||old)&&data?' · '+t('Données à revérifier','بيانات تحتاج إلى تحديث'):'');
     if(data?.sources?.some(s=>!s.ok))el('bulletin-info').textContent+=' · '+t('Certaines sources sont indisponibles','بعض المصادر غير متاحة');
+    el('brief-route-info').replaceChildren(stayRouteNotice({node,t,link,stamp},data,el('brief-route').value));
     const sources=el('bulletin-sources');sources.replaceChildren();
     for(const s of data?.sources??[]){const li=node('li');li.append(link(s.name,s.url),' · ',s.ok?t('consulté','تم التحقق'):t('indisponible','غير متاح'));sources.append(li);}
     const cards=el('bulletin-cities');cards.replaceChildren();
@@ -212,14 +227,15 @@ function initBulletin({el,t,node,link,stamp}){
     if(busy||document.hidden||(!force&&Date.now()-last<600000))return;busy=true;last=Date.now();
     try{
       let candidate;
-      for(const url of ['https://raw.githubusercontent.com/Berouayel/compagnon-omra/rafik-bulletin/bulletin.json','./bulletin.json']){
-        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){candidate=value;break;}}catch{}
+      for(const url of ['https://raw.githubusercontent.com/Berouayel/compagnon-omra/rafik-bulletin/bulletin.json?slot='+Math.floor(Date.now()/1800000),'./bulletin.json']){
+        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){if(!candidate||Date.parse(value.checked)>Date.parse(candidate.checked))candidate=value;if(Date.now()-Date.parse(value.checked)<3*3600000)break;}}catch{}
       }
       if(!candidate)throw Error();
       if(!data||Date.parse(candidate.checked)>=Date.parse(data.checked)){data=candidate;try{localStorage.setItem(cache,JSON.stringify(data));}catch{}}
       failed=false;
     }catch{failed=true;}finally{busy=false;render();}
   }
+  el('brief-route').onchange=render;
   el('bulletin-refresh').onclick=()=>refresh(true);window.addEventListener('online',()=>refresh(true));window.setInterval(()=>refresh(),600000);refresh();
   return {render,refresh};
 }

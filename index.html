@@ -284,12 +284,15 @@
     .map-legend span:before{content:'';margin-inline-end:.35rem;width:12px;height:12px}.map-me:before,.today-pin.map-me{background:#0874bf;border-radius:100%}
     .map-person:before,.today-pin.map-person{background:#873b85;border-radius:3px}.map-place:before,.today-pin.map-place{background:#9c5700;border-radius:50% 50% 0 50%}
     .today-pin.map-me{z-index:2}
+    .local-map{height:300px;position:relative;z-index:0;background:#eee9d9;margin:.75rem 0}.travel-actions{margin-block:.5rem}.travel-actions a{flex:1}.outing-card{border-block-end:1px solid var(--edge);padding:.5rem 0}.outing-card h4{margin:0}.outing-card .row{align-items:center}.travel-check{display:block;margin-block:.5rem}.travel-check input{margin-inline-end:.6rem}
+    .ritual-shortcuts{display:none}#rites-view.immersive .ritual-shortcuts{display:flex;gap:.5rem}#rites-view.immersive #steps,#rites-view.immersive .work>aside,#rites-view.immersive #walking-links,#rites-view.immersive #stage-instructions,#rites-view.immersive #guide-arrival{display:none}#rites-view.immersive .work{grid-template-columns:1fr}#rites-view.immersive .counter{font-size:1.25rem}.hotel-driver{border-inline-start:3px solid #93661d;padding:.65rem}
   </style>
 </head>
 <body>
   <header><div class="wrap header-row">
     <div><div class="overline">Médine · La Mecque · Djeddah</div><h1 id="app-name" lang="ar" dir="rtl">وَأَرِنَا مَنَاسِكَنَا</h1><p>Votre circuit, de l’arrivée à Médine au départ de Djeddah.</p></div>
     <div class="header-actions">
+      <a class="btn" id="hotel-global-link" href="#hotel">Mon hôtel</a>
       <button class="btn" type="button" id="language-toggle" lang="ar">العربية</button>
       <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
       <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
@@ -314,6 +317,25 @@
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
       <div id="today-hub">
+<div class="row travel-actions"><a class="btn" href="#depart" data-fr="Notre prochain départ" data-ar="موعد خروجنا">Notre prochain départ</a><a class="btn" href="#rendezvous" data-fr="On se retrouve ici" data-ar="نلتقي هنا">On se retrouve ici</a><a class="btn" href="#hotel" data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</a></div>
+<a id="outing-preview" href="#depart" hidden></a>
+<section id="outing-panel" class="day-box" tabindex="-1" hidden>
+<h3 id="outing-title"></h3><p id="outing-status" role="status"></p><div id="outing-items"></div>
+<p id="outing-join-note"><a href="#groupe" data-fr="Rejoindre mon groupe familial" data-ar="الانضمام إلى مجموعتي">Rejoindre mon groupe familial</a></p>
+<details id="outing-form"><summary id="outing-add"></summary>
+<label class="trip-field"><span  data-fr="Lieu du guide" data-ar="مكان من الدليل">Lieu du guide</span><select id="outing-place"></select></label>
+<button type="button" id="outing-pick" class="btn" data-fr="Choisir un point sur la carte" data-ar="تحديد نقطة على الخريطة">Choisir un point sur la carte</button> <span id="outing-point" dir="ltr"></span>
+<div id="outing-picker" class="local-map" hidden></div><label class="trip-field"><span data-fr="Route concernée (facultatif)" data-ar="المسار المعني (اختياري)">Route concernée (facultatif)</span><select id="outing-route"><option value="">—</option><option value="medinaMakkah">Médine → La Mecque · المدينة ← مكة</option><option value="medinaBadrMakkah">Médine → Badr → La Mecque · عبر بدر</option><option value="makkahJeddah">La Mecque → Djeddah · مكة ← جدة</option></select></label>
+<label class="trip-field"><span  data-fr="Nom du départ ou du rendez-vous" data-ar="اسم الخروج أو اللقاء">Nom du départ ou du rendez-vous</span><input id="outing-label" maxlength="110"></label>
+<label class="trip-field"><span  data-fr="Date et heure en Arabie saoudite" data-ar="التاريخ والوقت بتوقيت السعودية">Date et heure en Arabie saoudite</span><input type="datetime-local" id="outing-when" dir="ltr"></label>
+<label class="trip-field"><span  data-fr="Étapes, consigne ou créneau de réservation" data-ar="المراحل أو التعليمات أو موعد الحجز">Étapes, consigne ou créneau de réservation</span><textarea id="outing-note" maxlength="500" rows="2"></textarea></label>
+<button type="button" id="outing-save" class="btn" data-fr="Partager avec le groupe" data-ar="مشاركة مع المجموعة">Partager avec le groupe</button></details></section>
+<section id="hotel-panel" class="day-box" tabindex="-1" hidden>
+<h3  data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</h3>
+<label class="trip-field"><span  data-fr="Hôtel du séjour" data-ar="فندق الإقامة">Hôtel du séjour</span><select id="hotel-choice"><option value="millenniumTaiba">Millennium Taiba · المدينة</option><option value="fairmont">Fairmont · مكة</option></select></label>
+<div id="hotel-info"></div><div id="hotel-streets" class="local-map" aria-label="Plan / خريطة"></div><small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors · ODbL</a></small></section>
+<details class="day-box" id="bag-panel"><summary><strong  data-fr="Mon sac pour cette étape" data-ar="حقيبتي لهذه المرحلة">Mon sac pour cette étape</strong></summary>
+<label class="trip-field"><span  data-fr="Étape du voyage" data-ar="مرحلة السفر">Étape du voyage</span><select id="bag-phase"></select></label><div id="bag-items"></div></details>
         <section class="day-box" aria-labelledby="near-title">
           <h3 id="near-title" data-fr="Ma carte, ma famille et les lieux proches" data-ar="خريطتي وعائلتي والأماكن القريبة">Ma carte, ma famille et les lieux proches</h3>
           <div class="row"><button class="btn" type="button" id="near-locate" data-fr="Utiliser ma position" data-ar="استخدام موقعي">Utiliser ma position</button><label><span data-fr="Rayon" data-ar="نطاق البحث">Rayon</span> <select id="near-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option></select></label></div>
@@ -325,7 +347,7 @@
           <p id="near-info" role="status"></p>
         </section>
       <section id="salat-today" class="day-box salat-hours"></section>
-        <section class="day-box" aria-labelledby="family-title">
+        <section class="day-box" id="group-panel" tabindex="-1" aria-labelledby="family-title">
           <h3 id="family-title" data-fr="Où est ma famille ?" data-ar="أين عائلتي؟">Où est ma famille ?</h3>
           <div id="family-join"><p data-fr="À l’inscription, autorisez le GPS pour partager votre position avec votre groupe privé. Le choix est mémorisé sur ce téléphone jusqu’à votre arrêt." data-ar="عند الانضمام اسمح بتحديد الموقع لمشاركته مع مجموعتك الخاصة. يحفظ اختيارك على هذا الهاتف حتى توقف المشاركة.">À l’inscription, autorisez le GPS pour partager votre position avec votre groupe privé. Le choix est mémorisé sur ce téléphone jusqu’à votre arrêt.</p>
             <label class="trip-field"><span data-fr="Votre prénom" data-ar="اسمك">Votre prénom</span><input id="family-name" autocomplete="given-name" maxlength="40"></label>
@@ -345,7 +367,7 @@
         </section>
         <section class="day-box" aria-labelledby="bulletin-title">
           <h3 id="bulletin-title" data-fr="Bulletin des 3 villes" data-ar="نشرة المدن الـ3">Bulletin des 3 villes</h3>
-          <p id="bulletin-info" role="status"></p><div id="bulletin-cities"></div>
+          <p id="bulletin-info" role="status"></p><label class="trip-field"><span data-fr="Alertes sur mon trajet" data-ar="تنبيهات على مساري">Alertes sur mon trajet</span><select id="brief-route"><option value="">—</option><option value="medinaMakkah">Médine → La Mecque · المدينة ← مكة</option><option value="medinaBadrMakkah">Médine → Badr → La Mecque · عبر بدر</option><option value="makkahJeddah">La Mecque → Djeddah · مكة ← جدة</option></select></label><div id="brief-route-info"></div><div id="bulletin-cities"></div>
           <details><summary><span data-fr="Sources et couverture" data-ar="المصادر ونطاق التغطية">Sources et couverture</span></summary>
           <p data-fr="Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur." data-ar="تُميَّز التوقعات والتنبيهات الرسمية والأخبار الصحفية. قد لا تظهر بعض الإشعارات المحلية. قبل التنقل أو الزيارة، راجع الجهة المسؤولة.">Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur.</p>
           <div class="row"><a href="https://www.ncm.gov.sa/ar" target="_blank" rel="noreferrer">NCM</a><a href="https://www.nusuk.sa/" target="_blank" rel="noreferrer">Nusuk</a><a href="https://sar.hhr.sa/" target="_blank" rel="noreferrer">Haramain</a><a href="https://www.jeddahairports.sa/" target="_blank" rel="noreferrer">JED</a><a href="https://www.tibahairports.com/" target="_blank" rel="noreferrer">MED</a></div>
@@ -399,7 +421,7 @@
         <p id="stories-intro">Choisissez un parcours pour lire son histoire en famille, le verset à méditer et les hadiths qui racontent la scène.</p>
         <div id="story-list"></div>
       </div>
-      <div id="rites-view">
+      <div id="rites-view"><button type="button" class="btn" id="ritual-mode"></button><div class="ritual-shortcuts"><a class="btn" href="#rendezvous" id="ritual-meet"></a><a class="btn" href="#hotel" id="ritual-hotel"></a></div>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
         <aside class="card" aria-label="Repères du parcours">
@@ -538,10 +560,13 @@
   <script src="./place-duas.js?v=16"></script>
   <script src="./trip.js?v=17"></script>
   <script src="./trip-ui.js?v=17"></script>
-  <script src="./family.js?v=26"></script>
-  <script src="./today-hub.js?v=25"></script>
+  <script src="./vendor/qrcode.js?v=27"></script>
+  <script src="./hotel-streets.js?v=27"></script>
+  <script src="./stay.js?v=27"></script>
+  <script src="./family.js?v=27"></script>
+  <script src="./today-hub.js?v=27"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=26"></script>
+  <script src="./offline.js?v=27"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -826,6 +851,8 @@
     }
 
     function restoreLocation() {
+      const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
+      if(quick){setPanel('today',null);todayHub.open(quick);return;}
       if(location.hash==='#horaires'){
         setPanel('duas',null);
         byId('salat-calendar').focus();
@@ -1129,7 +1156,10 @@
       const rating=document.createElement('li');
       const source=visitLink([name,name],url);
       source.title=bilingual(['Source du relevé','مصدر التقييم'])+' · '+new URL(url).hostname.replace(/^www\./,'');
-      rating.append(source,' · ',reviewScore(value));
+      const host=new URL(url).hostname.replace(/^www\./,'');
+      const direct=platform==='g'?/(^|\.)google\.[a-z.]+$/.test(host)||host==='maps.app.goo.gl':platform==='t'?/(^|\.)tripadvisor\.[a-z.]+$/.test(host):false;
+      const origin=direct?bilingual(['Relevé direct','نقل مباشر']):bilingual(['Relayé par ','نقلا عن '])+host;
+      rating.append(source,' · ',reviewScore(value),' · ',origin);
       if (count!==undefined) {
         const votes=document.createElement('bdi');
         votes.textContent=(count<0?'≈ ':'')+numeral(Math.abs(count));
@@ -1367,6 +1397,7 @@
       const ar=lang==='ar';
       document.documentElement.lang=lang;
       document.documentElement.dir=ar?'rtl':'ltr';
+      byId('hotel-global-link').textContent=bilingual(['Mon hôtel','فندقي']);
       const toggle=byId('language-toggle');
       toggle.lang=ar?'fr':'ar';
       toggle.textContent=ar?'Français':'العربية';
@@ -1385,6 +1416,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      updateRitualMode();
       salatPanel.render();
       renderStoryRoutes();
       for (const id of ['visits-advice','circuit-advice']) {
@@ -1682,6 +1714,14 @@
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     const todayHub=initTodayHub();
+    let ritualFocus=false;
+    function updateRitualMode(){
+      byId('rites-view').className=ritualFocus?'immersive':'';
+      byId('ritual-mode').textContent=ritualFocus?bilingual(['Quitter le mode simplifié','إنهاء العرض المبسط']):bilingual(['Pendant ma Omra · mode simplifié','أثناء عمرتي · عرض مبسط']);
+      byId('ritual-mode').setAttribute('aria-pressed',String(ritualFocus));
+      byId('ritual-meet').textContent=bilingual(['Notre rendez-vous','موعد اللقاء']);byId('ritual-hotel').textContent=bilingual(['Mon hôtel','فندقي']);
+    }
+    byId('ritual-mode').onclick=()=>{ritualFocus=!ritualFocus;updateRitualMode();};
     const salatPanel=createSalatPanel();
     applyLanguage();
     restoreLocation();
