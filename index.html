@@ -11,26 +11,33 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <style>
-    :root{color-scheme:light;--paper:#f6f5ee;--white:#fffef9;--ink:#183a30;--muted:#4c6259;--pine:#123b30;--gold:#f3c377;--edge:#d8e0d7;--lime:#e8eee0;--radius:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    :root{color-scheme:light;--paper:#f4f3ea;--white:#fffef9;--ink:#183a30;--muted:#4c6259;--pine:#123b30;--gold:#f3c377;--edge:#d8e0d7;--lime:#e8eee0;--radius:22px;--control-radius:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);font-size:16px;line-height:1.5}
+    body{margin:0;background:var(--paper);font-size:16px;line-height:1.55}
     button,a{touch-action:manipulation}
     button{font:inherit;cursor:pointer}
     a{color:#174f3c;text-underline-offset:.19em}
-    button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #af591d;outline-offset:3px}
+    :is(button,a,summary,input,select,textarea):focus-visible{outline:3px solid #af591d;outline-offset:3px}
+    .app-toolbar :focus-visible,header :focus-visible,.haram-map :focus-visible{outline-color:var(--gold)}
     [hidden]{display:none!important}
     .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
-    header{background:var(--pine);color:var(--white);padding:0 0 24px;border-bottom:4px solid var(--gold)}
+    header{background:radial-gradient(ellipse at 75% 100%,#245241,transparent 71%),var(--pine);
+      color:var(--white);padding:14px 0 26px;border-bottom:2px solid #bd8f51}
     .app-toolbar{background:var(--pine);padding-block:calc(8px + env(safe-area-inset-top)) 8px}
+    .app-toolbar .btn{min-height:44px}
+    #install{background:#edf1e8;border-color:#aec1b4}
+    #install:hover{background:#fffef9}
     .toolbar-actions{display:flex;align-items:center;gap:8px;direction:ltr}
     .toolbar-tools{display:flex;gap:8px;margin-left:auto}
     #install-dialog{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:20px;border:1px solid var(--edge);border-radius:var(--radius);color:var(--ink);background:var(--white)}
     #install-dialog::backdrop{background:rgb(13 37 30 / .62)}
+    #install-dialog[open]{animation:dialog-enter 170ms ease-out}
+    @keyframes dialog-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
     #install-dialog form{display:flex;justify-content:flex-end}
     .header-row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
     .header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .header-weather{display:grid;align-content:center;justify-items:center;gap:2px;width:90px;aspect-ratio:1;padding:5px;
-      flex:none;border:1px solid #9cb5a5;border-radius:9px;background:#235043;color:#fff;text-align:center;text-decoration:none;line-height:1.12}
+    .header-weather{display:grid;align-content:center;justify-items:center;gap:4px;width:105px;min-height:88px;padding:8px;
+      flex:none;border:1px solid #81a393;border-radius:var(--control-radius);background:#235043;color:#fff;text-align:center;text-decoration:none;line-height:1.22}
     .header-weather:hover{background:#32614f}
     .header-weather bdi{font-size:1.45rem;font-weight:750;font-variant-numeric:tabular-nums}
     .header-weather span:first-child{font-size:.77rem;font-weight:750}
@@ -47,29 +54,36 @@
     header p{margin:0;color:#e3eade}
     main{padding:16px 0 max(32px,env(safe-area-inset-bottom))}
     .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-    .top{justify-content:space-between;margin-bottom:12px}
-    .panels{display:flex;gap:4px;flex-wrap:wrap;padding:4px;border-radius:17px;background:#e4eae0;max-width:100%}
-    .panels button{background:transparent;border:0;border-radius:100px;padding:8px 15px;min-height:44px;color:var(--ink);font-weight:680}
-    .panels button[aria-pressed="true"]{background:var(--pine);color:white}
-    #offline-state{font-size:.84rem;color:var(--muted)}
+    .top{justify-content:space-between;align-items:flex-start;gap:8px 14px;margin-bottom:16px}
+    .panels{display:flex;gap:4px;flex-wrap:wrap;padding:5px;border:1px solid var(--edge);border-radius:16px;background:#e9ede4;max-width:100%}
+    .panels button{background:transparent;border:0;border-radius:var(--control-radius);padding:8px 13px;
+      min-height:46px;color:var(--ink);font-weight:700;line-height:1.2}
+    .panels button[aria-pressed="true"]{background:var(--pine);color:white;box-shadow:0 1px 3px #183a3033}
+    #offline-state{font-size:.82rem;color:#355446;font-weight:650}
+    #offline-state:empty{display:none}
+    #offline-state:not(:empty){padding:4px 9px;border-radius:8px;background:#e6ede1}
     .steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 13px;padding:0}
     .steps button{width:100%;min-height:52px;display:flex;align-items:center;gap:7px;text-align:start;border:1px solid var(--edge);border-radius:9px;padding:8px;background:var(--white);color:#38564b;font-size:.84rem;font-weight:700;line-height:1.2}
     .steps button[aria-current="step"]{background:#dfeade;border-color:#57816f;color:var(--ink)}
     .step-number{height:24px;min-width:24px;display:grid;place-items:center;border-radius:50%;background:#e7eee4;color:#254d3f;font-size:.76rem}
     [aria-current="step"] .step-number{background:var(--pine);color:white}
-    .work{display:grid;grid-template-columns:1.03fr 1fr;gap:13px;align-items:start}
-    .card{background:var(--white);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
+    .work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+    .card{min-width:0;background:var(--white);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 6px #183a3009}
     .guide,.prayers{padding:19px}
     .guide .overline,.prayers .overline{color:#527264}
     .guide p.lead{font-size:1.06rem;margin:0 0 12px}
     .guide ol{margin:0 0 14px;padding-inline-start:1.25rem}
     .guide li+li{margin-top:7px}
     .note{padding:10px 12px;background:#eef2e8;border-inline-start:3px solid #7a9d86;margin:12px 0;color:#2f5144;font-size:.9rem}
-    .btn{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:9px 14px;border:1px solid #cfdad0;border-radius:9px;color:var(--ink);font-weight:700;background:var(--white);font-size:.9rem;text-decoration:none;text-align:center}
+    .btn{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:9px 14px;border:1px solid #c6d3c8;border-radius:var(--control-radius);color:var(--ink);font-weight:700;background:var(--white);font-size:.9rem;text-decoration:none;text-align:center}
     .btn:hover{background:#edf2e8}
     .primary{background:var(--pine);color:white;border-color:var(--pine)}
     .primary:hover{background:#225a46}
     .btn:disabled{opacity:.51;cursor:default}
+    :is(.btn,.panels button,.steps button,.header-weather):not(:disabled):active{
+      box-shadow:inset 0 0 0 2px currentColor;filter:brightness(.91);
+    }
+    .btn.alarm-trigger:not(:disabled):active{background:#761a25;filter:none}
     .step-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding-top:13px;margin-top:15px}
     .visual{padding:13px;background:#173d31;color:white}
     .visual svg{display:block;width:100%;height:auto;direction:ltr}
@@ -96,14 +110,17 @@
     .gps{padding:13px 14px 15px}
     .gps p{margin:6px 0;font-size:.85rem;color:var(--muted)}
     .gps p[role="status"]{font-weight:750;color:var(--ink)}
-    .counter{border:1px solid #cfdbcf;border-radius:13px;background:#f2f5eb;padding:12px;margin:12px 0}
+    .counter{border:1px solid #b7cdbb;border-radius:16px;background:#edf3e9;padding:14px;margin:14px 0}
+    .counter.is-complete{border-color:#69a07b;background:#e0efe2}
+    .counter .row{align-items:stretch}
+    .counter .row .btn{flex:1 1 11rem}
     .counter label{display:block;font-weight:700}
     .counter-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    #count-value{font-size:1.65rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:#204638}
+    #count-value{font-size:clamp(1.7rem,6vw,2.25rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:#204638;white-space:nowrap}
     #count-next{margin:7px 0 10px;font-size:.91rem}
-    #count-plus{flex:1;font-size:.98rem;min-height:52px}
+    #count-plus{font-size:1rem;min-height:56px}
     .track{height:7px;background:#dbe5d7;border-radius:100px;overflow:hidden;margin:10px 0}
-    #count-bar{width:0%;height:100%;background:#327d59}
+    #count-bar{width:0%;height:100%;background:#327d59;transition:width 150ms ease-out}
     .inline-duas{margin-top:12px}
     .inline-duas>strong{font-size:.87rem}
     details.dua{border-top:1px solid var(--edge);padding:5px 0}
@@ -233,11 +250,11 @@
     html[lang="ar"] h1,html[lang="ar"] h2{font-family:inherit;letter-spacing:normal;line-height:1.3;font-weight:700}
     html[lang="ar"] .overline{letter-spacing:normal}
     .reset{margin-top:11px}
-    @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits,.global{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:0 0 16px}}
+    @media(max-width:770px){.work,.visit-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.visual svg{max-height:300px}.guide,.visits,.global{padding:15px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:8px 0 16px}}
     @media(max-width:770px), (max-width:900px) and (pointer:coarse){
       html{scroll-padding-block-start:calc(64px + env(safe-area-inset-top))}
       .wrap{width:auto;margin-left:max(13px,env(safe-area-inset-left));margin-right:max(13px,env(safe-area-inset-right))}
-      .app-toolbar{position:sticky;top:0;z-index:1100}
+      .app-toolbar{position:sticky;top:0;z-index:1100;box-shadow:0 3px 8px #0e2d2429}
       .header-row{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
       #app-name{font-size:clamp(1.9rem,7.6vw,3rem)}
       header p{font-size:.9rem}
@@ -245,13 +262,13 @@
       .header-weather{width:100%;aspect-ratio:auto;min-height:52px;padding:6px 8px;grid-template-columns:minmax(0,1fr) auto;text-align:start;justify-items:start;column-gap:6px}
       .header-weather bdi{grid-column:2;grid-row:1 / span 3;font-size:1.3rem}
       .header-weather small:empty{display:none}
-      .panels{width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity}
-      .panels button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+      .panels{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+      .panels button{font-size:.82rem;padding:6px 4px;overflow-wrap:anywhere}
+      .guide{grid-row:1}
       .trip-dashboard .btn,.day-box .btn{min-height:44px}
       .trip-field textarea,.trip-dashboard input,.trip-dashboard select{font-size:16px}
       .travel-actions a{flex:1 1 8rem}
     }
-    @media(max-width:420px){.panels button{font-size:.84rem;padding-inline:9px}}
     @media(max-width:370px){.steps button{padding:6px;font-size:.76rem;gap:4px}.step-number{min-width:20px;height:20px}.wrap{margin-left:max(9px,env(safe-area-inset-left));margin-right:max(9px,env(safe-area-inset-right))}}
     .trip-dashboard{padding:clamp(15px,3vw,26px);margin-block-end:14px}
     .trip-dashboard>p{color:var(--muted);max-width:70ch}
@@ -340,7 +357,7 @@
     .rite-auto h4,.rite-auto p{margin-block:0 8px}
     .rite-auto button{min-height:44px}
     .rite-auto [role="status"]{margin-block:8px 0;font-weight:650}
-    .journey-shortcuts .btn{min-width:0;overflow-wrap:anywhere}
+    .journey-shortcuts .btn{min-width:0;min-height:50px;overflow-wrap:anywhere}
     .qibla-dial{position:relative;width:132px;aspect-ratio:1;margin:.75rem auto;border:2px solid #a8bfb0;border-radius:50%;background:#edf3ea;color:var(--pine)}
     .qibla-north,.qibla-arrow{position:absolute;inset:0;display:grid;justify-items:center}
     .qibla-north{align-items:start;font-size:.85rem;font-weight:700}
@@ -354,6 +371,10 @@
     .dua-audio select{min-height:44px;max-width:100%;font:inherit;color:inherit}
     .dua-audio [role="status"]:empty{display:none}
     .today-pin.map-alarm{background:#a82330;border:3px solid #fff;box-shadow:0 0 0 3px #a82330}.alarm-tools{margin-block:.75rem}.alarm-tools p:empty,#alarm-status:empty{display:none}.btn.alarm-trigger{background:#962730;color:white;border:2px solid #7b1721;font-weight:700;min-height:46px}.alarm-tools .row{margin-block:.5rem}#alarm-inbox article{border:2px solid #962730;background:#fff5ed;color:#331418;border-radius:.75rem;padding:1rem;margin-block:.5rem}#alarm-inbox h3{margin:0}#alarm-inbox .row{margin-block-start:.65rem}
+    @media(prefers-reduced-motion:reduce){
+      #install-dialog[open]{animation:none}
+      #count-bar{transition:none}
+    }
   </style>
 </head>
 <body>
@@ -572,6 +593,33 @@
       </section>
       <ol class="steps" id="steps" aria-label="Étapes de la Omra"></ol>
       <div class="work">
+        <article class="card guide">
+          <div class="overline" id="stage-number"></div>
+          <h2 id="stage-title"></h2>
+          <p class="lead" id="stage-lead"></p>
+          <section class="counter" id="counter" aria-label="Compteur du rite" hidden>
+            <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" dir="ltr" aria-live="polite">0 / 7</output></div>
+            <div class="track" aria-hidden="true"><div id="count-bar"></div></div>
+            <p id="count-next"></p>
+            <div class="row"><button class="btn primary" type="button" id="count-plus"></button><button class="btn" type="button" id="count-minus">Annuler le dernier</button></div>
+          </section>
+          <details class="note" id="ihram-reminder" open hidden>
+            <summary>L’ihram se prépare à Médine</summary>
+            <p>Pour votre première Omra depuis Médine, entrez en ihram avec l’intention et la talbiya au plus tard au miqat de Dhul Hulayfah (Abyar Ali). Vous arriverez au Fairmont déjà en ihram.</p>
+            <p>En voiture ou en bus, vous pouvez faire une halte au miqat. En train, préparez-vous à Médine et entrez en ihram avant le départ pour être en état d’ihram au franchissement.</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+Dhul+Hulayfah+Medina" target="_blank" rel="noopener noreferrer">Voir Dhul Hulayfah dans Google Maps</a></p>
+          </details>
+          <ol id="stage-instructions"></ol>
+          <div id="walking-links" class="row" hidden>
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah&amp;travelmode=walking&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Démarrer la marche dans Google Maps</a>
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Makkah+Clock+Royal+Tower%2C+A+Fairmont+Hotel&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">Voir le trajet depuis le Fairmont</a>
+          </div>
+          <div id="guide-arrival"></div>
+          <p class="note" id="stage-note"></p>
+          <section class="inline-duas" id="stage-duas" aria-label="Invocations de cette étape"></section>
+          <div class="step-controls"><button class="btn" type="button" id="previous">Précédent</button><button class="btn primary" type="button" id="next">Étape suivante</button></div>
+          <p id="completion-status" class="trip-counters-alert" role="status" hidden></p>
+        </article>
         <aside class="card" aria-label="Repères du parcours">
           <section class="haram-map" aria-labelledby="haram-map-title">
             <h3 id="haram-map-title">Carte fixe · Fairmont et Haram</h3>
@@ -602,33 +650,6 @@
             </div>
           </details>
         </aside>
-        <article class="card guide">
-          <div class="overline" id="stage-number"></div>
-          <h2 id="stage-title"></h2>
-          <p class="lead" id="stage-lead"></p>
-          <details class="note" id="ihram-reminder" open hidden>
-            <summary>L’ihram se prépare à Médine</summary>
-            <p>Pour votre première Omra depuis Médine, entrez en ihram avec l’intention et la talbiya au plus tard au miqat de Dhul Hulayfah (Abyar Ali). Vous arriverez au Fairmont déjà en ihram.</p>
-            <p>En voiture ou en bus, vous pouvez faire une halte au miqat. En train, préparez-vous à Médine et entrez en ihram avant le départ pour être en état d’ihram au franchissement.</p>
-            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+Dhul+Hulayfah+Medina" target="_blank" rel="noopener noreferrer">Voir Dhul Hulayfah dans Google Maps</a></p>
-          </details>
-          <ol id="stage-instructions"></ol>
-          <div id="walking-links" class="row" hidden>
-            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah&amp;travelmode=walking&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">Démarrer la marche dans Google Maps</a>
-            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Makkah+Clock+Royal+Tower%2C+A+Fairmont+Hotel&amp;destination=King+Abdulaziz+Gate%2C+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">Voir le trajet depuis le Fairmont</a>
-          </div>
-          <div id="guide-arrival"></div>
-          <p class="note" id="stage-note"></p>
-          <section class="counter" id="counter" aria-label="Compteur du rite" hidden>
-            <div class="counter-top"><strong id="counter-label"></strong><output id="count-value" dir="ltr" aria-live="polite">0 / 7</output></div>
-            <div class="track" aria-hidden="true"><div id="count-bar"></div></div>
-            <p id="count-next"></p>
-            <div class="row"><button class="btn primary" type="button" id="count-plus"></button><button class="btn" type="button" id="count-minus">Annuler le dernier</button></div>
-          </section>
-          <section class="inline-duas" id="stage-duas" aria-label="Invocations de cette étape"></section>
-          <div class="step-controls"><button class="btn" type="button" id="previous">Précédent</button><button class="btn primary" type="button" id="next">Étape suivante</button></div>
-          <p id="completion-status" class="trip-counters-alert" role="status" hidden></p>
-        </article>
       </div>
       </div>
     </section>
@@ -742,7 +763,7 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=40"></script>
+  <script src="./offline.js?v=41"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1691,6 +1712,7 @@
       byId('counter-label').textContent = tr(isTawaf?'turns':'legs');
       byId('count-value').textContent = numeral(n)+' / '+total;
       byId('count-bar').style.width = (n/7*100) + '%';
+      byId('counter').classList.toggle('is-complete',n===7);
       byId('count-next').textContent = n===7 ? tr(isTawaf?'tawafDone':'saiDone')
         : lang==='ar'
           ? 'الشوط '+nextNumber+' من '+total+' · '+(isTawaf?'سجّله عند محاذاة الحجر الأسود.':nextLeg)

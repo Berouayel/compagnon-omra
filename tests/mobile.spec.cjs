@@ -77,6 +77,43 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
   expect(manifest.display).toBe('standalone');
 });
 
+test('les rubriques et le compteur restent accessibles sur un écran de 320 px',async({page})=>{
+  await page.setViewportSize({width:320,height:650});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/compagnon-omra/');
+  const language=page.locator('#language-toggle');
+  const nav=page.locator('.panels');
+  for(const direction of ['ltr','rtl']){
+    await expect(page.locator('html')).toHaveAttribute('dir',direction);
+    expect(await nav.locator('button').evaluateAll(buttons=>{
+      const menu=buttons[0].parentElement.getBoundingClientRect();
+      return buttons.length===8&&buttons.every(button=>{
+        const target=button.getBoundingClientRect();
+        return target.left>=menu.left&&target.right<=menu.right&&target.height>=44;
+      });
+    })).toBe(true);
+    await language.click();
+  }
+
+  await page.locator('#show-guide').click();
+  await page.locator('#rites-tab').click();
+  await page.locator('#progress-tawaf').click();
+  const counter=page.locator('#counter');
+  const plus=counter.locator('#count-plus');
+  await expect(counter).toBeVisible();
+  expect(await counter.evaluate(element=>
+    element.getBoundingClientRect().bottom<=document.querySelector('.haram-map').getBoundingClientRect().top
+  )).toBe(true);
+  await expect(counter.locator('#count-bar')).toHaveCSS('transition-duration','0s');
+  for(let turn=0;turn<7;turn++) await plus.click();
+  await expect(counter.locator('#count-value')).toHaveText('7 / 7');
+  await expect(counter).toHaveClass(/is-complete/);
+  await expect(plus).toBeDisabled();
+  await counter.locator('#count-minus').click();
+  await expect(counter.locator('#count-value')).toHaveText('6 / 7');
+  await expect(counter).not.toHaveClass(/is-complete/);
+});
+
 test('les raccourcis, la qibla et la progression utilisent les données du guide',async({page,context})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:class {}});
