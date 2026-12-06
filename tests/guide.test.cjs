@@ -214,7 +214,7 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v41'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v42'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
@@ -315,4 +315,27 @@ test('un saut entre Safa et Marwa et les oscillations à une extrémité ne comp
     const status=detector.accept({coords:{latitude,longitude,accuracy:4},timestamp:(i+1)*8000},'sai',0);
     assert.notEqual(status,'counted');
   }
+});
+
+test('un avis officiel ouvre les infos du Haram et ne déclenche pas le SOS familial',async()=>{
+  const handlers={},shown=[],opened=[],messages=[],site='https://example.org/compagnon-omra/';
+  let tabs=[];
+  const worker={location:new URL('sw.js',site),addEventListener:(type,fn)=>{handlers[type]=fn;},
+    registration:{showNotification:async(title,options)=>shown.push({title,...options})},
+    clients:{matchAll:async()=>tabs,openWindow:async url=>opened.push(url)}};
+  vm.runInNewContext(read('sw.js'),{URL,self:worker,Set});
+  let result;const waitUntil=p=>{result=p;};
+  const payload={kind:'omra-official',id:'1'.repeat(32),title:'Fermeture temporaire d’un accès au Haram',expires:new Date(Date.now()+3600000).toISOString()};
+  handlers.push({data:{json:()=>({...payload,expires:'2020-01-01T00:00:00Z'})},waitUntil});await result;
+  assert.equal(shown.length,0);
+  tabs=[{url:site+'#omra',focus:async()=>{},postMessage:m=>messages.push(m.type)}];
+  handlers.push({data:{json:()=>payload},waitUntil});await result;
+  assert.equal(shown[0].data.kind,'omra-official');
+  assert.equal(shown[0].body,payload.title);
+  assert.equal(shown[0].vibrate,undefined);
+  handlers.notificationclick({waitUntil,notification:{data:shown[0].data,close(){}}});await result;
+  assert.deepEqual(messages,['omra-official','omra-official-open']);
+  tabs=[];
+  handlers.notificationclick({waitUntil,notification:{data:shown[0].data,close(){}}});await result;
+  assert.deepEqual(opened,[site+'#infos-haramain']);
 });

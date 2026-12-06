@@ -375,6 +375,21 @@
       #install-dialog[open]{animation:none}
       #count-bar{transition:none}
     }
+  
+    #haramain-banner{position:fixed;inset-block-start:5rem;inset-inline:12px;max-width:640px;margin-inline:auto;z-index:1090;
+      padding:12px 14px;background:#fff2cb;color:#302614;border:2px solid #946117;border-radius:12px;box-shadow:0 6px 26px #3a351e3b}
+    #haramain-banner p{margin:4px 0 8px;overflow-wrap:anywhere}
+    #haramain-banner .row{gap:7px}
+    #haramain-info{scroll-margin:5rem}
+    .haramain-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:10px;margin-block-start:10px}
+    .haramain-content details{padding:10px;border:1px solid var(--edge);border-radius:8px}
+    .haramain-content summary{font-weight:700;cursor:pointer}
+    .haramain-content ul,.haramain-help ul{padding-inline-start:1.25rem}
+    .haramain-content li,.haramain-help li{margin-block:8px;overflow-wrap:anywhere}
+    .haramain-content li small{display:block;color:var(--muted)}
+    .haramain-content li p{margin-block:4px 0;font-size:.86rem}
+    .haramain-content a,.haramain-help a{color:var(--pine)}
+    #haramain-push-status:empty{display:none}
   </style>
 </head>
 <body>
@@ -402,6 +417,11 @@
   <main class="wrap">
     <p id="alarm-status" role="status"></p>
     <div id="alarm-inbox" aria-live="polite" hidden></div>
+    <aside id="haramain-banner" role="alert" hidden>
+      <strong id="haramain-banner-heading">Nouvel avis officiel · Alharamain</strong>
+      <p id="haramain-banner-title" dir="auto"></p>
+      <div class="row"><button type="button" class="btn" id="haramain-banner-open">Voir l’avis</button><button type="button" class="btn" id="haramain-banner-dismiss">Fermer</button></div>
+    </aside>
     <div class="row top">
       <nav class="panels" aria-label="Sections de l’application">
         <button type="button" id="show-today" aria-pressed="true">Aujourd’hui</button>
@@ -453,10 +473,30 @@
           <span data-fr="Affluence au Haram" data-ar="الازدحام في المسجد الحرام">Affluence au Haram</span>
           <small data-fr="Tawaf et Sa’i · Indicateurs officiels · Internet requis" data-ar="الطواف والسعي · المؤشرات الرسمية · يتطلب اتصالاً بالإنترنت">Tawaf et Sa’i · Indicateurs officiels · Internet requis</small>
         </a>
+<a id="haramain-direct" href="#infos-haramain" class="btn">Infos officielles · Deux mosquées</a>
+<section id="haramain-info" class="day-box" aria-labelledby="haramain-info-title" tabindex="-1">
+  <h3 id="haramain-info-title">Infos officielles · Alharamain</h3>
+  <p id="haramain-refresh" role="status"></p>
+  <div class="row"><button id="haramain-push" class="btn" type="button" aria-pressed="false">Recevoir les alertes officielles</button></div>
+  <p id="haramain-push-help">Les avis nouveaux s’affichent dans le guide. Autorisez les notifications pour les recevoir quand le guide est fermé.</p>
+  <p id="haramain-push-status" role="status"></p>
+  <div class="haramain-content">
+    <details open><summary id="haramain-notice-title">Avis officiels</summary><p id="haramain-no-notices"></p><ul id="haramain-notice-list"></ul><a href="https://alharamain.gov.sa/public/?page=home_fr" target="_blank" rel="noopener noreferrer" id="haramain-portal">Consulter le portail officiel</a></details>
+    <details open><summary id="haramain-crowd-title">Affluence · La Mecque et Médine</summary><ul id="haramain-crowd-list"></ul></details>
+    <details><summary id="haramain-map-links-title">Plans, accès et mobilité</summary><ul id="haramain-map-links"></ul>
+      <p id="haramain-hotel-access">Depuis le Fairmont, la FAQ officielle indique un point de retrait des voiturettes à Al-Mizan, près de la porte du roi Abdulaziz.</p></details>
+    <details><summary id="haramain-visits-title">Rites, visites et sermons</summary><ul id="haramain-visits-links"></ul></details>
+    <details><summary id="haramain-help-title">Aide, objets perdus et urgences</summary><ul id="haramain-help-links"></ul></details>
+    <details><summary id="haramain-news-title">Actualités des deux mosquées</summary>
+      <p id="haramain-no-news">Le portail n’a fourni aucune actualité vérifiable pour le moment.</p><ul id="haramain-news-list"></ul></details>
+    <details id="haramain-observed-services" hidden><summary id="haramain-services-title">Services repérés dans le catalogue officiel</summary><ul id="haramain-observed-services-list"></ul></details>
+  </div>
+</section>
 <section class="alarm-tools" id="alarm-panel" aria-label="Alerte familiale / تنبيه عائلي" tabindex="-1">
 <a href="#groupe" id="alarm-join" data-fr="Rejoindre ma famille pour envoyer et recevoir les alertes" data-ar="الانضمام إلى عائلتي لإرسال التنبيهات واستقبالها">Rejoindre ma famille pour envoyer et recevoir les alertes</a>
 <div class="row"><button class="btn" type="button" id="alarm-enable"></button><button class="btn" type="button" id="alarm-disable" data-fr="Désactiver les alertes sur ce téléphone" data-ar="إيقاف التنبيهات على هذا الهاتف">Désactiver les alertes sur ce téléphone</button></div>
-<p id="alarm-setup-status" role="status"></p></section>
+<p id="alarm-setup-status" role="status"></p>
+<details class="haramain-help"><summary id="haramain-alarm-help">Aide sur place · numéros officiels</summary><ul id="haramain-alarm-links"></ul><button id="haramain-alarm-open" class="btn" type="button">Voir les infos officielles</button></details></section>
 <div class="row travel-actions"><a class="btn" href="#depart" data-fr="Notre prochain départ" data-ar="موعد خروجنا">Notre prochain départ</a><a class="btn" href="#rendezvous" data-fr="On se retrouve ici" data-ar="نلتقي هنا">On se retrouve ici</a><a class="btn" href="#hotel" data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</a></div>
 <a id="outing-preview" href="#depart" hidden></a>
 <section id="outing-panel" class="day-box" tabindex="-1" hidden>
@@ -737,7 +777,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=40"></script>
+  <script src="./content.js?v=42"></script>
   <script src="./rite-tracking.js?v=40"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
@@ -762,8 +802,9 @@
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
+  <script src="./haramain.js?v=42"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=41"></script>
+  <script src="./offline.js?v=42"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1042,7 +1083,14 @@
       tripUI.showEntry(id,focus);
     }
 
+    function openHaramain(){
+      setPanel('today','#infos-haramain');
+      const target=byId('haramain-info');
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    }
     function restoreLocation() {
+      if(location.hash==='#infos-haramain'){openHaramain();return;}
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
@@ -1633,6 +1681,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      haramain.render();
       qibla.render();
       updateRitualMode();
       salatPanel.render();
@@ -1938,8 +1987,10 @@
     const riteTrackingUI=initRiteTracking({
       el:byId,t:bilingual,geo:omraLocation,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
     });
+    const haramain=initHaramain({el:byId,t:(fr,ar)=>bilingual([fr,ar]),open:openHaramain});
     applyLanguage();
     restoreLocation();
+    haramain.start();
     offlinePackage.start();
     weatherPanel.start();
   </script>

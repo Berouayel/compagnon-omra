@@ -287,3 +287,22 @@ test('la carte du Haram reste fixe et hors ligne pendant que le point GPS avance
   await page.locator('#language-toggle').click();
   await expect(page.locator('#haram-map-title')).toHaveText('خريطة ثابتة · فيرمونت والحرم');
 });
+
+test('un avis Alharamain est visible depuis les rites et ouvre la fiche officielle',async({page})=>{
+  const now=new Date().toISOString();
+  const notice={id:'a'.repeat(32),title:'Fermeture temporaire d’un accès au Haram',date:now.slice(0,10),
+    url:'https://alharamain.gov.sa/public/?page=home_ar',expires:new Date(Date.now()+3600000).toISOString()};
+  await page.route('**/functions/v1/haramain-updates',route=>route.fulfill({json:{
+    checked:now,sources:{home:{ok:true,lastSuccess:now}},news:[],alerts:[notice],crowd:{},services:[]
+  }}));
+  await page.goto('/compagnon-omra/#omra');
+  const banner=page.locator('#haramain-banner');
+  await expect(banner).toBeVisible();
+  await expect(banner).toContainText(notice.title);
+  await page.locator('#haramain-banner-open').click();
+  await expect(page).toHaveURL(/#infos-haramain$/);
+  await expect(page.locator('#haramain-notice-list a')).toHaveAttribute('href',notice.url);
+  await page.locator('#haramain-banner-dismiss').click();
+  await expect(banner).toBeHidden();
+  await expect(page.locator('#haramain-crowd-list')).toContainText('Niveau indisponible');
+});
