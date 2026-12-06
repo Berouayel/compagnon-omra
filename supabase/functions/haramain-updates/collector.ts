@@ -62,6 +62,15 @@ export function parseNews(html, fallback, now) {
   return [...rows.values()].sort((a,b)=>b.time-a.time).slice(0,35);
 }
 
+const crowdLevels = {
+  low:"low", available:"low",
+  moderate:"moderate", "semi-occupied":"moderate", "partially occupied":"moderate",
+  high:"high", "fully occupied":"high", full:"high",
+  unavailable:"unavailable",
+  closed:"closed", "do not enter":"closed", "access prohibited":"closed", "avoid this area":"closed",
+  "مغلق":"closed", "الدخول ممنوع":"closed", "ممنوع الدخول":"closed", "تجنب هذه المنطقة":"closed"
+};
+
 export function parseCrowd(html,key) {
   const $=load(html), rows=[];
   const sectors=key==="makkah" ? /tawaf area|sa['’]i area/i
@@ -72,9 +81,18 @@ export function parseCrowd(html,key) {
     let block=$(node).parent();
     for(let depth=0;depth<4 && block.length && !block.is("body,main,html");depth++,block=block.parent()){
       if (block.find("h3,h4,h5,h6").length>1) break;
-      const tags=[...block.find("[data-status],[aria-label],[alt]").map((_,el)=>$(el).attr("data-status") || $(el).attr("aria-label") || $(el).attr("alt")).get(),
+      const status=block.find("[data-status],[aria-label],[alt]").filter((_,el)=>!$(el).closest("[hidden],[aria-hidden=true],template").length);
+      const explicit=[block.attr("data-status"),
+        ...status.map((_,el)=>$(el).attr("data-status") || $(el).attr("aria-label")).get(),
         clean(block.text()).replace(label,"").trim()];
-      const found=[...new Set(tags.filter(x=>/^(low|moderate|high|unavailable)$/i.test(x)).map(x=>x.toLowerCase()))];
+      const imageAlt=status.map((_,el)=>$(el).attr("alt")).get();
+      // A closure requires text or an explicit status field. A color or icon alone cannot close an area.
+      const category=value=>{
+        const cleaned=clean(value).toLowerCase();
+        return Object.hasOwn(crowdLevels,cleaned)?crowdLevels[cleaned]:null;
+      };
+      const stated=explicit.map(category).filter(Boolean);
+      const found=[...new Set(stated.length?stated:imageAlt.map(category).filter(level=>level&&level!=="closed"))];
       if (found.length===1 && !rows.some(row=>row.label===label)){rows.push({label,level:found[0]});break;}
     }
   });
@@ -139,6 +157,37 @@ async function sourceHtml(uri) {
 const hash = async text => [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)))]
   .map(byte=>byte.toString(16).padStart(2,"0")).join("").slice(0,32);
 
+const crowdScore = {low:1,moderate:2,high:3};
+
+export function medinahHistory(previous, attempts, now) {
+  const local=new Date(now+3*hours);
+  const day=local.toISOString().slice(0,10);
+  const hour=local.getUTCHours();
+  const cutoff=new Date(local.getTime()-56*24*hours).toISOString().slice(0,10);
+  const history={}, forecast={day};
+  for(const key of ["madinah","salam"]){
+    const samples=Object.fromEntries(Object.entries(previous?.[key]??{}).filter(([date,slots])=>
+      /^20\d\d-\d\d-\d\d$/.test(date) && date>=cutoff && date<=day && typeof slots==="string" && /^[0-3]{24}$/.test(slots)));
+    const rows=attempts.find(item=>item.key===key)?.rows??[];
+    const scores=rows.map(row=>crowdScore[row.level]).filter(Boolean);
+    if(scores.length && !rows.some(row=>row.level==="closed")){
+      const slots=(samples[day]??"0".repeat(24)).split("");
+      slots[hour]=String(Math.max(...scores));
+      samples[day]=slots.join("");
+    }
+    history[key]=samples;
+    const similar=Object.entries(samples).filter(([date])=>date<day&&
+      new Date(date+"T00:00:00Z").getUTCDay()===local.getUTCDay());
+    forecast[key]=Array.from({length:24},(_,slot)=>{
+      const values=similar.map(([,slots])=>Number(slots[slot])).filter(Boolean);
+      if(values.length<4)return null;
+      const match=[3,2,1].find(score=>values.filter(value=>value===score).length>=values.length*0.75);
+      return match?{level:["","low","moderate","high"][match],samples:values.length}:null;
+    });
+  }
+  return {history,forecast};
+}
+
 export async function collect(previous, now=Date.now()) {
   const stamp=new Date(now).toISOString();
   const data={checked:stamp,sources:{...previous.sources},news:previous.news??[],crowd:{...previous.crowd},
@@ -181,5 +230,5 @@ export async function collect(previous, now=Date.now()) {
     if(key==="services"&&ok)data.services=rows;
     if(key in sources&&["makkah","madinah","salam"].includes(key)&&ok)data.crowd[key]={observed:stamp,rows};
   }
-  return {data,notices};
+  return {data:{...data,...medinahHistory(previous.history,attempts,now)},notices};
 }

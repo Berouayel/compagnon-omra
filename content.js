@@ -1,5 +1,13 @@
 const arabicContent = {
   static: {
+    '#haramain-current-title':'الازدحام الآن',
+    '#haramain-timeline-title':'توقعات 24 ساعة · بتوقيت السعودية',
+    '#haramain-timeline-label':'القطاع',
+    '#haramain-zone-makkah':'مكة · المطاف والمسعى',
+    '#haramain-zone-madinah':'المدينة · المصليات والساحات',
+    '#haramain-zone-salam':'المدينة · ممر السلام',
+    '#haramain-legend-note':'اللون الأسود يعني إغلاقاً أو توجيهاً رسمياً بتجنّب المنطقة المذكورة.',
+    '#haramain-timeline-source':'مصدر أوقات الازدحام في مكة',
     '#haramain-info-title':'معلومات رسمية · الحرمين',
     '#haramain-push-help':'تظهر التنبيهات الجديدة داخل الدليل. اسمح بالإشعارات لتلقيها عند إغلاقه.',
     '#haramain-notice-title':'التنبيهات الرسمية',

@@ -389,6 +389,23 @@
     .haramain-content li small{display:block;color:var(--muted)}
     .haramain-content li p{margin-block:4px 0;font-size:.86rem}
     .haramain-content a,.haramain-help a{color:var(--pine)}
+    .haramain-crowd-section{grid-column:1/-1}
+    .haramain-crowd-section summary{margin-block-end:10px}
+    .crowd-badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:.82rem;font-weight:700}
+    .crowd-low{background:#dff2e5;color:#174627}
+    .crowd-moderate{background:#ffe5bd;color:#59330d}
+    .crowd-high{background:#f9d9da;color:#7a1d25}
+    .crowd-unavailable{background:#ecefec;color:#39483f}
+    .crowd-closed{background:#111715;color:#fff}
+    #haramain-timeline-warning{padding:7px 9px;border-radius:5px;font-weight:700}
+    #haramain-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;padding:0;list-style:none}
+    #haramain-timeline li{margin:0}
+    .crowd-hour{min-height:48px;padding:5px 3px;text-align:center;border-radius:5px}
+    .crowd-hour small{font-size:.73rem;margin-block-start:2px}
+    #haramain-timeline .crowd-hour small{color:inherit}
+    .crowd-hour[aria-current]{outline:2px solid #485a50;outline-offset:-2px}
+    #haramain-legend{display:flex;gap:5px;flex-wrap:wrap}
+    #haramain-legend-note{font-size:.86rem}
     #haramain-push-status:empty{display:none}
   </style>
 </head>
@@ -482,7 +499,26 @@
   <p id="haramain-push-status" role="status"></p>
   <div class="haramain-content">
     <details open><summary id="haramain-notice-title">Avis officiels</summary><p id="haramain-no-notices"></p><ul id="haramain-notice-list"></ul><a href="https://alharamain.gov.sa/public/?page=home_fr" target="_blank" rel="noopener noreferrer" id="haramain-portal">Consulter le portail officiel</a></details>
-    <details open><summary id="haramain-crowd-title">Affluence · La Mecque et Médine</summary><ul id="haramain-crowd-list"></ul></details>
+    <details class="haramain-crowd-section" open>
+      <summary id="haramain-crowd-title">Affluence · La Mecque et Médine</summary>
+      <h4 id="haramain-current-title">En ce moment</h4>
+      <ul id="haramain-crowd-list"></ul>
+      <h4 id="haramain-timeline-title">Prévisions sur 24 h · heure saoudienne</h4>
+      <label class="trip-field" for="haramain-timeline-zone">
+        <span id="haramain-timeline-label">Secteur</span>
+        <select id="haramain-timeline-zone">
+          <option value="makkah" id="haramain-zone-makkah">La Mecque · Tawaf et Sa’i</option>
+          <option value="madinah" id="haramain-zone-madinah">Médine · espaces de prière</option>
+          <option value="salam" id="haramain-zone-salam">Médine · passage du salâm</option>
+        </select>
+      </label>
+      <p id="haramain-timeline-info"></p>
+      <p id="haramain-timeline-warning" class="crowd-closed" role="status" hidden></p>
+      <ol id="haramain-timeline" aria-labelledby="haramain-timeline-title" dir="ltr"></ol>
+      <div id="haramain-legend"></div>
+      <p id="haramain-legend-note">En noir, un secteur fait l’objet d’une fermeture ou d’une consigne officielle. Le noir s’applique au secteur nommé.</p>
+      <a id="haramain-timeline-source" href="https://www.pep.gov.sa/index.php/en/news/1017" target="_blank" rel="noopener noreferrer">Source des créneaux de La Mecque</a>
+    </details>
     <details><summary id="haramain-map-links-title">Plans, accès et mobilité</summary><ul id="haramain-map-links"></ul>
       <p id="haramain-hotel-access">Depuis le Fairmont, la FAQ officielle indique un point de retrait des voiturettes à Al-Mizan, près de la porte du roi Abdulaziz.</p></details>
     <details><summary id="haramain-visits-title">Rites, visites et sermons</summary><ul id="haramain-visits-links"></ul></details>
@@ -777,7 +813,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=42"></script>
+  <script src="./content.js?v=43"></script>
   <script src="./rite-tracking.js?v=40"></script>
   <script src="./travel.js?v=17"></script>
   <script src="./visits-access.js?v=11"></script>
@@ -802,9 +838,9 @@
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=31"></script>
-  <script src="./haramain.js?v=42"></script>
+  <script src="./haramain.js?v=43"></script>
   <script src="./story-routes.js?v=20"></script>
-  <script src="./offline.js?v=42"></script>
+  <script src="./offline.js?v=43"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {

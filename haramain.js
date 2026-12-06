@@ -48,7 +48,21 @@ function initHaramain({el, t, open}) {
     'As-Salam Gate':['Porte As-Salam','باب السلام'],
     'Southern Side':['Côté sud','الجهة الجنوبية']
   };
-  const levels={low:['Faible','خفيف'],moderate:['Modérée','متوسط'],high:['Forte','مرتفع'],unavailable:['Indisponible','غير متاح']};
+  const levels={
+    low:['Faible','خفيف'],moderate:['Modérée','متوسط'],high:['Forte','مرتفع'],
+    closed:['À éviter','يجب تجنّبه'],unavailable:['Indisponible','غير متاح']
+  };
+  const baseline='https://www.pep.gov.sa/index.php/en/news/1017';
+  function makkahReference(hour){
+    if(hour>=22||hour<4||hour>=9&&hour<16)return 'low';
+    if(hour>=5&&hour<8)return 'moderate';
+    if(hour>=17&&hour<21)return 'high';
+    return 'unavailable';
+  }
+  const saudiClock=stamp=>{
+    const local=new Date(new Date(stamp).getTime()+3*3600000);
+    return {day:local.toISOString().slice(0,10),hour:local.getUTCHours()};
+  };
   const archived=[
     {date:'2026-10-15',fr:'Les systèmes audio des deux mosquées et leur rôle dans l’organisation des prières',ar:'الأنظمة الصوتية في الحرمين الشريفين',url:portal+'page=home_ar'},
     {date:'2026-09-29',fr:'La bibliothèque du Haram conserve près de 10 000 ouvrages rares',ar:'مكتبة الحرم المكي تحفظ قرابة 10 آلاف كتاب نادر',url:portal+'module=all_news_ar&paging=1'},
@@ -63,7 +77,15 @@ function initHaramain({el, t, open}) {
     try{const x=new URL(url);return x.protocol==='https:'&&['alharamain.gov.sa','www.alharamain.gov.sa','pep.gov.sa'].includes(x.hostname)&&!x.username&&!x.password?x.href:null;}
     catch{return null;}
   };
-  const isRecent=stamp=>Number.isFinite(Date.parse(stamp))&&Date.now()-Date.parse(stamp)<90*60e3;
+  const isRecent=stamp=>{
+    const age=Date.now()-Date.parse(stamp);
+    return Number.isFinite(age)&&age>=-120000&&age<90*60e3;
+  };
+  function recentSector(key){
+    const snapshot=data.crowd?.[key];
+    return data.sources?.[key]?.ok&&snapshot&&isRecent(snapshot.observed)&&Array.isArray(snapshot.rows)?snapshot:null;
+  }
+  const zoneLabel=label=>Object.hasOwn(names,label)?t(...names[label]):label;
   const time=stamp=>new Date(stamp).toLocaleString(t('fr-FR','ar-SA-u-ca-gregory-nu-latn'),
     {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'});
   const cached=()=>{try{return JSON.parse(get('feed'));}catch{return null;}};
@@ -95,6 +117,48 @@ function initHaramain({el, t, open}) {
     if(el('haramain-banner-title').textContent!==value)el('haramain-banner-title').textContent=value;
     el('haramain-banner-dismiss').onclick=()=>{set('dismiss',notice.id);renderBanner();};
   }
+  function badge(level) {
+    const item=node('span',t(...levels[level]));
+    item.className='crowd-badge crowd-'+level;
+    return item;
+  }
+  function renderTimeline() {
+    const select=el('haramain-timeline-zone');
+    const key=Object.hasOwn(sectors,select.value)?select.value:'makkah';
+    const now=saudiClock(Date.now());
+    const snapshot=recentSector(key);
+    const sampling=snapshot?saudiClock(snapshot.observed):null;
+    const closed=sampling?.day===now.day&&sampling.hour===now.hour
+      ?snapshot.rows.filter(row=>row.level==='closed').map(row=>zoneLabel(row.label)):[];
+    const estimated=data.forecast?.day===now.day?data.forecast[key]:null;
+    const hasHistory=key!=='makkah'&&Array.isArray(estimated)&&estimated.some(slot=>slot?.level);
+    const info=el('haramain-timeline-info');
+    info.textContent=key==='makkah'
+      ?t('Journée type · les transitions sans indication officielle sont en gris.','يوم نموذجي · الفترات التي لم تذكرها الجهة الرسمية بالرمادي.')
+      :hasHistory
+        ?t('Tendance issue de relevés du même jour de la semaine.','تقدير مبني على قياسات سابقة لليوم نفسه من الأسبوع.')
+        :t('Historique insuffisant pour prévoir la journée.','القياسات السابقة غير كافية لتقدير الازدحام خلال اليوم.');
+    el('haramain-timeline-source').hidden=key!=='makkah';
+    el('haramain-timeline-source').href=baseline;
+    const warning=el('haramain-timeline-warning');
+    warning.hidden=!closed.length;
+    warning.textContent=closed.length?t('Secteurs à éviter en ce moment · ','المناطق التي يجب تجنّبها الآن · ')+closed.join(' · '):'';
+    el('haramain-timeline').replaceChildren(...Array.from({length:24},(_,hour)=>{
+      const currentClosed=hour===now.hour&&closed.length>0;
+      const typical=estimated?.[hour]?.level;
+      const level=currentClosed?'closed':key==='makkah'?makkahReference(hour)
+        :['low','moderate','high'].includes(typical)?typical:'unavailable';
+      const display=String(hour).padStart(2,'0')+':00';
+      const item=node('li');
+      item.className='crowd-hour crowd-'+level;
+      if(hour===now.hour)item.setAttribute('aria-current','time');
+      const caption=level==='closed'?t('À éviter maintenant','يجب تجنّبه الآن'):t(...levels[level]);
+      item.append(node('strong',display),node('small',caption));
+      if(level==='closed')item.title=closed.join(' · ');
+      return item;
+    }));
+    el('haramain-legend').replaceChildren(...Object.keys(levels).map(badge));
+  }
   function render() {
     const ar=t(false,true);
     const msg=offline?t('Connexion indisponible. Dernières données enregistrées.','الاتصال غير متاح. تُعرض آخر البيانات المحفوظة.')
@@ -108,13 +172,21 @@ function initHaramain({el, t, open}) {
     el('haramain-push-status').textContent=pushStatus?t(...pushStatus):'';
     el('haramain-crowd-list').replaceChildren(...Object.entries(sectors).map(([key,[fr,aa,en,arUrl]])=>{
       const li=node('li');li.append(link(t(fr,aa),ar?arUrl:en));
-      const snapshot=data.crowd?.[key],source=data.sources?.[key];
-      const current=snapshot&&source?.ok&&isRecent(snapshot.observed)&&snapshot.rows.some(row=>row.level!=='unavailable');
-      if(!current){li.append(node('p',t('Niveau indisponible ici. Consultez la page officielle.','حالة الازدحام غير متاحة هنا. راجع الصفحة الرسمية.')));return li;}
-      const lines=node('ul');for(const row of snapshot.rows){
-        if(!levels[row.level])continue;lines.append(node('li',(names[row.label]?t(...names[row.label]):row.label)+' · '+t(...levels[row.level])));
-      }li.append(lines);return li;
+      const snapshot=recentSector(key);
+      if(!snapshot?.rows.some(row=>Object.hasOwn(levels,row.level)&&row.level!=='unavailable')){
+        li.append(node('p',t('Niveau indisponible ici. Consultez la page officielle.','حالة الازدحام غير متاحة هنا. راجع الصفحة الرسمية.')));
+        return li;
+      }
+      const lines=node('ul');
+      for(const row of snapshot.rows){
+        if(!Object.hasOwn(levels,row.level))continue;
+        const line=node('li',zoneLabel(row.label)+' · ');
+        line.append(badge(row.level));lines.append(line);
+      }
+      li.append(node('small',t('Relevé · ','وقت الرصد · ')+time(snapshot.observed)),lines);
+      return li;
     }));
+    renderTimeline();
     const liveNews=(data.news??[]).filter(row=>safe(row.url)).slice(0,12);
     const rows=[...liveNews,...(!liveNews.some(item=>item.source!=='DARP')?archived:[])];
     el('haramain-news-list').replaceChildren(...rows.map(item=>{
@@ -190,6 +262,7 @@ function initHaramain({el, t, open}) {
   }
   function start() {
     el('haramain-push').addEventListener('click',togglePush);
+    el('haramain-timeline-zone').addEventListener('change',renderTimeline);
     el('haramain-banner-open').addEventListener('click',open);
     el('haramain-alarm-open').addEventListener('click',open);
     navigator.serviceWorker?.addEventListener('message',event=>{

@@ -66,7 +66,10 @@ async function sendDeliveries(){
 Deno.serve(async(req)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
   try {
-    if(req.method==="GET")return reply(await rpc("read"),200,"public, max-age=40");
+    if(req.method==="GET"){
+      const {history,...publicFeed}=await rpc("read");
+      return reply(publicFeed,200,"public, max-age=40");
+    }
     if(req.method!=="POST")return reply({},405);
     if(Number(req.headers.get("content-length"))>5000)return reply({},413);
     const raw=await req.text();
