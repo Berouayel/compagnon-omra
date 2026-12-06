@@ -35,8 +35,8 @@ function officialUrl(href) {
 
 export function operational(title) {
   const text=title.normalize("NFKC").replace(/[\u064b-\u065f]/g,"").replace(/[أإآ]/g,"ا");
-  const place=/الحرم|الحرمين|المسجد النبوي|المطاف|المسعى|مكة|المدينة المنورة|الروضة|محبس|holy mosques?|grand mosque|prophet.s mosque|mataf|masa.a|rawdah/i;
-  const action=/اغلاق (موقت|مؤقت|بوابة|باب|مداخل?|مسار|جزئي|كلي)|تعليق (الدخول|الزيارة|الزيارات|الصلاة)|منع الدخول|تحويل (مسار|المسار|مسارات)|temporary closure|closed until|entry suspended|access restricted|weather warning|تحذير.*(امطار|رياح|سيول)|تنبيه.*(امطار غزيرة|سيول|رياح شديدة)/i;
+  const place=/الحرم|المسجد الحرام|الحرمين|المسجد النبوي|المطاف|المسعى|مكة|المدينة المنورة|الروضة|محبس|holy mosques?|grand mosque|prophet.s mosque|mataf|masa.a|rawdah/i;
+  const action=/اغلاق\s+(?:ال|بعض\s+|عدد من\s+)?(?:موقت|مؤقت|بواب|ابواب|باب|مداخل?|مدخل|مسار|جزئي|كلي)|تعليق\s+(?:الدخول|الزيارة|الزيارات|الصلاة|استقبال الزوار)|منع الدخول|تحويل\s+(?:مسار|المسار|مسارات)|temporary closure|closed until|entry suspended|access restricted|weather warning|تحذير.*(?:امطار|رياح|سيول)|تنبيه.*(?:امطار غزيرة|سيول|رياح شديدة)|انذار[^،.]{0,20}(?:احمر|برتقالي)/i;
   const normal=/محاكاة|افتراضي|تمرين|تدريب|اعادة فتح|رفع التنبيه|رفع التحذير|نفي|لا صحة|لا يوجد|drill|reopens|exercise/i;
   return place.test(text) && action.test(text) && !normal.test(text);
 }
