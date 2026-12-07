@@ -4,11 +4,10 @@ const shrineMap = ['https://alharamain.gov.sa/public/?page=interactive_maps_en',
 const hiraPathSource = 'https://hiradistrict.com/en/experience/path-to-the-cave-of-hira/';
 const thawrSource = 'https://www.discovermakkah.sa/en/places-worth-visiting/stories-from-the-heart-of-mecca/mount-and-cave-thawr';
 const airportJeddahSource = 'https://www.kaia.sa/en/FAQ';
-const hiraHoursSource = 'https://hiradistrict.com/en/#opening-hours';
-
-visitAccess.millenniumTaiba = accessEntry('no','check',
+visitAccess.millenniumTaiba = accessEntry('no','required',
   'Pour l’enregistrement, ayez la confirmation de l’hôtel à portée de main. Demandez à la réception où déposer les bagages et stationner.',
-  'جهّزوا تأكيد الحجز عند تسجيل الوصول. اسألوا الاستقبال عن نقطة إنزال الأمتعة ومكان الوقوف.');
+  'جهّزوا تأكيد الحجز عند تسجيل الوصول. اسألوا الاستقبال عن نقطة إنزال الأمتعة ومكان الوقوف.',
+  [[['Conditions de l’hôtel','شروط الفندق'],grandMillenniumSource]]);
 visitAccess.millenniumTaiba.checked=['7 décembre 2026','7 ديسمبر 2026'];
 tripadvisorByPlace.millenniumTaiba=['https://www.tripadvisor.com/Hotel_Review-g298551-d1160365-Reviews-Grand_Millennium_Al_Haram_Hotel-Medina_Al_Madinah_Province.html'];
 
@@ -73,17 +72,6 @@ const arrivalGuides = {
     walk:['Gardez tout le groupe ensemble au terminal et prévoyez une marge pour les bagages et les formalités.','حافظوا على تجمع المجموعة في الصالة واتركوا وقتًا للأمتعة والإجراءات.'],
     source:[['Terminaux · site de l’aéroport','الصالات · موقع المطار'],airportJeddahSource]
   }
-};
-
-const hiraMuseumHours = [
-  'Musées et expositions · sam.–mer. 7 h 30–23 h 30 · jeu. 7 h 30–1 h le lendemain · ven. 15 h 30–1 h le lendemain.',
-  'المتاحف والمعارض · السبت–الأربعاء 07:30–23:30 · الخميس 07:30–01:00 من اليوم التالي · الجمعة 15:30–01:00 من اليوم التالي.'
-];
-const tripHours = {
-  hira:[hiraMuseumHours,hiraHoursSource],
-  quranMuseum:[hiraMuseumHours,hiraHoursSource],
-  hiraCave:[['Le site annonce le chemin ouvert 24 h/24. Vérifiez l’accès à l’arrivée.',
-    'يعلن الموقع أن الطريق مفتوحة 24 ساعة يوميًا. تحقّقوا من الدخول عند الوصول.'],hiraPathSource]
 };
 
 const verifiedBranches = {

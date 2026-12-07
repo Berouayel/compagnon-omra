@@ -1,7 +1,7 @@
 const arabicContent = {
   static: {
     '#haramain-current-title':'الازدحام الآن',
-    '#haramain-timeline-title':'توقعات 24 ساعة · بتوقيت السعودية',
+    '#haramain-timeline-title':'فترات الازدحام · بتوقيت السعودية',
     '#haramain-timeline-label':'القطاع',
     '#haramain-zone-makkah':'مكة · المطاف والمسعى',
     '#haramain-zone-madinah':'المدينة · المصليات والساحات',
@@ -13,8 +13,7 @@ const arabicContent = {
     '#haramain-notice-title':'التنبيهات الرسمية',
     '#haramain-portal':'الموقع الرسمي',
     '#haramain-crowd-title':'الازدحام · مكة والمدينة',
-    '#haramain-map-links-title':'الخرائط والمداخل والتنقل',
-    '#haramain-hotel-access':'من فندق فيرمونت، توضح الأسئلة الشائعة أن نقطة استلام العربات في الميزان قرب باب الملك عبد العزيز.',
+    '#haramain-map-links-title':'الخرائط والمصادر الرسمية',
     '#haramain-visits-title':'المناسك والزيارات والخطب',
     '#haramain-help-title':'المساعدة والمفقودات والطوارئ',
     '#haramain-news-title':'أخبار الحرمين',
@@ -40,6 +39,7 @@ const arabicContent = {
     '#stories-intro':'اختاروا مسارًا لتقرؤوا قصته مع العائلة وتتدبّروا الآية وتطّلعوا على الأحاديث التي تروي المشهد.',
     '#show-duas':'الصلاة والأدعية',
     '#show-visits':'الزيارات',
+    '#visit-page-intro':'الأوقات بتوقيت السعودية، والتذاكر والحجوزات والازدحام والدخول لكل مكان.',
     '#show-global':'المسار الكامل',
     '#show-addresses':'عناوين ونصائح',
     '#show-today':'اليوم',

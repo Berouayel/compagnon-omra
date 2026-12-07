@@ -219,15 +219,14 @@ function createCircuitMap({byId,bilingual,numeral,visitLink,directionsFor,openPl
       map.closePopup();
       openPlace(id);
     });
-    popup.append(title);
+    popup.append(title,visitAccessCard(id,true),read);
     const placePrayer=placeDuaCard(id,true);
     if (placePrayer) popup.append(placePrayer);
     const salatNote=salatPlaceCard(id);
     if (salatNote) popup.append(salatNote);
-    popup.append(visitAccessCard(id));
     const arrival=arrivalCard(id);
     if (arrival) popup.append(arrival);
-    popup.append(reviewCard(id),visitReviews(id,true),visitOnSite(id),read);
+    popup.append(reviewCard(id),visitReviews(id,true),visitOnSite(id));
     const nearby=nearbyAddressButton(id);
     if (nearby) popup.append(' ',nearby);
     return popup;

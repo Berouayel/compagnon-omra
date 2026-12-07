@@ -146,8 +146,8 @@
     .route-stops{margin:9px 0 12px;padding-inline-start:1.35rem}
     .route-stops button{background:none;border:0;padding:4px 2px;text-align:start;color:var(--green,#174f3c);text-decoration:underline;text-underline-offset:3px}
     .route-mode{font-size:.85rem;font-weight:700}
-    .visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .visit-site{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:12px;padding:15px;scroll-margin:12px}
+    .visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+    .visit-site{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:15px;scroll-margin:12px}
     .visit-site:focus{outline:2px solid #3a6a57;outline-offset:2px}
     .visit-site h4{margin:0 0 8px;font-size:1.06rem;line-height:1.25}
     .visit-site p{margin:0 0 13px}
@@ -158,13 +158,23 @@
     .visit-site details p{margin:0;color:var(--muted)}
     .visit-actions{margin-top:auto}
     .visit-actions .btn{min-height:44px;font-size:.83rem;padding-inline:9px}
-    .visit-sources{gap:10px;margin-top:9px;font-size:.8rem}
     .visit-access{margin:0 0 12px;padding:10px 11px;border:1px solid #d8e4d6;border-radius:10px;background:#f2f6ee}
-    .visit-access strong{display:block;margin:0 0 7px;font-size:.88rem}
     .visit-access .row{gap:5px}
     .access-chip{padding:3px 8px;border-radius:6px;background:#e1ebdd;color:#244336;font-size:.76rem;font-weight:700}
     .access-chip.is-action{background:#f3e6ca;color:#604016}
     .access-chip.is-closed{background:#f1ded8;color:#74392d}
+    .visit-facts{margin:8px 0 0;font-size:.86rem}
+    .visit-facts>div{display:grid;grid-template-columns:5.35rem minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid #d8e4d6}
+    .visit-facts dt{font-weight:750;color:#244336}
+    .visit-facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+    .visit-facts small{display:block;color:var(--muted);font-size:.77rem}
+    .visit-access .visit-access-more,.visit-site .visit-more{margin:0;border-top:1px solid var(--edge)}
+    .visit-access-more summary,.visit-more>summary{display:list-item;min-height:44px;padding:10px 0;cursor:pointer;font-size:.84rem;font-weight:700}
+    .visit-more>p+p{margin-block:5px 8px}
+    .visit-access .visit-booking-actions{margin-top:7px;gap:6px}
+    .visit-booking-actions .btn{min-height:44px;font-size:.81rem;padding-inline:9px}
+    .visit-actions+.trip-entry-actions,.visit-site>.trip-entry-actions{margin-block:7px 10px}
+    .circuit-popup .visit-facts>div{grid-template-columns:4.7rem minmax(0,1fr)}
     .visit-access p{margin:7px 0 0;font-size:.87rem}
     .visit-access-links,.visit-advice-sources{font-size:.8rem}
     .visit-access-links{margin-top:8px}
@@ -389,6 +399,16 @@
     .haramain-content li small{display:block;color:var(--muted)}
     .haramain-content li p{margin-block:4px 0;font-size:.86rem}
     .haramain-content a,.haramain-help a{color:var(--pine)}
+    .haramain-contact-row{margin-block:8px 12px}
+    .haramain-contact-row .btn{min-height:44px;padding-inline:9px;font-size:.85rem}
+    .haramain-field-guide{display:grid;gap:6px;margin-block:8px 12px}
+    .haramain-field-guide>details{padding:0 10px;border:1px solid var(--edge);border-radius:9px;background:#f6f8f2;min-width:0}
+    .haramain-field-guide summary{min-height:44px;padding-block:10px;font-weight:750;cursor:pointer}
+    .haramain-field-guide ul{list-style:none;padding:0;margin:0}
+    .haramain-field-guide li{padding-block:8px;border-top:1px solid var(--edge);font-size:.89rem;overflow-wrap:anywhere}
+    .haramain-field-guide li p{margin:3px 0 4px}
+    .haramain-field-guide .row{gap:4px 12px;font-size:.81rem}
+    .haramain-field-guide li a{display:inline-block;padding-block:5px}
     .haramain-crowd-section{grid-column:1/-1}
     .haramain-crowd-section summary{margin-block-end:10px}
     .crowd-badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:.82rem;font-weight:700}
@@ -509,24 +529,34 @@
           <p id="qibla-status" role="status"></p>
           <p id="qibla-hint"></p>
         </details>
-        <a id="haram-crowd" class="btn haram-crowd" href="https://alharamain.gov.sa/public/?module=mataf_say_en" target="_blank" rel="noopener noreferrer">
+        <a id="haram-crowd" class="btn haram-crowd" href="#infos-haramain/affluence">
           <span data-fr="Affluence au Haram" data-ar="الازدحام في المسجد الحرام">Affluence au Haram</span>
-          <small data-fr="Tawaf et Sa’i · Indicateurs officiels · Internet requis" data-ar="الطواف والسعي · المؤشرات الرسمية · يتطلب اتصالاً بالإنترنت">Tawaf et Sa’i · Indicateurs officiels · Internet requis</small>
+          <small data-fr="État actuel et repères horaires" data-ar="الحالة الحالية وفترات الازدحام">État actuel et repères horaires</small>
         </a>
 <a id="haramain-direct" href="#infos-haramain" class="btn">Infos officielles · Deux mosquées</a>
 <section id="haramain-info" class="day-box" aria-labelledby="haramain-info-title" tabindex="-1">
   <h3 id="haramain-info-title">Infos officielles · Alharamain</h3>
+  <div class="row haramain-contact-row">
+    <a class="btn" href="tel:1966" data-fr="1966 · Assistance" data-ar="1966 · المساعدة">1966 · Assistance</a>
+    <a class="btn" href="tel:911" data-fr="911 · Urgences" data-ar="911 · الطوارئ">911 · Urgences</a>
+    <a class="btn" href="tel:997" data-fr="997 · Ambulance" data-ar="997 · الإسعاف">997 · Ambulance</a>
+  </div>
+  <div class="haramain-field-guide">
+    <details id="haramain-mecque"><summary data-fr="La Mecque · portes, fauteuils, services" data-ar="مكة · الأبواب والكراسي والخدمات">La Mecque · portes, fauteuils, services</summary><ul id="haramain-mecque-facts"></ul></details>
+    <details id="haramain-medine"><summary data-fr="Médine · Rawdah, portes, services" data-ar="المدينة · الروضة والأبواب والخدمات">Médine · Rawdah, portes, services</summary><ul id="haramain-medine-facts"></ul></details>
+    <details id="haramain-aide"><summary data-fr="Famille · bracelets, bureaux, garde d’enfants" data-ar="العائلة · الأساور والمكاتب وضيافة الأطفال">Famille · bracelets, bureaux, garde d’enfants</summary><ul id="haramain-aide-facts"></ul></details>
+  </div>
   <p id="haramain-refresh" role="status"></p>
   <div class="row"><button id="haramain-push" class="btn" type="button" aria-pressed="false">Recevoir les alertes officielles</button></div>
   <p id="haramain-push-help">Les avis nouveaux s’affichent dans le guide. Autorisez les notifications pour les recevoir quand le guide est fermé.</p>
   <p id="haramain-push-status" role="status"></p>
   <div class="haramain-content">
     <details open><summary id="haramain-notice-title">Avis officiels</summary><p id="haramain-no-notices"></p><ul id="haramain-notice-list"></ul><a href="https://alharamain.gov.sa/public/?page=home_fr" target="_blank" rel="noopener noreferrer" id="haramain-portal">Consulter le portail officiel</a></details>
-    <details class="haramain-crowd-section" open>
+    <details class="haramain-crowd-section" id="haramain-affluence" open>
       <summary id="haramain-crowd-title">Affluence · La Mecque et Médine</summary>
       <h4 id="haramain-current-title">En ce moment</h4>
       <ul id="haramain-crowd-list"></ul>
-      <h4 id="haramain-timeline-title">Prévisions sur 24 h · heure saoudienne</h4>
+      <h4 id="haramain-timeline-title">Repères horaires · heure saoudienne</h4>
       <label class="trip-field" for="haramain-timeline-zone">
         <span id="haramain-timeline-label">Secteur</span>
         <select id="haramain-timeline-zone">
@@ -542,8 +572,7 @@
       <p id="haramain-legend-note">En noir, un secteur fait l’objet d’une fermeture ou d’une consigne officielle. Le noir s’applique au secteur nommé.</p>
       <a id="haramain-timeline-source" href="https://www.pep.gov.sa/index.php/en/news/1017" target="_blank" rel="noopener noreferrer">Source des créneaux de La Mecque</a>
     </details>
-    <details><summary id="haramain-map-links-title">Plans, accès et mobilité</summary><ul id="haramain-map-links"></ul>
-      <p id="haramain-hotel-access">Depuis le Fairmont, la FAQ officielle indique un point de retrait des voiturettes à Al-Mizan, près de la porte du roi Abdulaziz.</p></details>
+    <details><summary id="haramain-map-links-title">Cartes et sources officielles</summary><ul id="haramain-map-links"></ul></details>
     <details><summary id="haramain-visits-title">Rites, visites et sermons</summary><ul id="haramain-visits-links"></ul></details>
     <details><summary id="haramain-help-title">Aide, objets perdus et urgences</summary><ul id="haramain-help-links"></ul></details>
     <details><summary id="haramain-news-title">Actualités des deux mosquées</summary>
@@ -772,7 +801,7 @@
     </section>
     <section id="visits-panel" class="card visits" hidden>
       <h2>Visites et trajets</h2>
-      <p>Explorez Médine, La Mecque et Djeddah. Chaque fiche indique le billet, la réservation et ce qu’il faut préparer.</p>
+      <p id="visit-page-intro">Horaires en heure saoudienne, billets, réservations, affluence et accès pour chaque lieu.</p>
       <div id="visits-advice"></div>
       <div class="row visit-cities" id="visits-cities" aria-label="Villes et trajets"></div>
       <p class="visit-intro" id="visit-intro"></p>
@@ -836,10 +865,11 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=43"></script>
+  <script src="./content.js?v=44"></script>
   <script src="./rite-tracking.js?v=40"></script>
-  <script src="./travel.js?v=18"></script>
-  <script src="./visits-access.js?v=11"></script>
+  <script src="./travel.js?v=19"></script>
+  <script src="./visits-access.js?v=12"></script>
+  <script src="./visit-conditions.js?v=1"></script>
   <script src="./bons-plans.js?v=13"></script>
   <script src="./reviews.js?v=18"></script>
   <script src="./vendor/leaflet.js"></script>
@@ -848,9 +878,9 @@
   <script src="./vendor/adhan.js?v=3.0.0"></script>
   <script src="./prayer-guide.js?v=23"></script>
   <script src="./salat.js?v=24"></script>
-  <script src="./circuit.js?v=24"></script>
+  <script src="./circuit.js?v=25"></script>
   <script src="./place-duas.js?v=16"></script>
-  <script src="./trip.js?v=18"></script>
+  <script src="./trip.js?v=19"></script>
   <script src="./trip-ui.js?v=17"></script>
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=28"></script>
@@ -861,9 +891,9 @@
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
-  <script src="./haramain.js?v=43"></script>
+  <script src="./haramain.js?v=44"></script>
   <script src="./story-routes.js?v=21"></script>
-  <script src="./offline.js?v=45"></script>
+  <script src="./offline.js?v=46"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1142,14 +1172,19 @@
       tripUI.showEntry(id,focus);
     }
 
-    function openHaramain(){
-      setPanel('today','#infos-haramain');
-      const target=byId('haramain-info');
-      target.focus({preventScroll:true});
+    function openHaramain(section){
+      const key=['mecque','medine','aide','affluence'].includes(section)?section:null;
+      setPanel('today',key?'#infos-haramain/'+key:'#infos-haramain');
+      const target=byId(key?'haramain-'+key:'haramain-info');
+      if(key){
+        target.open=true;
+        target.querySelector?.('summary')?.focus({preventScroll:true});
+      }else target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
     }
     function restoreLocation() {
-      if(location.hash==='#infos-haramain'){openHaramain();return;}
+      const official=location.hash.match(/^#infos-haramain(?:\/(mecque|medine|aide|affluence))?$/);
+      if(official){openHaramain(official[1]);return;}
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
@@ -1324,8 +1359,10 @@
       const link=document.createElement('a');
       link.textContent=bilingual(label);
       link.href=url;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
+      if(!url.startsWith('#')){
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+      }
       if (button) link.className='btn';
       return link;
     }
@@ -1354,45 +1391,82 @@
       return figure;
     }
 
-    function visitAccessCard(id) {
+    function visitAccessCard(id,compact=false) {
       const access=visitAccess[id];
+      const conditions=visitConditions[id]??visitProfiles.venue;
       const block=document.createElement('div');
-      const heading=document.createElement('strong');
       const badges=document.createElement('div');
-      const note=document.createElement('p');
+      const facts=document.createElement('dl');
       block.className='visit-access';
-      heading.textContent=bilingual(['Billets et accès','التذاكر والدخول']);
       badges.className='row';
+      facts.className='visit-facts';
       for (const field of ['ticket','booking']) {
         const status=access[field];
         const badge=document.createElement('span');
         badge.className=status==='closed'?'access-chip is-closed':
           status==='no'?'access-chip':'access-chip is-action';
-        badge.textContent=bilingual(accessLabels[field][status]);
+        const label=field==='ticket'&&conditions.fare?conditions.fare:accessLabels[field][status];
+        badge.textContent=bilingual(label);
         badges.append(badge);
       }
+      const quietBasis={suggestion:['Piste indicative','اقتراح إرشادي'],published:['Repère officiel général','مؤشر رسمي عام'],
+        availability:['Selon les places disponibles','بحسب الأماكن المتاحة'],unknown:null};
+      const basis=quietBasis[conditions.quietKind??'suggestion'];
+      for (const [label,value,qualifier] of [
+        [['Horaires','الأوقات'],conditions.hours],
+        [['Affluence','الازدحام'],conditions.quiet,basis],
+        [['Public','الزوار'],conditions.audience]
+      ]) {
+        const row=document.createElement('div');
+        const term=document.createElement('dt');
+        const description=document.createElement('dd');
+        term.textContent=bilingual(label);
+        description.textContent=bilingual(value);
+        if(qualifier){
+          const caption=document.createElement('small');
+          caption.textContent=bilingual(qualifier);
+          description.append(caption);
+        }
+        row.append(term,description);
+        facts.append(row);
+      }
+      block.append(badges,facts);
+      if(compact)return block;
+
+      const actions=document.createElement('div');
+      actions.className='row visit-booking-actions';
+      const bookingLink=conditions.action!==false&&['required','recommended','rawdah','umrah','registration'].includes(access.booking)
+        ?access.links[0]:null;
+      if(bookingLink)actions.append(visitLink(...bookingLink,true));
+      if(conditions.guide){
+        const anchor=document.createElement('a');
+        anchor.className='btn';
+        anchor.href='#infos-haramain/'+conditions.guide;
+        anchor.textContent=bilingual(['Accès et services sur place','المداخل والخدمات الميدانية']);
+        actions.append(anchor);
+      }
+      if(actions.children.length)block.append(actions);
+
+      const details=document.createElement('details');
+      const summary=document.createElement('summary');
+      const note=document.createElement('p');
+      const provenance=document.createElement('p');
+      const links=document.createElement('div');
+      details.className='visit-access-more';
+      summary.textContent=bilingual(['Conditions et sources','الشروط والمصادر']);
       note.textContent=bilingual(access.note);
-      const date=document.createElement('p');
-      date.className='review-meta';
-      date.textContent=bilingual(['Billets et conditions · relevé du ','التذاكر وشروط الدخول · مراجعة '])+
-        bilingual(access.checked??['29 novembre 2026','29 نوفمبر 2026']);
-      block.append(heading,badges,note,date);
-      const hours=tripHours[id];
-      if (hours) {
-        const schedule=document.createElement('p');
-        const checked=document.createElement('p');
-        schedule.textContent=bilingual(hours[0]);
-        checked.className='review-meta';
-        checked.append(bilingual(['Horaires vérifiés le 29 novembre 2026. ','مراجعة الأوقات في 29 نوفمبر 2026. ']),
-          visitLink(['Horaires officiels','الأوقات الرسمية'],hours[1]));
-        block.append(schedule,checked);
+      provenance.className='review-meta';
+      provenance.textContent=bilingual(visitClockLocal)+(access.checked?' '+
+        bilingual(['Conditions relevées le ','مراجعة الشروط في '])+bilingual(access.checked)+'.':'');
+      links.className='row visit-access-links';
+      const sources=new Map();
+      const localLinks=conditions.prayerTimes?[[['Horaires de prière dans Rafik','مواقيت الصلاة في رفيق'],'#horaires']]:[];
+      for(const [label,url] of [...(conditions.sources??[]),...localLinks,...access.links,...travelPlaces[id].sources]){
+        if(url!==bookingLink?.[1]&&!sources.has(url))sources.set(url,label);
       }
-      if (access.links.length) {
-        const links=document.createElement('div');
-        links.className='row visit-access-links';
-        links.append(...access.links.map(link=>visitLink(...link)));
-        block.append(links);
-      }
+      for(const [url,label] of sources)links.append(visitLink(label,url));
+      details.append(summary,note,links,provenance);
+      block.append(details);
       return block;
     }
 
@@ -1589,9 +1663,10 @@
       article.className='visit-site';
       actions.className='row visit-actions';
       body.textContent=bilingual(site.story);
-      summary.textContent=bilingual(['Sur place','عند الزيارة']);
+      details.className='visit-more';
+      summary.textContent=bilingual(['Découvrir le lieu et les avis','اكتشفوا المعلم وآراء الزوار']);
       visit.textContent=bilingual(site.visit);
-      details.append(summary,visit);
+      details.append(summary,body,visit);
       actions.append(visitMapLocation(id,true));
       const nearby=nearbyAddressButton(id);
       if (nearby) actions.append(nearby);
@@ -1608,20 +1683,15 @@
       }
       article.append(visitAccessCard(id));
       const arrival=arrivalCard(id);
-      if (arrival) article.append(arrival);
+      if (arrival) details.append(arrival);
       const placePrayer=placeDuaCard(id,embedded);
-      if (placePrayer) article.append(placePrayer);
+      if (placePrayer) details.append(placePrayer);
       const salatNote=salatPlaceCard(id);
-      if (salatNote) article.append(salatNote);
-      article.append(reviewCard(id));
-      article.append(visitReviews(id));
-      if (visitsOnSite[id]) article.append(visitOnSite(id));
-      if (travelPhotos[id]) article.append(travelPhoto(travelPhotos[id]));
-      article.append(body,details,actions,tripUI.entryActions(id));
-      const links=document.createElement('div');
-      links.className='row visit-sources';
-      for (const [label,url] of site.sources) links.append(visitLink(label,url));
-      article.append(links);
+      if (salatNote) details.append(salatNote);
+      details.append(reviewCard(id),visitReviews(id));
+      if (visitsOnSite[id]) details.append(visitOnSite(id));
+      if (travelPhotos[id]) details.append(travelPhoto(travelPhotos[id]));
+      article.append(actions,tripUI.entryActions(id),details);
       return article;
     }
 
@@ -1659,7 +1729,7 @@
         item.append(button);
         return item;
       }));
-      const ids=new Set([...(city.places??[]),...route.stops]);
+      const ids=new Set([...route.stops,...(city.places??[])]);
       byId('visit-sites').replaceChildren(...Array.from(ids,id=>visitPlace(id)));
     }
 
@@ -1730,7 +1800,6 @@
       });
       renderPlaceDuaPicker();
       byId('all-duas').replaceChildren(...Object.keys(duas).map(id=>duaCard(id)));
-      byId('haram-crowd').href='https://alharamain.gov.sa/public/?module=mataf_say_'+(ar?'ar':'en');
       byId('douas-audio-title').textContent=bilingual(['Douas audio','الأدعية الصوتية']);
       byId('douas-audio-list').replaceChildren(...Object.keys(duaAudio).map(id=>duaCard(id)));
       renderVisits();

@@ -9,8 +9,7 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
   const language=page.locator('#language-toggle');
   const dialog=page.locator('#install-dialog');
   const crowd=page.locator('#haram-crowd');
-  await expect(crowd).toHaveAttribute('href','https://alharamain.gov.sa/public/?module=mataf_say_en');
-  await expect(crowd).toHaveAttribute('target','_blank');
+  await expect(crowd).toHaveAttribute('href','#infos-haramain/affluence');
   for(const [alertLabel,installLabel,crowdLabel] of [
     ['Alerte','Installer','Affluence au Haram'],
     ['تنبيه','تثبيت','الازدحام في المسجد الحرام']
@@ -18,8 +17,7 @@ test('le guide tient sur un petit écran, explique l’installation et reste acc
     await expect(alert).toHaveText(alertLabel);
     await expect(crowd).toBeVisible();
     await expect(crowd).toContainText(crowdLabel);
-    const officialLocale=alertLabel==='Alerte'?'en':'ar';
-    await expect(crowd).toHaveAttribute('href','https://alharamain.gov.sa/public/?module=mataf_say_'+officialLocale);
+    await expect(crowd).toHaveAttribute('href','#infos-haramain/affluence');
     await expect(page.locator('#install')).toHaveText(installLabel);
     await page.locator('#install').click();
     await expect(dialog).toBeVisible();

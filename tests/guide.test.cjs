@@ -96,7 +96,7 @@ test('le catalogue, les liens directs, la recherche et les favoris bilingues',()
   const {ids,run,document,location,storage}=guide('#lieu/hiraCave');
   assert.equal(ids['explore-panel'].hidden,false);
   assert.equal(ids['trip-entry-detail'].children[0].id,'selected-hiraCave');
-  assert.equal(run('tripDirectory.length'),67);
+  assert.equal(run('tripDirectory.length'),run('Object.keys(travelPlaces).length+goodAddresses.length'));
   assert.equal(run('searchTripDirectory("Fermnt")[0]?.id'),'fairmont');
   assert.equal(run('searchTripDirectory("غَار حِرَاء")[0]?.id'),'hiraCave');
   run('tripUI.entryActions("hiraCave").children[0].click()');
@@ -130,6 +130,27 @@ test('Djeddah clôt le circuit et les trajets Google Maps sont compatibles sur m
   assert.equal(location.hash,'#aujourdhui');
 });
 
+test('chaque lieu de visite a des horaires, un repère d’affluence et des conditions d’accès bilingues',()=>{
+  const {ids,run}=guide('#lieu/rawdah');
+  assert.ok(run(`Object.keys(travelPlaces).every(id=>{
+    const condition=visitConditions[id];
+    const access=visitAccess[id];
+    return condition&&accessLabels.ticket[access?.ticket]&&accessLabels.booking[access?.booking]&&
+      ['hours','quiet','audience'].every(field=>condition[field]?.length===2&&condition[field].every(Boolean));
+  })`));
+  assert.ok(run('Object.keys(visitConditions).every(id=>Object.hasOwn(travelPlaces,id))'));
+  assert.equal(run('visitAccess.rawdah.ticket'),'freePass');
+  assert.equal(run('visitConditions.haram.quietKind'),'published');
+  assert.equal(run('visitConditions.sira.quietKind'),undefined);
+  assert.equal(run('visitAccess.teamlab.ticket'),'closed');
+  const card=ids['trip-entry-detail'].children[0];
+  const access=card.children.find(el=>el.className==='visit-access');
+  assert.deepEqual(access.children.find(el=>el.className==='visit-facts').children.map(row=>row.children[0].textContent),
+    ['Horaires','Affluence','Public']);
+  assert.ok(access.children.find(el=>el.className==='row visit-booking-actions').children.some(el=>el.href==='https://www.nusuk.sa/rawdah/'));
+  assert.ok(ids['haramain-mecque-facts'].children.some(el=>el.children.some(part=>part.textContent.includes('Al-Mizan'))));
+});
+
 test('les compteurs précédents sont conservés, la fin incomplète est confirmée, et le GPS est arrêté',()=>{
   const {ids,run,cleared,confirmed}=guide('#omra');
   assert.equal(run('state.tawaf'),3);
@@ -156,7 +177,7 @@ test('les récitations des lieux pointent vers des sources et distinguent les mo
   assert.equal(run('placeDuaIndex.marwa.items.join()'),'dhikr');
   assert.equal(run('placeDuaCard("aquarium")'),null);
   const detail=ids['trip-entry-detail'].children[0].children;
-  const panel=detail.find(el=>el.className==='place-prayers');
+  const panel=detail.find(el=>el.className==='visit-more').children.find(el=>el.className==='place-prayers');
   const card=panel.children.find(el=>el.className==='dua');
   assert.ok(card.children.some(el=>el.className==='arabic'&&el.textContent.startsWith('اقْرَأْ')));
   assert.ok(card.children.some(el=>el.href==='https://quran.com/96:1-5'));

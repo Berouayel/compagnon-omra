@@ -22,6 +22,27 @@ const travelPlaces = {
     visit:['Prévoyez un temps pour prier et découvrir les cours. Réservez les créneaux de la Rawda dans Nusuk, qui organise les visites des hommes et des femmes. Si vous venez en voiture, choisissez un stationnement autorisé à proximité et rejoignez les entrées à pied.','خصّصوا وقتًا للصلاة والتجوّل في الساحات. احجزوا موعد الروضة عبر نسك، الذي ينظّم الزيارات للرجال والنساء. عند القدوم بالسيارة اختاروا موقفًا مسموحًا قرب المسجد وأكملوا سيرًا على الأقدام.'],
     sources:[[['Histoire de la construction','تاريخ بناء المسجد النبوي'],'https://saudipedia.com/en/architecture-of-prophet%22s-mosque-exhibition'],[['Réservation de la Rawda sur Nusuk','حجز الروضة عبر نسك'],'https://www.nusuk.sa/service-details/152']]
   },
+  rawdah:{
+    name:['Rawdah · Mosquée du Prophète','الروضة الشريفة · المسجد النبوي'],
+    map:'Al Rawdah Al Sharifah, Al Masjid an Nabawi, Madinah',
+    story:['La Rawdah est l’espace de prière entre la demeure du Prophète ﷺ et son minbar. L’accès pour la prière est organisé sur créneau.','تقع الروضة الشريفة بين بيت النبي ﷺ ومنبره، ويُنظّم الدخول للصلاة فيها بمواعيد.'],
+    visit:['Rejoignez le point de rassemblement indiqué dans Nusuk avec le permis prêt à être présenté.','توجّهوا إلى نقطة التجمع المحددة في نسك، وجهّزوا التصريح لعرضه.'],
+    sources:[[['La Rawdah · Alharamain','الروضة الشريفة · هيئة الحرمين'],'https://alharamain.gov.sa/public/?page=rawdah-en']]
+  },
+  nabawiArchitecture:{
+    name:['Architecture de la mosquée du Prophète','معرض عمارة المسجد النبوي'],
+    map:"Prophet's Mosque Building Exhibition, Madinah",
+    story:['Des maquettes et des films retracent l’évolution des portes, des dômes et des extensions de la mosquée du Prophète.','تُبرز النماذج والأفلام تطوّر أبواب المسجد النبوي وقبابه وتوسعاته.'],
+    visit:['Cherchez l’exposition sur le côté sud de la mosquée. Les guichets se trouvent devant l’entrée.','يُقام المعرض جنوب المسجد النبوي. شباك التذاكر أمام المدخل.'],
+    sources:[[['Exposition officielle','المعرض الرسمي'],'https://alharamain.gov.sa/public/?page=nabawi-exhibition-en']]
+  },
+  nabawiLibrary:{
+    name:['Bibliothèque de la mosquée du Prophète','مكتبة المسجد النبوي'],
+    map:"Prophet's Mosque Library, Al Masjid an Nabawi, Madinah",
+    story:['La bibliothèque de la mosquée du Prophète conserve et met à disposition des ouvrages et documents de référence.','تحتفظ مكتبة المسجد النبوي بكتب ومراجع وتتيحها للمطالعة.'],
+    visit:['Confirmez auprès d’un agent l’accès correspondant à votre espace de lecture.','أكّدوا لدى أحد الموظفين المدخل المناسب لقسم المطالعة.'],
+    sources:[[['Bibliothèque · Alharamain','المكتبة · هيئة الحرمين'],'https://alharamain.gov.sa/public/?page=nabawi-library-en']]
+  },
   sira:{
     name:['Musée international de la Sîra','المتحف الدولي للسيرة النبوية'],
     map:'International Exhibition and Museum of the Prophet Biography and Islamic Civilization, Madinah',
@@ -121,6 +142,20 @@ const travelPlaces = {
     visit:['Depuis le Fairmont, rejoignez l’esplanade à pied. Fixez un lieu de rendez-vous avec votre groupe et suivez les entrées ouvertes. Le guide de l’application explique les rites et permet de compter les passages.','توجّهوا سيرًا من فيرمونت إلى الساحات. حدّدوا مكانًا للّقاء واتّبعوا الأبواب المفتوحة. يشرح قسم مسار العمرة خطوات المناسك ويتيح تسجيل الأشواط.'],
     sources:[[['Guide saoudien de la Omra','الدليل السعودي للعمرة'],'https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/UMRAH-VISIT-GUIDE/French/FR-umrah-visit-Guide.pdf']],
     guide:true
+  },
+  haramLibrary:{
+    name:['Bibliothèque intérieure du Haram','مكتبة المسجد الحرام الداخلية'],
+    map:'Grand Mosque Library, King Fahd Expansion, Masjid al-Haram, Makkah',
+    story:['La bibliothèque de la Mosquée sacrée propose des ouvrages de consultation et des fonds patrimoniaux.','تتيح مكتبة المسجد الحرام كتبًا للمطالعة وتضمّ مجموعات تراثية.'],
+    visit:['La FAQ indique le deuxième étage de l’extension du roi Fahd. Demandez l’accès et le créneau correspondant à votre visite.','تذكر الأسئلة الشائعة الطابق الثاني من توسعة الملك فهد. اسألوا عن المدخل والوقت المناسب للزيارة.'],
+    sources:[[['Bibliothèque · Alharamain','المكتبة · هيئة الحرمين'],'https://alharamain.gov.sa/public/?page=haram-library-en']]
+  },
+  kiswah:{
+    name:['Atelier de la Kiswah de la Kaaba','مجمع الملك عبد العزيز لكسوة الكعبة'],
+    map:'King Abdulaziz Complex for Holy Kaaba Kiswah, Makkah',
+    story:['Le complexe du roi Abdelaziz présente les étapes de fabrication et de broderie de l’étoffe de la Kaaba.','يعرض مجمع الملك عبد العزيز مراحل صناعة كسوة الكعبة وتطريزها.'],
+    visit:['Attendez la validation du permis de visite avant de partir et gardez la liste des accompagnants enregistrés.','انتظروا تأكيد تصريح الزيارة قبل الانطلاق واحتفظوا بأسماء المرافقين المسجّلين.'],
+    sources:[[['Visite du complexe · Alharamain','زيارة المجمع · هيئة الحرمين'],'https://alharamain.gov.sa/public/?module=service_ar&url_title=kiswah-complex']]
   },
   kingGate:{
     name:['Porte King Abdulaziz','باب الملك عبد العزيز'],
@@ -453,16 +488,16 @@ const globalJourney = [
 const travelSections = [
   {id:'medina',name:['Médine','المدينة المنورة'],
     intro:['Combinez le centre spirituel avec une boucle en voiture vers Quba, Al-Qiblatayn, les Sept Mosquées et Uhud.','اجمعوا بين معالم وسط المدينة وجولة بالسيارة إلى قباء والقبلتين والمساجد السبعة وأُحد.'],
-    routes:['medinaHistory','medinaAirport','medinaCenter','medinaMosqueWalk','medinaQubaFriday','medinaUhud','medinaBadr'],places:['millenniumTaiba','nabawi','sira','ghamama','ijabah','quba','jumua','qiblatayn','trench','baniHaram','uhud','miqat','badrMosque','badrMartyrs']},
+    routes:['medinaHistory','medinaAirport','medinaCenter','medinaMosqueWalk','medinaQubaFriday','medinaUhud','medinaBadr'],places:['millenniumTaiba','nabawi','rawdah','sira','nabawiArchitecture','nabawiLibrary','ghamama','ijabah','quba','jumua','qiblatayn','trench','baniHaram','uhud','miqat','badrMosque','badrMartyrs']},
   {id:'makkah',name:['La Mecque','مكة المكرمة'],
     intro:['Pour les sorties après la Omra, choisissez la Révélation et l’Hégire, ou une boucle pour comprendre les lieux du Hajj.','بعد العمرة، اختاروا جولة للتعرّف إلى الوحي والهجرة أو جولة لفهم المشاعر المقدسة.'],
-    routes:['makkahHistory','makkahHajj','globalHolySitesThawr'],places:['fairmont','haram','hira','quranMuseum','hiraCave','thawr','thawrCave','mina','bayah','arafat','muzdalifah','hudaybiyyah']},
+    routes:['makkahHistory','makkahHajj','globalHolySitesThawr'],places:['fairmont','haram','kingGate','safa','marwa','haramLibrary','kiswah','hira','quranMuseum','hiraCave','thawr','thawrCave','mina','bayah','arafat','muzdalifah','hudaybiyyah']},
   {id:'jeddah',name:['Djeddah','جدة'],
     intro:['Parcourez le vieux Djeddah à pied et utilisez la voiture pour relier le musée, la corniche, l’aquarium et la mosquée Al-Rahma.','تجوّلوا في جدة التاريخية سيرًا، واستخدموا السيارة للتنقل بين المتحف والكورنيش والأكواريوم ومسجد الرحمة.'],
     routes:['jeddahOld','jeddahCoast','jeddahArts'],places:['babMakkah','shafii','nassif','teamlab','tayebat','islamicArts','aquarium','corniche','rahma']},
   {id:'road',name:['Entre les villes','بين المدن'],
     intro:['Choisissez le trajet direct, le détour historique par Badr ou une variante par la mer Rouge. Google Maps calcule la route et le temps selon les conditions du jour.','اختاروا الطريق المباشر أو المسار التاريخي عبر بدر أو المسار الساحلي على البحر الأحمر. تحسب خرائط Google الطريق والمدة وفق ظروف يوم السفر.'],
-    routes:['medinaMakkah','medinaBadrMakkah','jeddahMedina','jeddahRabighMedina','jeddahYanbuMedina','jeddahBadrMedina','makkahJeddah']}
+    routes:['medinaMakkah','medinaBadrMakkah','jeddahMedina','jeddahRabighMedina','jeddahYanbuMedina','jeddahBadrMedina','makkahJeddah'],places:['baylasun','rabigh','yanbu','jeddahAirport']}
 ];
 
 travelPlaces.jeddahAirport = {

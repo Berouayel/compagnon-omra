@@ -33,6 +33,39 @@ test('les plans des deux hôtels et le sac personnel restent disponibles hors co
   await expect(page.locator('#ritual-mode')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('#ritual-meet')).toBeVisible();
 });
+
+test('les conditions des visites et les repères Alharamain sont lisibles sur mobile et hors connexion',async({page,context})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto(site+'#lieu/sira');
+  const card=page.locator('#trip-entry-detail');
+  const facts=card.locator('.visit-facts');
+  await expect(facts).toBeVisible();
+  await expect(facts.locator('dt')).toHaveText(['Horaires','Affluence','Public']);
+  await expect(facts).toContainText('8 h–22 h 30');
+  await expect(facts).toContainText('Piste indicative');
+  await expect(card).toContainText('40 ou 70 SAR');
+  await expect(card.getByRole('link',{name:'Réserver le musée de Médine'})).toHaveAttribute('href','https://tickets.ethaf.sa/');
+  const details=card.locator('.visit-access-more');
+  await expect(details).toHaveJSProperty('open',false);
+  await details.locator('summary').click();
+  await expect(details.getByRole('link',{name:'Horaires, langues et tarifs du musée'})).toBeVisible();
+  await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:25000});
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.goto(site+'#infos-haramain/mecque');
+  await page.reload();
+  await expect(page.locator('#haramain-mecque')).toHaveJSProperty('open',true);
+  await expect(page.locator('#haramain-mecque-facts')).toContainText('Al-Mizan');
+  await page.goto(site+'#infos-haramain/medine');
+  await page.locator('#haramain-medine').getByRole('link',{name:'Fiche Rawdah'}).click();
+  await expect(page).toHaveURL(/#lieu\/rawdah$/);
+  await expect(facts).toContainText('Nusuk');
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(facts.locator('dt')).toHaveText(['الأوقات','الازدحام','الزوار']);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('deux téléphones partagent un rendez-vous et confirment leur arrivée',async({browser,baseURL})=>{
   test.setTimeout(95000);
   const contexts=await Promise.all([browser.newContext({baseURL}),browser.newContext({baseURL})]);
