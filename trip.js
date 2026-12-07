@@ -9,8 +9,8 @@ const hiraHoursSource = 'https://hiradistrict.com/en/#opening-hours';
 visitAccess.millenniumTaiba = accessEntry('no','check',
   'Pour l’enregistrement, ayez la confirmation de l’hôtel à portée de main. Demandez à la réception où déposer les bagages et stationner.',
   'جهّزوا تأكيد الحجز عند تسجيل الوصول. اسألوا الاستقبال عن نقطة إنزال الأمتعة ومكان الوقوف.');
-visitAccess.millenniumTaiba.checked=['3 décembre 2026','3 ديسمبر 2026'];
-tripadvisorByPlace.millenniumTaiba=['https://www.tripadvisor.com/Hotel_Review-g298551-d1804805-Reviews-Millennium_Taiba_Hotel-Medina_Al_Madinah_Province.html'];
+visitAccess.millenniumTaiba.checked=['7 décembre 2026','7 ديسمبر 2026'];
+tripadvisorByPlace.millenniumTaiba=['https://www.tripadvisor.com/Hotel_Review-g298551-d1160365-Reviews-Grand_Millennium_Al_Haram_Hotel-Medina_Al_Madinah_Province.html'];
 
 visitAccess.jeddahAirport = accessEntry('no','check',
   'Vérifiez le terminal de votre vol et les consignes de restitution de la voiture. Le repère sur la carte situe l’aéroport.',
@@ -20,17 +20,17 @@ visitAccess.jeddahAirport = accessEntry('no','check',
 const arrivalGuides = {
   airport:{
     arrival:['Après les bagages, retrouvez votre chauffeur dans le hall des arrivées.','بعد استلام الأمتعة التقوا بالسائق في صالة الوصول.'],
-    walk:['Le transfert vous mène au Millennium Taiba Hotel.','يوصلكم هذا المسار إلى فندق ميلينيوم طيبة.'],
+    walk:['Le transfert vous mène au Grand Millennium Al Haram.','يوصلكم هذا المسار إلى فندق جراند ميلينيوم الحرم.'],
     route:'medinaAirport'
   },
   millenniumTaiba:{
-    arrival:['Depuis l’aéroport, indiquez au chauffeur Millennium Taiba Hotel sur Omar Ibn Al Khattab Road (Al-Anbariah).','من المطار اذكروا للسائق فندق ميلينيوم طيبة في شارع عمر بن الخطاب (العنبرية).'],
+    arrival:['Depuis l’aéroport, indiquez au chauffeur Grand Millennium Al Haram, bâtiment 109, rue Abi Ubaydah bin Al-Jarrah.','من المطار اذكروا للسائق فندق جراند ميلينيوم الحرم، المبنى 109 في شارع أبي عبيدة بن الجراح.'],
     walk:['Utilisez la boucle du centre pour Al-Ghamamah et le musée de la Sîra. Pour aller directement à la mosquée du Prophète, ouvrez le trajet à pied.','استخدموا جولة الوسط لساحة الغمامة ومتحف السيرة. وللذهاب مباشرة إلى المسجد النبوي افتحوا مسار المشي.'],
     route:'medinaMosqueWalk',
-    source:[['Site officiel de l’hôtel','الموقع الرسمي للفندق'],millenniumTaibaSource]
+    source:[['Site officiel de l’hôtel','الموقع الرسمي للفندق'],grandMillenniumSource]
   },
   nabawi:{
-    arrival:['Depuis le Millennium Taiba Hotel, rejoignez l’esplanade à pied.','من فندق ميلينيوم طيبة توجّهوا سيرًا إلى ساحات المسجد.'],
+    arrival:['Depuis le Grand Millennium Al Haram, rejoignez l’esplanade à pied.','من فندق جراند ميلينيوم الحرم توجّهوا سيرًا إلى ساحات المسجد.'],
     walk:['Rejoignez l’esplanade. Pour la Rawda, suivez le point de rassemblement de votre créneau Nusuk.','توجّهوا إلى الساحة. وللروضة اتبعوا نقطة التجمع المبيّنة في موعد نسك.'],
     map:['Carte officielle de la mosquée du Prophète','الخريطة الرسمية للمسجد النبوي']
   },
@@ -93,7 +93,7 @@ const verifiedBranches = {
 };
 
 const tripDays = [
-  {title:['Arrivée à Médine · Millennium Taiba Hotel','الوصول إلى المدينة · فندق ميلينيوم طيبة'],stops:['airport','millenniumTaiba','ghamama','sira','nabawi'],routes:['medinaAirport','medinaMosqueWalk','medinaCenter'],
+  {title:['Arrivée à Médine · Grand Millennium Al Haram','الوصول إلى المدينة · فندق جراند ميلينيوم الحرم'],stops:['airport','millenniumTaiba','ghamama','sira','nabawi'],routes:['medinaAirport','medinaMosqueWalk','medinaCenter'],
     budget:['Gardez une plage libre à l’arrivée et adaptez le centre au créneau Rawda.','اتركوا وقتًا مرنًا بعد الوصول ونظّموا جولة الوسط حسب موعد الروضة.']},
   {title:['Quba et Uhud','قباء وأحد'],stops:['quba','jumua','qiblatayn','trench','baniHaram','uhud'],routes:['medinaQubaFriday','medinaUhud'],
     budget:['Une demi-journée de visites, avec une pause entre les secteurs ouest et Uhud.','خصّصوا نصف يوم للزيارات مع استراحة بين القطاع الغربي وأحد.']},
@@ -127,7 +127,7 @@ const tripAliases = {
   kingGate:'bab bab al malik porte numero 1 king abdul aziz',
   haram:'kaaba kaba tawaf مكة الحرم الكعبه',
   fairmont:'fermont clock tower hotel horloge الساعه',
-  millenniumTaiba:'millenium taibah hôtel medine hébergement مِلِينيوم طيبة فندق عمر الخطاب العنبرية',
+  millenniumTaiba:'grand millenium al haram hotel medine dar al eiman al haram hébergement جراند ميلينيوم الحرم دار الإيمان الحرم أبي عبيدة بن الجراح',
   jeddahAirport:'jeddah airport aeroport djeddah jed terminal car rental retour',
   'jed-redsea':'red sea centre commercial mall مول البحر الأحمر',
   'med-dates':'ajwa dattes marché تمور عجوه',

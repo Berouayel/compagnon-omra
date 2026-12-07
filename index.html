@@ -462,12 +462,35 @@
           <a class="btn" href="#hotel" data-fr="Plans hors ligne" data-ar="خرائط دون اتصال">Plans hors ligne</a>
           <button type="button" class="btn alarm-trigger" id="alarm-shortcut" data-fr="SOS Famille" data-ar="تنبيه العائلة">SOS Famille</button>
         </div>
+        <details class="day-box" id="travel-booking" open>
+          <summary><strong data-fr="Vols et hôtels" data-ar="الرحلات الجوية والفنادق">Vols et hôtels</strong></summary>
+          <p data-fr="Horaires locaux indiqués sur le billet Royal Air Maroc." data-ar="المواعيد بالتوقيت المحلي حسب تذكرة الخطوط الملكية المغربية.">Horaires locaux indiqués sur le billet Royal Air Maroc.</p>
+          <ol class="trip-stop-list">
+            <li>
+              <strong data-fr="Lundi 28 décembre 2026 · Vol direct AT 248" data-ar="الاثنين 28 ديسمبر 2026 · رحلة مباشرة AT 248">Lundi 28 décembre 2026 · Vol direct AT 248</strong><br>
+              <span data-fr="Casablanca (CMN), terminal 1 · 01 h 35 → Médine (MED) · 10 h 30" data-ar="الدار البيضاء (CMN)، المبنى 1، الساعة 01:35 ← المدينة المنورة (MED)، الساعة 10:30">Casablanca (CMN), terminal 1 · 01 h 35 → Médine (MED) · 10 h 30</span><br>
+              <span data-fr="Fin de l’enregistrement à 00 h 35. Trajet vers l’aéroport le dimanche soir 27 décembre." data-ar="ينتهي تسجيل السفر الساعة 00:35. التوجه إلى المطار مساء الأحد 27 ديسمبر.">Fin de l’enregistrement à 00 h 35. Trajet vers l’aéroport le dimanche soir 27 décembre.</span><br>
+              <a href="#lieu/millenniumTaiba" data-fr="Grand Millennium Al Haram · Médine" data-ar="جراند ميلينيوم الحرم · المدينة المنورة">Grand Millennium Al Haram · Médine</a>
+            </li>
+            <li>
+              <strong data-fr="Transfert Médine → La Mecque" data-ar="الانتقال من المدينة المنورة إلى مكة">Transfert Médine → La Mecque</strong><br>
+              <span data-fr="Date à confirmer." data-ar="التاريخ سيُؤكّد لاحقًا.">Date à confirmer.</span>
+              <a href="#lieu/fairmont" data-fr="Makkah Clock Royal Tower, A Fairmont Hotel" data-ar="فيرمونت برج ساعة مكة الملكي">Makkah Clock Royal Tower, A Fairmont Hotel</a>
+            </li>
+            <li>
+              <strong data-fr="Jeudi 7 janvier 2027 · Vol direct AT 253" data-ar="الخميس 7 يناير 2027 · رحلة مباشرة AT 253">Jeudi 7 janvier 2027 · Vol direct AT 253</strong><br>
+              <span data-fr="Djeddah (JED), terminal 1 · 15 h 00 → Casablanca (CMN), terminal 2 · 19 h 10" data-ar="جدة (JED)، المبنى 1، الساعة 15:00 ← الدار البيضاء (CMN)، المبنى 2، الساعة 19:10">Djeddah (JED), terminal 1 · 15 h 00 → Casablanca (CMN), terminal 2 · 19 h 10</span><br>
+              <span data-fr="Fin de l’enregistrement à 14 h 00." data-ar="ينتهي تسجيل السفر الساعة 14:00.">Fin de l’enregistrement à 14 h 00.</span>
+            </li>
+          </ol>
+          <p data-fr="Franchise indiquée sur le billet · 1 pièce par vol." data-ar="الأمتعة المسموح بها حسب التذكرة · قطعة واحدة لكل رحلة.">Franchise indiquée sur le billet · 1 pièce par vol.</p>
+        </details>
         <details class="day-box" id="qibla">
           <summary><strong data-fr="Direction de la qibla" data-ar="اتجاه القبلة">Direction de la qibla</strong></summary>
           <label class="trip-field">
             <span data-fr="Lieu de départ" data-ar="الموقع المرجعي">Lieu de départ</span>
             <select id="qibla-place">
-              <option value="med" data-fr="Médine · Millennium Taiba" data-ar="المدينة · ميلينيوم طيبة">Médine · Millennium Taiba</option>
+              <option value="med" data-fr="Médine · Grand Millennium Al Haram" data-ar="المدينة · جراند ميلينيوم الحرم">Médine · Grand Millennium Al Haram</option>
               <option value="mek" data-fr="La Mecque · Fairmont" data-ar="مكة · فيرمونت">La Mecque · Fairmont</option>
               <option value="jeddah" data-fr="Djeddah · Al-Balad" data-ar="جدة · البلد">Djeddah · Al-Balad</option>
               <option value="casa" data-fr="Casablanca · Centre-ville" data-ar="الدار البيضاء · وسط المدينة">Casablanca · Centre-ville</option>
@@ -548,7 +571,7 @@
 <button type="button" id="outing-save" class="btn" data-fr="Partager avec le groupe" data-ar="مشاركة مع المجموعة">Partager avec le groupe</button></details></section>
 <section id="hotel-panel" class="day-box" tabindex="-1" hidden>
 <h3  data-fr="Retour à mon hôtel" data-ar="العودة إلى فندقي">Retour à mon hôtel</h3>
-<label class="trip-field"><span  data-fr="Hôtel du séjour" data-ar="فندق الإقامة">Hôtel du séjour</span><select id="hotel-choice"><option value="millenniumTaiba">Millennium Taiba · المدينة</option><option value="fairmont">Fairmont · مكة</option></select></label>
+<label class="trip-field"><span  data-fr="Hôtel du séjour" data-ar="فندق الإقامة">Hôtel du séjour</span><select id="hotel-choice"><option value="millenniumTaiba" data-fr="Médine · Grand Millennium Al Haram" data-ar="المدينة · جراند ميلينيوم الحرم">Médine · Grand Millennium Al Haram</option><option value="fairmont" data-fr="La Mecque · Fairmont" data-ar="مكة · فيرمونت">La Mecque · Fairmont</option></select></label>
 <div id="hotel-info"></div>
 <div id="hotel-streets" class="local-map" aria-label="Plan / خريطة"></div>
 <div id="hotel-points" class="hotel-points" aria-label="Repères / معالم"></div>
@@ -815,31 +838,31 @@
   </main>
   <script src="./content.js?v=43"></script>
   <script src="./rite-tracking.js?v=40"></script>
-  <script src="./travel.js?v=17"></script>
+  <script src="./travel.js?v=18"></script>
   <script src="./visits-access.js?v=11"></script>
   <script src="./bons-plans.js?v=13"></script>
-  <script src="./reviews.js?v=17"></script>
+  <script src="./reviews.js?v=18"></script>
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
-  <script src="./road-traces.js?v=17"></script>
+  <script src="./road-traces.js?v=18"></script>
   <script src="./vendor/adhan.js?v=3.0.0"></script>
   <script src="./prayer-guide.js?v=23"></script>
   <script src="./salat.js?v=24"></script>
-  <script src="./circuit.js?v=23"></script>
+  <script src="./circuit.js?v=24"></script>
   <script src="./place-duas.js?v=16"></script>
-  <script src="./trip.js?v=17"></script>
+  <script src="./trip.js?v=18"></script>
   <script src="./trip-ui.js?v=17"></script>
   <script src="./vendor/qrcode.js?v=27"></script>
-  <script src="./hotel-streets.js?v=27"></script>
+  <script src="./hotel-streets.js?v=28"></script>
   <script src="./haram-map.js?v=40"></script>
-  <script src="./stay.js?v=35"></script>
+  <script src="./stay.js?v=36"></script>
   <script src="./dua-audio.js?v=34"></script>
   <script src="./alarm.js?v=35"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
-  <script src="./today-hub.js?v=31"></script>
+  <script src="./today-hub.js?v=32"></script>
   <script src="./haramain.js?v=43"></script>
-  <script src="./story-routes.js?v=20"></script>
+  <script src="./story-routes.js?v=21"></script>
   <script src="./offline.js?v=43"></script>
   <script src="./weather.js?v=18"></script>
   <script>

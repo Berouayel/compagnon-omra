@@ -26,6 +26,8 @@ const hotelPoints={
     [['Ablutions hommes · sous-sol','وضوء الرجال · تحت الأرض'],[21.42049,39.82557],'#684675']
   ],
   millenniumTaiba:[
+    [['Othman Ibn Affan · portes 24 à 26','عثمان بن عفان · الأبواب 24 إلى 26'],[24.46994,39.6123761],'#1c6a51'],
+    [['Abou Dhar Al-Ghifari · portes 31 et 32','أبو ذر الغفاري · البابان 31 و32'],[24.4688724,39.6132054],'#1c6a51'],
     [['Bab As-Salam · porte 1','باب السلام · 1'],[24.46744,39.61066],'#1c6a51'],
     [['Bab Al-Hijra · porte 4','باب الهجرة · 4'],[24.46786,39.61056],'#1c6a51'],
     [['Toilettes et ablutions · bloc 211','دورات المياه والوضوء · 211'],[24.467261,39.608709],'#684675'],
@@ -77,13 +79,16 @@ function initStay(ui,session,api){
   el('bag-phase').onchange=()=>{bag=Number(el('bag-phase').value);save('omra-bag-phase',bag);drawBag();};
   function hotel(){
     const id=el('hotel-choice').value||'millenniumTaiba', med=id==='millenniumTaiba', point=circuitPositions[id], target=med?'nabawi':'haram';
-    const box=el('hotel-info'),driver=node('p',med?'فندق ميلينيوم طيبة، طريق عمر بن الخطاب، المدينة المنورة':'فندق فيرمونت برج ساعة مكة الملكي، أبراج البيت، مكة المكرمة');
+    const box=el('hotel-info'),driver=node('p',med?'فندق جراند ميلينيوم الحرم، المبنى 109، شارع أبي عبيدة بن الجراح، المدينة المنورة':'فندق فيرمونت برج ساعة مكة الملكي، مجمع أبراج الساعة (وقف الملك عبد العزيز)، مكة المكرمة');
     driver.lang='ar';driver.dir='rtl';driver.className='hotel-driver';
     const angle=Math.round(adhan.Qibla(new adhan.Coordinates(...point)))%360;
     box.replaceChildren(driver,node('p',bilingual(arrivalGuides[id].arrival)),node('p',bilingual(arrivalGuides[id].walk)),
       node('p',t('Qibla depuis l’hôtel','القبلة من الفندق')+' · '+angle+'° '+t('depuis le nord vrai','من الشمال الجغرافي')),
       link(t('Trajet vers l’hôtel','المسار إلى الفندق'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')),
       node('span',' · '),link(bilingual(arrivalGuides[id].source[0]),arrivalGuides[id].source[1]),
+      text('p',med?['Réception de l’hôtel · +966 14 826 0000 · Arrivée dès 16 h, départ à 12 h.',
+        'استقبال الفندق · +966 14 826 0000 · تسجيل الوصول من 16:00 والمغادرة عند 12:00.']:
+        ['Réception de l’hôtel · +966 12 571 7777.','استقبال الفندق · +966 12 571 7777.']),
       text('p',['Point de rendez-vous suggéré · réception de l’hôtel.','مكان اللقاء المقترح · استقبال الفندق.']),
       text('p',['Plan hors connexion. Les accès et services peuvent changer. Sur place, suivez la signalétique.',
         'خريطة دون اتصال. قد تتغير المداخل والخدمات. اتبع اللوحات الإرشادية في الموقع.']),

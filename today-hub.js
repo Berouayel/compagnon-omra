@@ -130,7 +130,7 @@ function initNearby({el,t,node,link,stamp}){
     sourceKey=key;
     el('near-external').hidden=!focus;
     const named=focus?(key==='self'?t('moi','موقعي'):focus.name):'';
-    el('map-status').textContent=(focus?t('Autour de ','بالقرب من ')+named+' · '+stamp(focus.measured):t('Aperçu autour du Millennium Taiba à Médine. Utilisez votre position pour voir vos alentours.','معاينة حول فندق ميلينيوم طيبة بالمدينة. استخدم موقعك لعرض الأماكن القريبة منك.'))+' · '+others.length+' '+t('autre(s) téléphone(s) actif(s) · signal de moins de 5 min','من الهواتف الأخرى النشطة · إشارة خلال آخر 5 دقائق');
+    el('map-status').textContent=(focus?t('Autour de ','بالقرب من ')+named+' · '+stamp(focus.measured):t('Aperçu autour du Grand Millennium Al Haram à Médine. Utilisez votre position pour voir vos alentours.','معاينة حول فندق جراند ميلينيوم الحرم بالمدينة. استخدم موقعك لعرض الأماكن القريبة منك.'))+' · '+others.length+' '+t('autre(s) téléphone(s) actif(s) · signal de moins de 5 min','من الهواتف الأخرى النشطة · إشارة خلال آخر 5 دقائق');
     const radius=Number(el('near-radius').value)||2;
     const catalog=tripDirectory.map(e=>({name:bilingual(e.name),point:e.address?.position||circuitPositions[e.id],url:tripUI.entryHash(e.id)})).filter(e=>e.point);
     const known=new Set();const rows=[];

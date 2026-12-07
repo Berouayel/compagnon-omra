@@ -1,6 +1,6 @@
 const circuitPositions = {
   airport:[24.55411,39.71452],
-  millenniumTaiba:[24.46533,39.60673],
+  millenniumTaiba:[24.4721169,39.613273],
   nabawi:[24.46865,39.61117],
   ghamama:[24.46581,39.60696],
   sira:[24.46584,39.60941],
@@ -62,7 +62,7 @@ circuitStages.push({
 });
 
 const circuitOverview = {
-  millenniumTaiba:['Médine · Millennium Taiba','المدينة · ميلينيوم طيبة'],
+  millenniumTaiba:['Médine · Grand Millennium Al Haram','المدينة · جراند ميلينيوم الحرم'],
   badrMartyrs:['Badr','بدر'],
   fairmont:['La Mecque','مكة'],
   babMakkah:['Djeddah','جدة'],

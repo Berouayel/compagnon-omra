@@ -2,7 +2,7 @@ const storyRoutes = [
   {
     id:'quba', group:0, place:'quba',
     title:['Quba · Une habitude du samedi','قباء · عادة يوم السبت'],
-    path:['Millennium Taiba → Mosquée du Prophète ﷺ → Darb Quba → mosquée de Quba','فندق ميلينيوم طيبة ← المسجد النبوي ﷺ ← درب قباء ← مسجد قباء'],
+    path:['Grand Millennium Al Haram → Mosquée du Prophète ﷺ → Darb Quba → mosquée de Quba','فندق جراند ميلينيوم الحرم ← المسجد النبوي ﷺ ← درب قباء ← مسجد قباء'],
     story:['Sur le chemin de Quba, demandez aux enfants comment nous savons que le Prophète ﷺ aimait revenir ici. Un compagnon avait remarqué son habitude. Ibn Omar rapporte que, chaque samedi, le Prophète ﷺ se rendait à Quba, tantôt à pied, tantôt sur une monture. À son arrivée, il y priait deux unités de prière. Aujourd’hui, vous pouvez vous aussi marcher en famille jusqu’à cette mosquée et y prier.','في طريقكم إلى قباء، اسألوا الصغار كيف عرفنا أن النبي ﷺ كان يعود إلى هذا المسجد. حفظ لنا ابن عمر عادة رآها بنفسه. كان النبي ﷺ يأتي قباء كل سبت، ماشيًا أحيانًا وراكبًا أحيانًا، ويصلّي فيه ركعتين. واليوم يمكنكم أن تمشوا معًا إلى المسجد وتصلّوا فيه.'],
     verse:'فِي بُيُوتٍ أَذِنَ اللَّهُ أَن تُرْفَعَ وَيُذْكَرَ فِيهَا اسْمُهُ',
     reading:['An-Nour 24:36 évoque les maisons où le nom d’Allah est invoqué. Le verset parle des lieux de prière en général. Ce sont les récits d’Ibn Omar qui identifient ici la mosquée de Quba.','تصف آية النور 24:36 بيوتًا يُذكر فيها اسم الله. والآية في بيوت العبادة عمومًا، أمّا المسجد الذي قصده النبي ﷺ في هذه الزيارة فيسمّيه ابن عمر في حديثه: مسجد قباء.'],
@@ -42,7 +42,7 @@ const storyRoutes = [
   },{
     id:'miqat',group:1,place:'miqat',
     title:['Dhul-Hulayfa · La Omra commence avant l’arrivée','ذو الحليفة · تبدأ العمرة قبل الوصول'],
-    path:['Millennium Taiba → miqat de Dhul-Hulayfa → La Mecque → Fairmont','ميلينيوم طيبة ← ميقات ذي الحليفة ← مكة ← فيرمونت'],
+    path:['Grand Millennium Al Haram → miqat de Dhul-Hulayfa → La Mecque → Fairmont','جراند ميلينيوم الحرم ← ميقات ذي الحليفة ← مكة ← فيرمونت'],
     story:['Vos bagages sont chargés, Médine est derrière vous et le Fairmont est encore loin. À Dhul-Hulayfa, le voyage change. Ibn Abbas rapporte que le Prophète ﷺ a fixé ce miqat pour les personnes qui passent par là avec l’intention du Hajj ou de la Omra. Entrez en ihram au plus tard au passage du miqat. Si un enfant demande si votre Omra a déjà commencé, vous pouvez lui dire : « Oui. Nous n’avons pas encore vu la Kaaba et nous sommes déjà entrés en pèlerinage. »','حملتم أمتعتكم وغادرتم المدينة، ولا يزال فندق فيرمونت بعيدًا. عند ذي الحليفة تأخذ الرحلة معنى جديدًا. يروي ابن عباس أن النبي ﷺ وقّت هذا الميقات لمن مرّ به يريد الحج أو العمرة. فأحرموا عنده أو قبل تجاوزه. وإذا سأل طفل هل بدأت عمرتنا، يمكنكم أن تقولوا له: نعم، لم نرَ الكعبة بعد وقد دخلنا في النسك.'],
     verse:'وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ',
     reading:['Al-Baqara 2:196 appelle à accomplir le Hajj et la Omra pour Allah. Le hadith situe, sur votre route depuis Médine, le lieu où prendre cet engagement.','تأمر البقرة 2:196 بإتمام الحج والعمرة لله. ويبيّن الحديث موضع الإحرام على طريقكم من المدينة.'],

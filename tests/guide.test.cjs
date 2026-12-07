@@ -120,7 +120,9 @@ test('Djeddah clôt le circuit et les trajets Google Maps sont compatibles sur m
   assert.equal(run('travelRoutes.medinaAirport.stops.at(-1)'),'millenniumTaiba');
   assert.equal(run('travelRoutes.medinaMosqueWalk.stops.join()'),'millenniumTaiba,nabawi');
   assert.equal(run('travelRoutes.medinaBadrMakkah.stops[0]'),'millenniumTaiba');
-  assert.ok(run('searchTripDirectory("ميلينيوم طيبة").some(e=>e.id==="millenniumTaiba")'));
+  assert.ok(run('searchTripDirectory("جراند ميلينيوم الحرم").some(e=>e.id==="millenniumTaiba")'));
+  assert.ok(run('directionsFor(travelRoutes.medinaAirport).includes("Grand+Millennium+Al+Haram")'));
+  assert.ok(run('Math.abs(roadTraces.medinaMakkah.points[0][0]-circuitPositions.millenniumTaiba[0])<0.001'));
   ids['show-global'].click();
   assert.equal(location.hash,'#circuit');
   assert.equal(ids['global-panel'].hidden,false);
@@ -166,7 +168,7 @@ test('les récitations des lieux pointent vers des sources et distinguent les mo
 test('la météo utilise la date saoudienne et valide les données des deux villes',()=>{
   const {run}=guide();
   assert.equal(run('forecastDay(new Date("2026-12-03T22:15:00Z"))'),'2026-12-04');
-  assert.ok(run('new URL(forecastUrl()).searchParams.get("latitude").includes("24.46533")'));
+  assert.equal(run('new URL(forecastUrl()).searchParams.get("latitude").split(",")[0]'),'24.4721169');
   assert.equal(run('new URL(forecastUrl()).searchParams.get("forecast_days")'),'16');
   assert.equal(run('new URL(forecastUrl()).searchParams.get("current")'),'temperature_2m,weather_code');
   assert.equal(run(`(() => {
@@ -210,11 +212,11 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   for(const file of scripts) {
     assert.ok([...cacheFiles.keys()].some(url=>new URL(url).pathname.endsWith('/'+file)),file);
   }
-  const missing=site+'trip.js?v=17';
+  const missing=new URL(html.match(/<script src="(\.\/trip\.js\?v=\d+)"/)[1],site).href;
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v43'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:'v44'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }

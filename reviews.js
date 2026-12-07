@@ -7,12 +7,7 @@ const reviewPlatforms = {
 };
 const reviewsByPlace = {
   "millenniumTaiba": {
-    ratings: [
-      ["g",4.6,"https://www.google.com/travel/hotels/entity/CgoIpuH69Zy7uvkiEAE",6416],
-      ["t",3.9,"https://www.tripadvisor.com/Hotel_Review-g298551-d1804805-Reviews-Millennium_Taiba_Hotel-Medina_Al_Madinah_Province.html",533]
-    ],
-    checked: ["3 décembre 2026","3 ديسمبر 2026"],
-    summary: ["Les avis apprécient surtout la proximité de la mosquée du Prophète. Le temps de marche dépend de la porte utilisée.","تُشيد التقييمات خصوصًا بقرب الفندق من المسجد النبوي. وتختلف مدة المشي حسب الباب المستخدم."]
+    status: ["Consultez les avis récents sur Tripadvisor.","اطّلعوا على أحدث التقييمات على تريب أدفايزر."]
   },
   "airport": {
     ratings: [

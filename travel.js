@@ -1,18 +1,19 @@
-const millenniumTaibaSource = 'https://www.millenniumhotels.com/en/madinah/millennium-taiba-hotel';
+// Keep the accommodation ID stable for saved places and existing shared links.
+const grandMillenniumSource = 'https://www.millenniumhotels.com/en/madinah/grand-millennium-al-haram/';
 const travelPlaces = {
   airport:{
     name:['Aéroport de Médine (MED)','مطار المدينة المنورة (MED)'],
     map:'Prince Mohammad Bin Abdulaziz International Airport, Madinah',
     story:['L’aéroport Prince Mohammed ben Abdelaziz est à l’est de Médine. Il sert de point de départ si vous arrivez en avion.','يقع مطار الأمير محمد بن عبد العزيز شرق المدينة المنورة. وهو نقطة البداية عند القدوم بالطائرة.'],
-    visit:['Depuis l’aéroport, rejoignez le Millennium Taiba Hotel. La boucle à pied dans le centre commence à l’hôtel.','توجّهوا من المطار إلى فندق ميلينيوم طيبة. تبدأ جولة المشي في وسط المدينة من الفندق.'],
+    visit:['Depuis l’aéroport, rejoignez le Grand Millennium Al Haram. La boucle à pied dans le centre commence à l’hôtel.','توجّهوا من المطار إلى فندق جراند ميلينيوم الحرم. تبدأ جولة المشي في وسط المدينة من الفندق.'],
     sources:[[['Aéroport de Médine','مطار المدينة المنورة'],'https://www.tibahairports.com/']]
   },
   millenniumTaiba:{
-    name:['Millennium Taiba Hotel · Médine','فندق ميلينيوم طيبة · المدينة المنورة'],
-    map:'Millennium Taiba Hotel, Omar Ibn Al Khattab Road, Madinah',
-    story:['Votre hôtel à Médine se trouve sur Omar Ibn Al Khattab Road (Al-Anbariah), près de la mosquée Al-Ghamamah. Il sert de point de départ pour rejoindre le centre à pied.','يقع فندقكم بالمدينة في شارع عمر بن الخطاب (العنبرية)، قرب مسجد الغمامة. ومنه تنطلق الزيارات إلى وسط المدينة سيرًا.'],
-    visit:['En arrivant, confirmez avec la réception la dépose des bagages et le stationnement. Pour la Rawda, prévoyez la marche jusqu’au point de rassemblement indiqué dans votre réservation Nusuk.','عند الوصول أكّدوا مع الاستقبال مكان إنزال الأمتعة وموقف السيارة. ولزيارة الروضة احسبوا وقت المشي إلى نقطة التجمع الموضحة في حجز نسك.'],
-    sources:[[['Site officiel du Millennium Taiba Hotel','الموقع الرسمي لفندق ميلينيوم طيبة'],millenniumTaibaSource]]
+    name:['Grand Millennium Al Haram · Médine','فندق جراند ميلينيوم الحرم · المدينة المنورة'],
+    map:'Grand Millennium Al Haram Hotel, Abi Ubaydah bin Al-Jarrah, Madinah',
+    story:['L’hôtel se trouve au bâtiment 109, rue Abi Ubaydah bin Al-Jarrah, au nord de la mosquée du Prophète.','يقع الفندق في المبنى 109، شارع أبي عبيدة بن الجراح، شمال المسجد النبوي.'],
+    visit:['L’hôtel indique une arrivée à partir de 16 h et un départ avant 12 h. Pour la Rawda, rejoignez le point de rassemblement indiqué dans Nusuk.','تسجيل الوصول من الساعة 16:00 وتسجيل المغادرة قبل الساعة 12:00. ولزيارة الروضة توجّهوا إلى نقطة التجمع المحددة في نسك.'],
+    sources:[[['Site officiel du Grand Millennium Al Haram','الموقع الرسمي لفندق جراند ميلينيوم الحرم'],grandMillenniumSource]]
   },
   nabawi:{
     name:['Mosquée du Prophète et Rawda','المسجد النبوي والروضة الشريفة'],
@@ -106,9 +107,9 @@ const travelPlaces = {
     sources:[[['Site de la bataille de Badr','موقع غزوة بدر'],'https://saudipedia.com/en/the-site-of-the-battle-of-badr']]
   },
   fairmont:{
-    name:['Fairmont, Tour de l’Horloge','فيرمونت، برج الساعة'],
+    name:['Makkah Clock Royal Tower, A Fairmont Hotel','فيرمونت برج ساعة مكة الملكي'],
     map:'Makkah Clock Royal Tower, A Fairmont Hotel, Makkah',
-    story:['L’hôtel se trouve dans le complexe de la Tour de l’Horloge, côté sud du Haram. C’est le repère de départ du parcours de la Omra et le point d’arrivée choisi pour les trajets en voiture vers La Mecque.','يقع الفندق في مجمع برج الساعة جنوب المسجد الحرام. وهو نقطة انطلاق مسار العمرة في الدليل ووجهة الوصول في رحلات السيارة إلى مكة.'],
+    story:['L’hôtel se trouve dans le complexe des tours de l’Horloge (King Abdul Aziz Endowment), au sud du Haram. C’est le repère de départ du parcours de la Omra et le point d’arrivée choisi pour les trajets en voiture vers La Mecque.','يقع الفندق في مجمع أبراج الساعة (وقف الملك عبد العزيز) جنوب المسجد الحرام. وهو نقطة انطلاق مسار العمرة في الدليل ووجهة الوصول في رحلات السيارة إلى مكة.'],
     visit:['Pour l’arrivée en voiture, utilisez les indications de l’hôtel et les dépose-minute autorisés. Une fois installé, demandez la sortie piétonne qui mène à l’esplanade.','عند الوصول بالسيارة اتّبعوا إرشادات الفندق ومواقع الإنزال المسموح بها. بعد الوصول اسألوا عن مخرج المشاة المؤدي إلى ساحات الحرم.'],
     sources:[[['Accès au Fairmont','الوصول إلى فندق فيرمونت'],'https://www.fairmont.com/en/hotels/makkah/makkah-clock-royal-tower/location-contact.html']],
     guide:true
@@ -300,8 +301,8 @@ const travelPlaces = {
 
 const travelRoutes = {
   medinaAirport:{
-    title:['Aéroport de Médine → Millennium Taiba Hotel','مطار المدينة ← فندق ميلينيوم طيبة'],
-    intro:['Rejoignez l’hôtel sur Omar Ibn Al Khattab Road. Confirmez la dépose avec la réception.','توجّهوا إلى الفندق في شارع عمر بن الخطاب. أكّدوا نقطة الإنزال مع الاستقبال.'],
+    title:['Aéroport de Médine → Grand Millennium Al Haram','مطار المدينة ← فندق جراند ميلينيوم الحرم'],
+    intro:['Rejoignez le bâtiment 109, rue Abi Ubaydah bin Al-Jarrah. Confirmez la dépose avec la réception.','توجّهوا إلى المبنى 109 في شارع أبي عبيدة بن الجراح. أكّدوا نقطة الإنزال مع الاستقبال.'],
     mode:'driving',stops:['airport','millenniumTaiba']
   },
   medinaHistory:{
@@ -310,17 +311,17 @@ const travelRoutes = {
     mode:'driving',stops:['millenniumTaiba','quba','qiblatayn','trench','uhud']
   },
   medinaMosqueWalk:{
-    title:['Millennium Taiba Hotel → Mosquée du Prophète à pied','فندق ميلينيوم طيبة ← المسجد النبوي سيرًا'],
+    title:['Grand Millennium Al Haram → Mosquée du Prophète à pied','فندق جراند ميلينيوم الحرم ← المسجد النبوي سيرًا'],
     intro:['Rejoignez l’esplanade à pied depuis l’hôtel. Pour la Rawda, suivez le rendez-vous affiché dans Nusuk.','توجّهوا سيرًا من الفندق إلى الساحات. ولزيارة الروضة اتبعوا نقطة التجمع في نسك.'],
     mode:'walking',stops:['millenniumTaiba','nabawi']
   },
   medinaCenter:{
-    title:['Boucle à pied depuis le Millennium Taiba','جولة مشي ذهابًا وإيابًا من ميلينيوم طيبة'],
+    title:['Boucle à pied depuis le Grand Millennium Al Haram','جولة مشي ذهابًا وإيابًا من جراند ميلينيوم الحرم'],
     intro:['Partez de l’hôtel vers Al-Ghamamah, le musée de la Sîra et la mosquée du Prophète, puis revenez à l’hôtel. Ajustez l’ordre au créneau Nusuk de la Rawda.','انطلقوا من الفندق إلى مسجد الغمامة ومتحف السيرة والمسجد النبوي ثم عودوا إلى الفندق. عدّلوا الترتيب حسب موعد الروضة في نسك.'],
     mode:'walking',stops:['millenniumTaiba','ghamama','sira','nabawi','millenniumTaiba']
   },
   medinaQubaFriday:{
-    title:['Millennium Taiba → Quba → Al-Jumu‘ah','ميلينيوم طيبة ← قباء ← مسجد الجمعة'],
+    title:['Grand Millennium Al Haram → Quba → Al-Jumu‘ah','جراند ميلينيوم الحرم ← قباء ← مسجد الجمعة'],
     intro:['Retrouvez dans l’ordre deux haltes de l’arrivée du Prophète ﷺ à Médine, de Quba au lieu de la prière du vendredi.','زوروا بالترتيب محطتين من وصول النبي ﷺ إلى المدينة، من قباء إلى موضع صلاة الجمعة.'],
     mode:'driving',stops:['millenniumTaiba','quba','jumua']
   },
@@ -420,7 +421,7 @@ const travelRoutes = {
 const globalJourney = [
   {
     title:['Arrivée à Médine · le centre spirituel','الوصول إلى المدينة · وسط المدينة'],
-    intro:['Depuis l’aéroport, rejoignez le Millennium Taiba Hotel. Al-Ghamamah, le musée de la Sîra et la mosquée du Prophète se visitent à pied depuis l’hôtel. Ajustez l’ordre au créneau Nusuk de la Rawda.','من المطار توجّهوا إلى فندق ميلينيوم طيبة. زوروا الغمامة ومتحف السيرة والمسجد النبوي سيرًا من الفندق. عدّلوا الترتيب حسب موعد الروضة في نسك.'],
+    intro:['Depuis l’aéroport, rejoignez le Grand Millennium Al Haram. Al-Ghamamah, le musée de la Sîra et la mosquée du Prophète se visitent à pied depuis l’hôtel. Ajustez l’ordre au créneau Nusuk de la Rawda.','من المطار توجّهوا إلى فندق جراند ميلينيوم الحرم. زوروا الغمامة ومتحف السيرة والمسجد النبوي سيرًا من الفندق. عدّلوا الترتيب حسب موعد الروضة في نسك.'],
     stops:['airport','millenniumTaiba','ghamama','sira','nabawi','ijabah'],routes:['medinaAirport','medinaCenter','medinaMosqueWalk']
   },{
     title:['Médine historique · Quba, le Fossé et Uhud','معالم المدينة التاريخية · قباء والخندق وأُحد'],
