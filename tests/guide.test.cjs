@@ -196,6 +196,8 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   const site=origin+'/compagnon-omra/';
   const handler={};
   const cacheFiles=new Map();
+  const offlineVersion=read('offline.js').match(/const version='(v\d+)'/)[1];
+  assert.ok(html.includes('./offline.js?'+offlineVersion.replace('v','v=')));
   const cache={
     addAll:async requests=>{requests.forEach(request=>cacheFiles.set(request.url,'cached'));},
     add:async request=>cacheFiles.set(request.url,'downloaded'),
@@ -209,14 +211,14 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   let promise;
   handler.install({waitUntil:work=>promise=work});
   await promise;
-  for(const file of scripts) {
-    assert.ok([...cacheFiles.keys()].some(url=>new URL(url).pathname.endsWith('/'+file)),file);
+  for(const [,file] of html.matchAll(/<script src="(\.\/[^" ]+)"/g)) {
+    assert.ok(cacheFiles.has(new URL(file,site).href),file);
   }
   const missing=new URL(html.match(/<script src="(\.\/trip\.js\?v=\d+)"/)[1],site).href;
   cacheFiles.delete(missing);
   async function message(action){
     let response;
-    handler.message({data:{action,version:'v44'},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
+    handler.message({data:{action,version:offlineVersion},ports:[{postMessage:data=>response=data}],waitUntil:work=>promise=work});
     await promise;
     return response;
   }
