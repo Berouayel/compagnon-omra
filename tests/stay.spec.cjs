@@ -44,7 +44,7 @@ test('les conditions des visites et les repères Alharamain sont lisibles sur mo
   await expect(facts).toContainText('8 h–22 h 30');
   await expect(facts).toContainText('Piste indicative');
   await expect(card).toContainText('40 ou 70 SAR');
-  await expect(card.getByRole('link',{name:'Réserver le musée de Médine'})).toHaveAttribute('href','https://tickets.ethaf.sa/');
+  await expect(card.getByRole('link',{name:'Réserver le musée de Médine'})).toHaveAttribute('href','https://tickets.asc.sa/?branch_slug=med');
   const details=card.locator('.visit-access-more');
   await expect(details).toHaveJSProperty('open',false);
   await details.locator('summary').click();

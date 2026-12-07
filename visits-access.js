@@ -42,7 +42,7 @@ const visitAccess = {
   sira:accessEntry('paid','required',
     'Réservez la visite guidée du musée dans la langue choisie. Le musée indique 40 SAR pour l’entrée standard et 70 SAR pour la formule complète. Les moins de 7 ans et les personnes en situation de handicap bénéficient de la gratuité affichée. Vérifiez les modalités et les places pour votre groupe.',
     'احجزوا جولة المتحف باللغة المطلوبة. يذكر المتحف 40 ريالًا للتذكرة العادية و70 ريالًا للتذكرة الشاملة. الدخول مجاني بحسب المعلن للأطفال دون 7 سنوات ولذوي الإعاقة. تحقّقوا من الشروط والأماكن المتاحة لمجموعتكم.',
-    [[['Réserver le musée de Médine','حجز متحف المدينة'],'https://tickets.ethaf.sa/'],[['Tarifs et langues du musée','أسعار المتحف ولغات الزيارة'],'https://med.ethaf.com/en/faqs']]),
+    [[['Réserver le musée de Médine','حجز متحف المدينة'],'https://tickets.asc.sa/?branch_slug=med'],[['Tarifs et langues du musée','أسعار المتحف ولغات الزيارة'],'https://med.ethaf.com/en/faqs']]),
   nabawiArchitecture:accessEntry('paid','check',
     'L’Autorité indique la vente de billets aux guichets face à l’exposition, au sud de la mosquée. Demandez le tarif et la prochaine séance avant d’attendre sur place.',
     'تشير الهيئة إلى بيع التذاكر أمام المعرض جنوب المسجد. اسألوا عن السعر وأقرب جلسة قبل الانتظار.',
