@@ -1,7 +1,7 @@
 const arabicContent = {
   static: {
-    '#haramain-current-title':'الازدحام الآن',
-    '#haramain-timeline-title':'فترات الازدحام · بتوقيت السعودية',
+    '#haramain-current-title':'حالة الازدحام الرسمية · آخر القياسات',
+    '#haramain-timeline-title':'توقعات الازدحام لـ٢٤ ساعة · بتوقيت السعودية',
     '#haramain-timeline-label':'القطاع',
     '#haramain-zone-makkah':'مكة · المطاف والمسعى',
     '#haramain-zone-madinah':'المدينة · المصليات والساحات',

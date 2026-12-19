@@ -92,6 +92,28 @@ function guide(hash='') {
   return {ids,run,location,storage,document,cleared:()=>clearCount,confirmed:()=>confirmations};
 }
 
+test('les créneaux calmes et les 24 heures saoudiennes franchissent le changement de jour',()=>{
+  const {ids,run}=guide('#infos-haramain/affluence');
+  run("Date.now=()=>Date.parse('2026-12-31T19:30:00Z');haramain.render()");
+  const cards=ids['haramain-quiet-times'].children;
+  const timeline=ids['haramain-timeline'];
+  assert.deepEqual(cards.map(card=>card.children[0].textContent),['La Mecque','Médine']);
+  assert.ok(cards.every(card=>card.children[1].children.some(child=>child.tag==='time')));
+  assert.equal(timeline.children.length,24);
+  assert.equal(timeline.children[0].getAttribute('aria-current'),'time');
+  assert.equal(timeline.children[0].children.find(child=>child.tag==='time').textContent,'22:00');
+  assert.equal(timeline.children[2].children[0].textContent,'Demain');
+  assert.equal(timeline.children[2].children.find(child=>child.tag==='time').dateTime,'2026-12-31T21:00:00.000Z');
+  assert.equal(timeline.children[23].children.find(child=>child.tag==='time').dateTime,'2027-01-01T18:00:00.000Z');
+  ids['haramain-timeline-zone'].value='madinah';
+  run('haramain.render()');
+  assert.ok(timeline.children.every(slot=>!slot.className.includes('crowd-unavailable')));
+  assert.ok(timeline.children.some(slot=>slot.className.includes('crowd-high')));
+  ids['haramain-timeline-zone'].value='salam';
+  run('haramain.render()');
+  assert.ok(timeline.children.every(slot=>slot.className.includes('crowd-unavailable')));
+});
+
 test('le catalogue, les liens directs, la recherche et les favoris bilingues',()=>{
   const {ids,run,document,location,storage}=guide('#lieu/hiraCave');
   assert.equal(ids['explore-panel'].hidden,false);

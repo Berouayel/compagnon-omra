@@ -306,18 +306,22 @@ test('un avis Alharamain est visible depuis les rites et ouvre la fiche officiel
 });
 
 test('le noir signale seulement une restriction officielle récente dans la zone sélectionnée',async({page})=>{
-  let observed=new Date().toISOString();
+  const now=new Date('2026-12-26T19:30:00Z');
+  await page.clock.setFixedTime(now);
+  let observed=now.toISOString();
   const sample={rows:[{label:'As-Salam Gate',level:'closed'},{label:'Southern Side',level:'high'}]};
   await page.route('**/functions/v1/haramain-updates',route=>route.fulfill({json:{
-    checked:new Date().toISOString(),sources:{salam:{ok:true,lastSuccess:observed}},
+    checked:now.toISOString(),sources:{salam:{ok:true,lastSuccess:observed}},
     news:[],alerts:[],services:[],crowd:{salam:{observed,...sample}}
   }}));
   await page.goto('/compagnon-omra/#infos-haramain');
   const timeline=page.locator('#haramain-timeline'), select=page.locator('#haramain-timeline-zone');
   const warning=page.locator('#haramain-timeline-warning');
   await expect(timeline.locator('li')).toHaveCount(24);
-  await expect(timeline.locator('li').nth(18)).toHaveClass(/crowd-high/);
-  await expect(timeline.locator('li').nth(4)).toHaveClass(/crowd-unavailable/);
+  await expect(timeline.locator('li').first().locator('time')).toHaveText('22:00');
+  await expect(timeline.locator('li').nth(2)).toContainText('Demain');
+  await expect(timeline.locator('li').filter({has:page.locator('time',{hasText:/^18:00$/})})).toHaveClass(/crowd-high/);
+  await expect(page.locator('#haramain-quiet-times .haramain-quiet-card')).toHaveCount(2);
   await expect(page.locator('#haramain-crowd-list .crowd-closed')).toHaveText('À éviter');
   await expect(timeline.locator('.crowd-closed')).toHaveCount(0);
   await select.selectOption('salam');
@@ -326,9 +330,10 @@ test('le noir signale seulement une restriction officielle récente dans la zone
   await expect(warning).toHaveCSS('background-color','rgb(17, 23, 21)');
   await expect(page.locator('#haramain-crowd-list .crowd-high')).toHaveText('Forte');
   await select.selectOption('madinah');
-  await expect(timeline.locator('.crowd-unavailable')).toHaveCount(24);
+  await expect(timeline.locator('.crowd-unavailable')).toHaveCount(0);
+  await expect(page.locator('#haramain-timeline-info')).toContainText('horaires de prière');
   await expect(warning).toBeHidden();
-  observed=new Date(Date.now()-2*3600000).toISOString();
+  observed=new Date(now.getTime()-2*3600000).toISOString();
   await page.reload();
   await expect(page.locator('#haramain-crowd-list .crowd-closed')).toHaveCount(0);
   await select.selectOption('salam');

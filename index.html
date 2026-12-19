@@ -411,6 +411,10 @@
     .haramain-field-guide li a{display:inline-block;padding-block:5px}
     .haramain-crowd-section{grid-column:1/-1}
     .haramain-crowd-section summary{margin-block-end:10px}
+    #haramain-quiet-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .haramain-quiet-card{border:1px solid var(--edge);border-radius:8px;padding:9px;background:#f6f8f2}
+    .haramain-quiet-card time{white-space:nowrap;font-variant-numeric:tabular-nums}
+    .haramain-quiet-card p{margin:3px 0 0;font-size:.92rem}
     .crowd-badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:.82rem;font-weight:700}
     .crowd-low{background:#dff2e5;color:#174627}
     .crowd-moderate{background:#ffe5bd;color:#59330d}
@@ -420,7 +424,8 @@
     #haramain-timeline-warning{padding:7px 9px;border-radius:5px;font-weight:700}
     #haramain-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;padding:0;list-style:none}
     #haramain-timeline li{margin:0}
-    .crowd-hour{min-height:48px;padding:5px 3px;text-align:center;border-radius:5px}
+    .crowd-hour{display:grid;align-content:center;min-height:48px;padding:5px 3px;text-align:center;border-radius:5px}
+    .crowd-hour time{font-weight:700;font-variant-numeric:tabular-nums}
     .crowd-hour small{font-size:.73rem;margin-block-start:2px}
     #haramain-timeline .crowd-hour small{color:inherit}
     .crowd-hour[aria-current]{outline:2px solid #485a50;outline-offset:-2px}
@@ -554,9 +559,11 @@
     <details open><summary id="haramain-notice-title">Avis officiels</summary><p id="haramain-no-notices"></p><ul id="haramain-notice-list"></ul><a href="https://alharamain.gov.sa/public/?page=home_fr" target="_blank" rel="noopener noreferrer" id="haramain-portal">Consulter le portail officiel</a></details>
     <details class="haramain-crowd-section" id="haramain-affluence" open>
       <summary id="haramain-crowd-title">Affluence · La Mecque et Médine</summary>
-      <h4 id="haramain-current-title">En ce moment</h4>
+      <h4 data-fr="Prochains créneaux calmes estimés · heure saoudienne" data-ar="أقرب فترات الهدوء المتوقعة · بتوقيت السعودية">Prochains créneaux calmes estimés · heure saoudienne</h4>
+      <div id="haramain-quiet-times"></div>
+      <h4 id="haramain-current-title">Affluence officielle · derniers relevés</h4>
       <ul id="haramain-crowd-list"></ul>
-      <h4 id="haramain-timeline-title">Repères horaires · heure saoudienne</h4>
+      <h4 id="haramain-timeline-title">Prévision sur 24 h · heure saoudienne</h4>
       <label class="trip-field" for="haramain-timeline-zone">
         <span id="haramain-timeline-label">Secteur</span>
         <select id="haramain-timeline-zone">
@@ -865,7 +872,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=44"></script>
+  <script src="./content.js?v=45"></script>
   <script src="./rite-tracking.js?v=40"></script>
   <script src="./travel.js?v=19"></script>
   <script src="./visits-access.js?v=12"></script>
@@ -891,9 +898,9 @@
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
-  <script src="./haramain.js?v=44"></script>
+  <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
-  <script src="./offline.js?v=46"></script>
+  <script src="./offline.js?v=47"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {

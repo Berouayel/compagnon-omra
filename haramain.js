@@ -120,16 +120,71 @@ function initHaramain({el, t, open}) {
     closed:['À éviter','يجب تجنّبه'],unavailable:['Indisponible','غير متاح']
   };
   const baseline='https://www.pep.gov.sa/index.php/en/news/1017';
+  const minuteMs=60000;
+  const hourMs=60*minuteMs;
+  const dayMs=24*hourMs;
+  const forecastRank={low:1,moderate:2,high:3};
+  const quietCities={makkah:['La Mecque','مكة'],madinah:['Médine','المدينة']};
   function makkahReference(hour){
     if(hour>=22||hour<4||hour>=9&&hour<16)return 'low';
-    if(hour>=5&&hour<8)return 'moderate';
     if(hour>=17&&hour<21)return 'high';
-    return 'unavailable';
+    // Use a moderate estimate in the transitions left open by the published guide.
+    return 'moderate';
   }
   const saudiClock=stamp=>{
-    const local=new Date(new Date(stamp).getTime()+3*3600000);
+    const local=new Date(new Date(stamp).getTime()+3*hourMs);
     return {day:local.toISOString().slice(0,10),hour:local.getUTCHours()};
   };
+  function prayerWindows(key, firstHour){
+    const city=key==='makkah'?'mek':'med';
+    return [-1,0,1].flatMap(offset=>{
+      const {day}=saudiClock(firstHour+offset*dayMs);
+      const times=salatTimetable(city,day);
+      const friday=new Date(day+'T00:00:00Z').getUTCDay()===5;
+      return salatDaily.map(([prayer])=>{
+        const at=times[prayer].getTime();
+        const jumuah=friday&&prayer==='dhuhr';
+        return {start:at-(jumuah?90:30)*minuteMs,end:at+(jumuah?75:45)*minuteMs};
+      });
+    });
+  }
+  function aroundPrayers(at, windows){
+    let level='low';
+    for(const {start,end} of windows){
+      const overlap=Math.min(at+hourMs,end)-Math.max(at,start);
+      if(overlap>=30*minuteMs)return 'high';
+      if(at<end+30*minuteMs&&at+hourMs>start-30*minuteMs)level='moderate';
+    }
+    return level;
+  }
+  function forecastSlots(key, now){
+    const firstHour=Math.floor(now/hourMs)*hourMs;
+    const windows=key==='salam'?[]:prayerWindows(key,firstHour);
+    return Array.from({length:24},(_,offset)=>{
+      const at=firstHour+offset*hourMs;
+      const {day,hour}=saudiClock(at);
+      const history=data.forecast?.day===day?data.forecast[key]?.[hour]?.level:null;
+      if(key!=='makkah'&&Object.hasOwn(forecastRank,history))return {at,level:history,historical:true};
+      if(key==='salam')return {at,level:'unavailable'};
+      const prayerLevel=aroundPrayers(at,windows);
+      if(key==='madinah')return {at,level:prayerLevel};
+      const reference=makkahReference(hour);
+      return {at,level:forecastRank[reference]>=forecastRank[prayerLevel]?reference:prayerLevel};
+    });
+  }
+  function nextQuietWindow(slots, now, busyNow){
+    let start=null;
+    for(const {at,level} of slots){
+      if(level==='low'&&!(busyNow&&at<=now)){
+        start??=Math.max(at,now);
+        continue;
+      }
+      if(start!==null&&at-start>=hourMs)return {start,end:at};
+      start=null;
+    }
+    const end=slots.at(-1).at+hourMs;
+    return start!==null&&end-start>=hourMs?{start,end}:null;
+  }
   const archived=[
     {date:'2026-10-15',fr:'Les systèmes audio des deux mosquées et leur rôle dans l’organisation des prières',ar:'الأنظمة الصوتية في الحرمين الشريفين',url:portal+'page=home_ar'},
     {date:'2026-09-29',fr:'La bibliothèque du Haram conserve près de 10 000 ouvrages rares',ar:'مكتبة الحرم المكي تحفظ قرابة 10 آلاف كتاب نادر',url:portal+'module=all_news_ar&paging=1'},
@@ -207,38 +262,76 @@ function initHaramain({el, t, open}) {
     item.className='crowd-badge crowd-'+level;
     return item;
   }
+  function timeOfDay(stamp){
+    const value=node('time',salatClock.format(stamp));
+    value.dateTime=new Date(stamp).toISOString();
+    return value;
+  }
+  function renderQuietTimes(plans, now){
+    const today=saudiClock(now).day;
+    const tomorrow=t('Demain','غدًا');
+    el('haramain-quiet-times').replaceChildren(...Object.entries(quietCities).map(([city,label])=>{
+      const card=node('div');
+      card.className='haramain-quiet-card';
+      const liveRows=recentSector(city)?.rows??[];
+      const busyNow=liveRows.some(({level})=>['moderate','high','closed'].includes(level));
+      const quiet=nextQuietWindow(plans[city],now,busyNow);
+      const range=node('p');
+      if(quiet){
+        const firstDay=saudiClock(quiet.start).day;
+        if(quiet.start===now)range.append(t('Maintenant','الآن'));
+        else {
+          if(firstDay!==today)range.append(tomorrow+' ');
+          range.append(timeOfDay(quiet.start));
+        }
+        range.append(' – ');
+        if(saudiClock(quiet.end).day!==firstDay)range.append(t('demain ','غدًا '));
+        range.append(timeOfDay(quiet.end));
+      }else range.textContent=t('Aucun créneau calme estimé sur 24 h.','لا توجد فترة هادئة متوقّعة خلال ٢٤ ساعة.');
+      card.append(node('strong',t(...label)),range);
+      return card;
+    }));
+  }
   function renderTimeline() {
     const select=el('haramain-timeline-zone');
     const key=Object.hasOwn(sectors,select.value)?select.value:'makkah';
-    const now=saudiClock(Date.now());
-    const snapshot=recentSector(key);
-    const sampling=snapshot?saudiClock(snapshot.observed):null;
-    const closed=sampling?.day===now.day&&sampling.hour===now.hour
-      ?snapshot.rows.filter(row=>row.level==='closed').map(row=>zoneLabel(row.label)):[];
-    const estimated=data.forecast?.day===now.day?data.forecast[key]:null;
-    const hasHistory=key!=='makkah'&&Array.isArray(estimated)&&estimated.some(slot=>slot?.level);
-    const info=el('haramain-timeline-info');
-    info.textContent=key==='makkah'
-      ?t('Journée type · les transitions sans indication officielle sont en gris.','يوم نموذجي · الفترات التي لم تذكرها الجهة الرسمية بالرمادي.')
-      :hasHistory
+    const now=Date.now();
+    const today=saudiClock(now).day;
+    const plans={makkah:forecastSlots('makkah',now),madinah:forecastSlots('madinah',now)};
+    const slots=plans[key]??forecastSlots(key,now);
+    const closed=(recentSector(key)?.rows??[]).filter(row=>row.level==='closed').map(row=>zoneLabel(row.label));
+    const hasHistory=slots.some(slot=>slot.historical);
+    const notes={
+      makkah:t('Repères publiés pour le Haram et pics estimés autour des prières.','مؤشرات منشورة للحرم وتقديرات لأوقات الذروة حول الصلوات.'),
+      madinah:hasHistory
+        ?t('Tendances historiques complétées par les horaires de prière.','اتجاهات سابقة تُستكمل بأوقات الصلاة.')
+        :t('Estimation indicative à partir des horaires de prière.','تقدير إرشادي انطلاقًا من أوقات الصلاة.'),
+      salam:hasHistory
         ?t('Tendance issue de relevés du même jour de la semaine.','تقدير مبني على قياسات سابقة لليوم نفسه من الأسبوع.')
-        :t('Historique insuffisant pour prévoir la journée.','القياسات السابقة غير كافية لتقدير الازدحام خلال اليوم.');
+        :t('Historique insuffisant pour prévoir l’affluence au passage du salâm.','القياسات السابقة غير كافية لتقدير الازدحام عند ممر السلام.')
+    };
+    renderQuietTimes(plans,now);
+    el('haramain-timeline-info').textContent=notes[key];
     el('haramain-timeline-source').hidden=key!=='makkah';
     el('haramain-timeline-source').href=baseline;
     const warning=el('haramain-timeline-warning');
     warning.hidden=!closed.length;
     warning.textContent=closed.length?t('Secteurs à éviter en ce moment · ','المناطق التي يجب تجنّبها الآن · ')+closed.join(' · '):'';
-    el('haramain-timeline').replaceChildren(...Array.from({length:24},(_,hour)=>{
-      const currentClosed=hour===now.hour&&closed.length>0;
-      const typical=estimated?.[hour]?.level;
-      const level=currentClosed?'closed':key==='makkah'?makkahReference(hour)
-        :['low','moderate','high'].includes(typical)?typical:'unavailable';
-      const display=String(hour).padStart(2,'0')+':00';
+    el('haramain-timeline').replaceChildren(...slots.map(({at,level:forecast},index)=>{
+      const level=index===0&&closed.length?'closed':forecast;
+      const {day,hour}=saudiClock(at);
       const item=node('li');
       item.className='crowd-hour crowd-'+level;
-      if(hour===now.hour)item.setAttribute('aria-current','time');
+      if(index===0)item.setAttribute('aria-current','time');
+      if(index===0||hour===0){
+        const dayLabel=node('small',day===today?t('Aujourd’hui','اليوم'):t('Demain','غدًا'));
+        dayLabel.dir='auto';
+        item.append(dayLabel);
+      }
       const caption=level==='closed'?t('À éviter maintenant','يجب تجنّبه الآن'):t(...levels[level]);
-      item.append(node('strong',display),node('small',caption));
+      const description=node('small',caption);
+      description.dir='auto';
+      item.append(timeOfDay(at),description);
       if(level==='closed')item.title=closed.join(' · ');
       return item;
     }));
