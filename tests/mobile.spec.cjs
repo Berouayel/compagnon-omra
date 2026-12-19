@@ -305,6 +305,35 @@ test('un avis Alharamain est visible depuis les rites et ouvre la fiche officiel
   await expect(page.locator('#haramain-crowd-list')).toContainText('Niveau indisponible');
 });
 
+test('le composant Google sélectionne les deux mosquées sans modifier la prévision Rafik',async({page})=>{
+  await page.addInitScript(()=>{
+    customElements.define('gmp-place-details',class extends HTMLElement{
+      connectedCallback(){
+        const request=this.querySelector('gmp-place-details-place-request');
+        const curve=this.querySelector('gmp-place-popular-times');
+        if(!request?.place||!curve)return;
+        curve.rendered=true;
+        curve.textContent='Widget simulé · '+request.place;
+        queueMicrotask(()=>this.dispatchEvent(new Event('gmp-load')));
+      }
+    });
+    window.google={maps:{importLibrary:async()=>({Place:{searchByText:async request=>({
+      places:[{id:request.textQuery.startsWith('Masjid al-Haram')?'haram-test':'nabawi-test'}]
+    })}})}};
+  });
+  await page.goto('/compagnon-omra/?google-maps-demo=1#infos-haramain/affluence');
+  await page.locator('#google-crowd > summary').click();
+  await page.locator('#google-crowd-demo-key').fill('test-only');
+  await page.locator('#google-crowd-load').click();
+  const chart=page.locator('#google-crowd-chart');
+  await expect(chart).toHaveText('Widget simulé · haram-test');
+  await page.locator('#google-crowd-city').selectOption('madinah');
+  await expect(chart).toBeEmpty();
+  await page.locator('#google-crowd-load').click();
+  await expect(chart).toHaveText('Widget simulé · nabawi-test');
+  await expect(page.locator('#haramain-timeline li')).toHaveCount(24);
+});
+
 test('le noir signale seulement une restriction officielle récente dans la zone sélectionnée',async({page})=>{
   const now=new Date('2026-12-26T19:30:00Z');
   await page.clock.setFixedTime(now);

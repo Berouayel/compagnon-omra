@@ -431,6 +431,8 @@
     .crowd-hour[aria-current]{outline:2px solid #485a50;outline-offset:-2px}
     #haramain-legend{display:flex;gap:5px;flex-wrap:wrap}
     #haramain-legend-note{font-size:.86rem}
+    #google-crowd-chart{margin-block:8px;min-width:0}
+    #google-crowd-chart gmp-place-details{display:block;max-width:100%}
     #haramain-push-status:empty{display:none}
   </style>
 </head>
@@ -578,6 +580,29 @@
       <div id="haramain-legend"></div>
       <p id="haramain-legend-note">En noir, un secteur fait l’objet d’une fermeture ou d’une consigne officielle. Le noir s’applique au secteur nommé.</p>
       <a id="haramain-timeline-source" href="https://www.pep.gov.sa/index.php/en/news/1017" target="_blank" rel="noopener noreferrer">Source des créneaux de La Mecque</a>
+      <details id="google-crowd" data-browser-key="">
+        <summary data-fr="Courbes d’affluence · Google Maps" data-ar="مؤشرات الازدحام · خرائط Google">Courbes d’affluence · Google Maps</summary>
+        <div id="google-crowd-controls" hidden>
+          <label id="google-crowd-demo" class="trip-field" hidden>
+            <span data-fr="Clé de démonstration Google Maps" data-ar="مفتاح خرائط Google التجريبي">Clé de démonstration Google Maps</span>
+            <input type="password" id="google-crowd-demo-key" autocomplete="off" spellcheck="false" dir="ltr">
+          </label>
+          <label class="trip-field">
+            <span data-fr="Mosquée" data-ar="المسجد">Mosquée</span>
+            <select id="google-crowd-city">
+              <option value="makkah" data-fr="La Mecque · Al-Haram" data-ar="مكة · المسجد الحرام">La Mecque · Al-Haram</option>
+              <option value="madinah" data-fr="Médine · An-Nabawi" data-ar="المدينة · المسجد النبوي">Médine · An-Nabawi</option>
+            </select>
+          </label>
+          <button id="google-crowd-load" class="btn" type="button" data-fr="Afficher la courbe Google" data-ar="عرض منحنى Google">Afficher la courbe Google</button>
+          <p id="google-crowd-status" role="status" hidden></p>
+          <div id="google-crowd-chart"></div>
+        </div>
+        <div class="row">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer" data-fr="La Mecque · Google Maps" data-ar="مكة · خرائط Google">La Mecque · Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Masjid+an+Nabawi%2C+Madinah" target="_blank" rel="noopener noreferrer" data-fr="Médine · Google Maps" data-ar="المدينة · خرائط Google">Médine · Google Maps</a>
+        </div>
+      </details>
     </details>
     <details><summary id="haramain-map-links-title">Cartes et sources officielles</summary><ul id="haramain-map-links"></ul></details>
     <details><summary id="haramain-visits-title">Rites, visites et sermons</summary><ul id="haramain-visits-links"></ul></details>
@@ -899,8 +924,9 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
   <script src="./haramain.js?v=45"></script>
+  <script src="./google-crowd.js?v=1"></script>
   <script src="./story-routes.js?v=21"></script>
-  <script src="./offline.js?v=47"></script>
+  <script src="./offline.js?v=48"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1817,6 +1843,7 @@
       weatherPanel.render();
       todayHub.render();
       haramain.render();
+      googleCrowd.render();
       qibla.render();
       updateRitualMode();
       salatPanel.render();
@@ -2123,6 +2150,7 @@
       el:byId,t:bilingual,geo:omraLocation,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
     });
     const haramain=initHaramain({el:byId,t:(fr,ar)=>bilingual([fr,ar]),open:openHaramain});
+    const googleCrowd=initGoogleCrowd({el:byId,t:bilingual});
     applyLanguage();
     restoreLocation();
     haramain.start();
