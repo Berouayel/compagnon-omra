@@ -70,9 +70,10 @@ function initGoogleCrowd({el, t}) {
   async function renderWidget(id){
     const widget=document.createElement('gmp-place-details');
     const request=document.createElement('gmp-place-details-place-request');
+    const name=document.createElement('gmp-place-name');
     const curve=document.createElement('gmp-place-popular-times');
     request.place=id;
-    widget.append(request,curve);
+    widget.append(request,name,curve);
     return new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>finish(false),12000);
       function finish(ready){
