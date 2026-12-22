@@ -81,23 +81,28 @@ const verifiedBranches = {
 };
 
 const tripDays = [
-  {title:['Arrivée à Médine · Grand Millennium Al Haram','الوصول إلى المدينة · فندق جراند ميلينيوم الحرم'],stops:['airport','millenniumTaiba','ghamama','sira','nabawi'],routes:['medinaAirport','medinaMosqueWalk','medinaCenter'],
-    budget:['Gardez une plage libre à l’arrivée et adaptez le centre au créneau Rawda.','اتركوا وقتًا مرنًا بعد الوصول ونظّموا جولة الوسط حسب موعد الروضة.']},
-  {title:['Quba et Uhud','قباء وأحد'],stops:['quba','jumua','qiblatayn','trench','baniHaram','uhud'],routes:['medinaQubaFriday','medinaUhud'],
-    budget:['Une demi-journée de visites, avec une pause entre les secteurs ouest et Uhud.','خصّصوا نصف يوم للزيارات مع استراحة بين القطاع الغربي وأحد.']},
-  {title:['Badr et route vers La Mecque','بدر والطريق إلى مكة'],stops:['millenniumTaiba','miqat','badrMosque','badrMartyrs','fairmont'],routes:['medinaBadrMakkah','medinaBadr','medinaMakkah'],
-    budget:['Réservez une journée de transfert. Prévoyez environ 45 à 90 min à Badr selon le groupe.','خصّصوا يومًا للانتقال. اتركوا حوالي 45 إلى 90 دقيقة في بدر وفق وتيرة المجموعة.'],
-    variant:['Option avec moins d’arrêts le jour de la Omra : visiter Badr en aller-retour depuis Médine, puis prendre le trajet direct via le miqat un autre jour.','لتقليل التوقفات يوم العمرة: زوروا بدر ذهابًا وإيابًا من المدينة، ثم سافروا مباشرة عبر الميقات في يوم آخر.']},
-  {title:['La Omra depuis le Fairmont','العمرة من فيرمونت'],stops:['fairmont','haram','safa','marwa'],routes:['globalHaramWalk'],guide:true,
-    budget:['Gardez une plage large pour les rites et choisissez ensemble un point de rendez-vous au retour.','اتركوا وقتًا كافيًا للمناسك واتفقوا على نقطة لقاء عند العودة.']},
-  {title:['Hira','حراء'],stops:['hira','quranMuseum','hiraCave'],routes:['globalHira'],
-    budget:['Réservez une demi-journée si certains montent. Prévoyez une pause au quartier culturel pour le reste du groupe.','خصّصوا نصف يوم إذا صعد بعضكم. رتّبوا استراحة في الحي الثقافي لبقية المجموعة.']},
-  {title:['Thawr ou les sites du Hajj','ثور أو المشاعر المقدسة'],stops:['thawr','thawrCave','arafat','muzdalifah','mina','bayah'],routes:['globalThawr','globalHolySites'],
-    budget:['Choisissez une sortie principale. Gardez une demi-journée libre si vous souhaitez faire les deux.','اختاروا جولة رئيسية. اتركوا نصف يوم إضافيًا إذا أردتم القيام بالجولتين.']},
-  {title:['Djeddah · Al-Balad','جدة · البلد'],stops:['hudaybiyyah','babMakkah','shafii','nassif','islamicArts'],routes:['makkahJeddah','jeddahOld','jeddahArts'],
-    budget:['Prévoyez 2 à 3 h à Al-Balad après le transfert, en incluant une pause avant de reprendre la voiture.','خصّصوا 2 إلى 3 ساعات في البلد بعد الانتقال، مع استراحة قبل العودة إلى السيارة.']},
-  {title:['Corniche et départ de Djeddah','الكورنيش والمغادرة من جدة'],stops:['tayebat','aquarium','corniche','rahma','jeddahAirport'],routes:['jeddahCoast','jeddahAirport'],
-    budget:['Si le vol le permet, prévoyez 1 à 2 h pour une halte avant le départ. Calculez le trajet vers le terminal avec les conditions du jour.','إذا سمح وقت الرحلة خصّصوا ساعة إلى ساعتين لمحطة قبل المغادرة. احسبوا وقت الطريق إلى الصالة حسب ظروف اليوم.']}
+  {title:['Arrivée à Médine et Nabawi','الوصول إلى المدينة والمسجد النبوي'],stops:['airport','millenniumTaiba','nabawi'],routes:['medinaAirport','medinaMosqueWalk'],
+    budget:['Transfert confirmé vers le Grand Millennium. Après le repos, premier passage au Nabawi autour de Maghrib.','النقل إلى جراند ميلينيوم مؤكّد. بعد الراحة، الزيارة الأولى للمسجد النبوي حول المغرب.']},
+  {title:['Quba, Rawdah et As-Safiyyah','قباء والروضة والصفية'],stops:['quba','rawdah','med-safiyyah'],routes:[],
+    budget:['Quba le matin. Pour la Rawdah, les créneaux Nusuk priment sur les visites.','قباء صباحاً. تُعطى الأولوية لمواعيد الروضة في نسك.']},
+  {title:['Uhud, Qiblatayn et marché des dattes','أحد والقبلتان وسوق التمور'],stops:['uhud','qiblatayn','trench','med-dates'],routes:[],
+    budget:['Uhud depuis le bas et circuit court en van. Al Noor Mall après les visites.','زيارة أحد من أسفل الجبل وجولة قصيرة بالمركبة. النور مول بعد الزيارات.']},
+  {title:['Transfert, miqat et Omra','الانتقال والميقات والعمرة'],stops:['millenniumTaiba','miqat','fairmont','haram','safa','marwa'],routes:['medinaMakkah','globalHaramWalk'],guide:true,
+    budget:['Transfert confirmé entre les hôtels. Halte au miqat et Omra en soirée selon Nusuk.','النقل بين الفندقين مؤكّد. التوقف عند الميقات والعمرة مساءً وفق موعد نسك.']},
+  {title:['Jumu’ah et repères près du Fairmont','الجمعة ومعالم قرب فيرمونت'],stops:['haram','mak-clock'],routes:['globalHaramWalk'],
+    budget:['Départ proposé à 10 h 45 pour la prière du vendredi. Après-midi près du Fairmont.','الانطلاق المقترح لصلاة الجمعة 10:45. بعد الظهر قرب فيرمونت.']},
+  {title:['Quartier culturel de Hira','حي حراء الثقافي'],stops:['hira','quranMuseum'],routes:['globalHira'],
+    budget:['Exposition de la Révélation, puis musée du Coran selon le billet. Visite au pied du mont.','معرض الوحي، ثم متحف القرآن حسب التذكرة. الزيارة عند أسفل الجبل.']},
+  {title:['Musée de l’Horloge et galeries','متحف برج الساعة والأسواق'],stops:['mak-clock','haram'],routes:[],
+    budget:['Premier créneau proposé à 09 h 00. Terrasse selon le billet.','أول موعد مقترح 09:00. دخول الشرفة حسب التذكرة.']},
+  {title:['Sites du Hajj et Makkah Mall','المشاعر المقدسة ومكة مول'],stops:['arafat','muzdalifah','mina'],routes:['globalHolySites'],
+    budget:['Circuit commenté en van le matin, puis Billy Beez et boutiques à Makkah Mall.','جولة صباحية بالمركبة مع شرح، ثم بيلي بيز والتسوق في مكة مول.']},
+  {title:['Haram et achats de fin de séjour','الحرم وتسوق نهاية الإقامة'],stops:['haram','mak-clock'],routes:['globalHaramWalk'],
+    budget:['Prières et recueillement au Haram, puis derniers achats près du Fairmont.','الصلاة والدعاء في الحرم، ثم المشتريات الأخيرة قرب فيرمونت.']},
+  {title:['Excursion proposée à Djeddah','رحلة مقترحة إلى جدة'],stops:['babMakkah','nassif','aquarium','corniche'],routes:['makkahJeddah','jeddahOld','jeddahCoast'],
+    budget:['Transport à confirmer. Al-Balad le matin, aquarium et Corniche l’après-midi, retour au Fairmont le soir.','النقل يحتاج إلى تأكيد. البلد صباحاً، والأكواريوم والكورنيش بعد الظهر، والعودة إلى فيرمونت مساءً.']},
+  {title:['Retour par le terminal 1 de Djeddah','العودة من المبنى الأول بمطار جدة'],stops:['fairmont','jeddahAirport'],routes:['jeddahAirport'],
+    budget:['Transfert confirmé. Départ proposé à 08 h 00 pour le vol AT 253 de 15 h 00.','النقل مؤكّد. الانطلاق المقترح 08:00 للرحلة AT 253 في الساعة 15:00.']}
 ];
 
 function normalizeTripSearch(value) {
