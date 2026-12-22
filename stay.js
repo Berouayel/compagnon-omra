@@ -83,6 +83,11 @@ function initStay(ui,session,api){
     driver.lang='ar';driver.dir='rtl';driver.className='hotel-driver';
     const angle=Math.round(adhan.Qibla(new adhan.Coordinates(...point)))%360;
     box.replaceChildren(driver,node('p',bilingual(arrivalGuides[id].arrival)),node('p',bilingual(arrivalGuides[id].walk)),
+      text('p',med?['28–31 décembre 2026 · 3 nuits · petit-déjeuner inclus.',
+        '28–31 ديسمبر 2026 · 3 ليالٍ · الإفطار مشمول.']:
+        ['31 décembre 2026–7 janvier 2027 · 7 nuits · petit-déjeuner inclus.',
+          '31 ديسمبر 2026–7 يناير 2027 · 7 ليالٍ · الإفطار مشمول.']),
+      link(t('Voir les vols et les transferts','عرض الرحلات والتنقلات'),'#reservations'),
       node('p',t('Qibla depuis l’hôtel','القبلة من الفندق')+' · '+angle+'° '+t('depuis le nord vrai','من الشمال الجغرافي')),
       link(t('Trajet vers l’hôtel','المسار إلى الفندق'),'https://www.google.com/maps/dir/?api=1&destination='+point.join(',')),
       node('span',' · '),link(bilingual(arrivalGuides[id].source[0]),arrivalGuides[id].source[1]),

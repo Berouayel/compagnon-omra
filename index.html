@@ -432,6 +432,16 @@
     #haramain-legend{display:flex;gap:5px;flex-wrap:wrap}
     #haramain-legend-note{font-size:.86rem}
     #haramain-push-status:empty{display:none}
+    #programme{scroll-margin-block-start:5rem}
+    .family-program-day{padding-block:.4rem;border-block-start:1px solid var(--edge)}
+    .family-program-day summary{min-height:44px;align-content:center;overflow-wrap:anywhere}
+    .family-program-day>a,.family-visit-list a,.family-meals a{color:var(--pine)}
+    .family-visit-list,.family-timeline,.family-meals ul{margin-block:0 .7rem;padding-inline-start:1.35rem}
+    .family-program-day p{margin-block:.2rem .65rem}
+    .family-meals{padding:.75rem;border-radius:10px;background:#edf3ea}
+    .family-meals h4{margin:0}
+    .family-timeline bdi,.family-visit-list bdi{font-variant-numeric:tabular-nums;font-weight:700}
+    .family-program-budget li{margin-block:.35rem}
   </style>
 </head>
 <body>
@@ -488,27 +498,46 @@
           <button type="button" class="btn alarm-trigger" id="alarm-shortcut" data-fr="SOS Famille" data-ar="تنبيه العائلة">SOS Famille</button>
         </div>
         <details class="day-box" id="travel-booking" open>
-          <summary><strong data-fr="Vols et hôtels" data-ar="الرحلات الجوية والفنادق">Vols et hôtels</strong></summary>
+          <summary><strong data-fr="Vols, hôtels et transferts" data-ar="الرحلات الجوية والفنادق والتنقلات">Vols, hôtels et transferts</strong></summary>
           <p data-fr="Horaires locaux indiqués sur le billet Royal Air Maroc." data-ar="المواعيد بالتوقيت المحلي حسب تذكرة الخطوط الملكية المغربية.">Horaires locaux indiqués sur le billet Royal Air Maroc.</p>
           <ol class="trip-stop-list">
             <li>
               <strong data-fr="Lundi 28 décembre 2026 · Vol direct AT 248" data-ar="الاثنين 28 ديسمبر 2026 · رحلة مباشرة AT 248">Lundi 28 décembre 2026 · Vol direct AT 248</strong><br>
               <span data-fr="Casablanca (CMN), terminal 1 · 01 h 35 → Médine (MED) · 10 h 30" data-ar="الدار البيضاء (CMN)، المبنى 1، الساعة 01:35 ← المدينة المنورة (MED)، الساعة 10:30">Casablanca (CMN), terminal 1 · 01 h 35 → Médine (MED) · 10 h 30</span><br>
               <span data-fr="Fin de l’enregistrement à 00 h 35. Trajet vers l’aéroport le dimanche soir 27 décembre." data-ar="ينتهي تسجيل السفر الساعة 00:35. التوجه إلى المطار مساء الأحد 27 ديسمبر.">Fin de l’enregistrement à 00 h 35. Trajet vers l’aéroport le dimanche soir 27 décembre.</span><br>
-              <a href="#lieu/millenniumTaiba" data-fr="Grand Millennium Al Haram · Médine" data-ar="جراند ميلينيوم الحرم · المدينة المنورة">Grand Millennium Al Haram · Médine</a>
+              <span data-fr="Transfert confirmé de l’aéroport de Médine au Grand Millennium Al Haram." data-ar="النقل من مطار المدينة إلى جراند ميلينيوم الحرم مؤكّد.">Transfert confirmé de l’aéroport de Médine au Grand Millennium Al Haram.</span><br>
+              <a href="#lieu/millenniumTaiba" data-fr="Grand Millennium Al Haram · 28–31 décembre · 3 nuits avec petit-déjeuner" data-ar="جراند ميلينيوم الحرم · 28–31 ديسمبر · 3 ليالٍ مع الإفطار">Grand Millennium Al Haram · 28–31 décembre · 3 nuits avec petit-déjeuner</a>
             </li>
             <li>
-              <strong data-fr="Transfert Médine → La Mecque" data-ar="الانتقال من المدينة المنورة إلى مكة">Transfert Médine → La Mecque</strong><br>
-              <span data-fr="Date à confirmer." data-ar="التاريخ سيُؤكّد لاحقًا.">Date à confirmer.</span>
-              <a href="#lieu/fairmont" data-fr="Makkah Clock Royal Tower, A Fairmont Hotel" data-ar="فيرمونت برج ساعة مكة الملكي">Makkah Clock Royal Tower, A Fairmont Hotel</a>
+              <strong data-fr="Jeudi 31 décembre · transfert confirmé" data-ar="الخميس 31 ديسمبر · النقل مؤكّد">Jeudi 31 décembre · transfert confirmé</strong><br>
+              <span data-fr="Grand Millennium Al Haram → Fairmont Makkah. Départ proposé à 08 h 10, à vérifier avec le chauffeur." data-ar="جراند ميلينيوم الحرم ← فيرمونت مكة. الانطلاق المقترح 08:10، ويُراجع مع السائق.">Grand Millennium Al Haram → Fairmont Makkah. Départ proposé à 08 h 10, à vérifier avec le chauffeur.</span><br>
+              <a href="#lieu/fairmont" data-fr="Fairmont Makkah Clock Royal Tower · 31 décembre–7 janvier · 7 nuits avec petit-déjeuner" data-ar="فيرمونت برج ساعة مكة الملكي · 31 ديسمبر–7 يناير · 7 ليالٍ مع الإفطار">Fairmont Makkah Clock Royal Tower · 31 décembre–7 janvier · 7 nuits avec petit-déjeuner</a>
             </li>
             <li>
               <strong data-fr="Jeudi 7 janvier 2027 · Vol direct AT 253" data-ar="الخميس 7 يناير 2027 · رحلة مباشرة AT 253">Jeudi 7 janvier 2027 · Vol direct AT 253</strong><br>
               <span data-fr="Djeddah (JED), terminal 1 · 15 h 00 → Casablanca (CMN), terminal 2 · 19 h 10" data-ar="جدة (JED)، المبنى 1، الساعة 15:00 ← الدار البيضاء (CMN)، المبنى 2، الساعة 19:10">Djeddah (JED), terminal 1 · 15 h 00 → Casablanca (CMN), terminal 2 · 19 h 10</span><br>
               <span data-fr="Fin de l’enregistrement à 14 h 00." data-ar="ينتهي تسجيل السفر الساعة 14:00.">Fin de l’enregistrement à 14 h 00.</span>
+              <br><span data-fr="Transfert confirmé du Fairmont à Djeddah T1. Départ de l’hôtel proposé à 08 h 00." data-ar="النقل من فيرمونت إلى المبنى 1 بمطار جدة مؤكّد. الانطلاق المقترح من الفندق 08:00.">Transfert confirmé du Fairmont à Djeddah T1. Départ de l’hôtel proposé à 08 h 00.</span>
             </li>
           </ol>
           <p data-fr="Franchise indiquée sur le billet · 1 pièce par vol." data-ar="الأمتعة المسموح بها حسب التذكرة · قطعة واحدة لكل رحلة.">Franchise indiquée sur le billet · 1 pièce par vol.</p>
+          <a class="btn" href="#programme" data-fr="Ouvrir le programme par jour" data-ar="فتح البرنامج اليومي">Ouvrir le programme par jour</a>
+        </details>
+        <details class="day-box" id="programme">
+          <summary><strong data-fr="Programme, visites et repas" data-ar="البرنامج والزيارات والوجبات">Programme, visites et repas</strong></summary>
+          <p data-fr="Du 28 décembre 2026 au 7 janvier 2027, avec les préparatifs du 26 et du 27. Les heures de visite sont proposées. Les permis et annonces locales priment." data-ar="من 28 ديسمبر 2026 إلى 7 يناير 2027، مع استعدادات 26 و27 ديسمبر. مواعيد الزيارات مقترحة، والأولوية للتصاريح والإعلانات المحلية.">Du 28 décembre 2026 au 7 janvier 2027, avec les préparatifs du 26 et du 27. Les heures de visite sont proposées. Les permis et annonces locales priment.</p>
+          <p data-fr="70 h d’activités proposées · 40 % religieux, 30 % divertissement et 30 % musées, visites et shopping." data-ar="70 ساعة من الأنشطة المقترحة · 40٪ للعبادة و30٪ للترفيه و30٪ للمتاحف والزيارات والتسوق.">70 h d’activités proposées · 40 % religieux, 30 % divertissement et 30 % musées, visites et shopping.</p>
+          <details class="family-program-budget">
+            <summary><strong data-fr="Budget pour sept · 14 000 SAR avec achats" data-ar="ميزانية السبعة · 14,000 ريال مع المشتريات">Budget pour sept · 14 000 SAR avec achats</strong></summary>
+            <ul>
+              <li data-fr="Budget indicatif hors achats · 10 030–14 480 SAR. Enveloppe proposée · 13 000 SAR hors achats ou 14 000 SAR avec 1 000 SAR de shopping." data-ar="الميزانية التقديرية دون التسوق 10,030–14,480 ريالاً. المقترح 13,000 ريال دون التسوق أو 14,000 ريال مع 1,000 ريال للمشتريات.">Budget indicatif hors achats · 10 030–14 480 SAR. Enveloppe proposée · 13 000 SAR hors achats ou 14 000 SAR avec 1 000 SAR de shopping.</li>
+              <li data-fr="B&amp;B aux deux hôtels. Les 10 dîners à payer représentent 2 100–3 500 SAR pour sept. Les prix des restaurants sont indicatifs par personne." data-ar="الإفطار مشمول في الفندقين. تُقدّر تكلفة عشر وجبات عشاء للسبعة بـ2,100–3,500 ريال. أسعار المطاعم تقديرية للفرد.">B&amp;B aux deux hôtels. Les 10 dîners à payer représentent 2 100–3 500 SAR pour sept. Les prix des restaurants sont indicatifs par personne.</li>
+              <li data-fr="Autres postes pour sept · transports 3 200–4 710 SAR, billets et jeux 2 430–2 520 SAR, déjeuners 2 000–3 100 SAR, petits extras 300–650 SAR." data-ar="بنود أخرى للسبعة · التنقلات 3,200–4,710 ريال، التذاكر والألعاب 2,430–2,520، الغداء 2,000–3,100، والمصروفات الصغيرة 300–650.">Autres postes pour sept · transports 3 200–4 710 SAR, billets et jeux 2 430–2 520 SAR, déjeuners 2 000–3 100 SAR, petits extras 300–650 SAR.</li>
+              <li data-fr="Les montants des transferts sont des estimations. Déduire du reste à payer les trajets déjà réglés. L’excursion à Djeddah le 6 reste à confirmer." data-ar="تكاليف التنقل تقديرية. اطرحوا الرحلات المدفوعة من المبلغ المتبقي. رحلة جدة في 6 يناير تحتاج إلى تأكيد.">Les montants des transferts sont des estimations. Déduire du reste à payer les trajets déjà réglés. L’excursion à Djeddah le 6 reste à confirmer.</li>
+            </ul>
+          </details>
+          <p data-fr="Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents." data-ar="حدّدوا مكان اللقاء ومرافقاً بالغاً للطفلة في كل خروج. اختاروا نقاط نزول قريبة وفترات راحة للجدّين.">Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents.</p>
+          <div id="family-program-days"></div>
         </details>
         <details class="day-box" id="qibla">
           <summary><strong data-fr="Direction de la qibla" data-ar="اتجاه القبلة">Direction de la qibla</strong></summary>
@@ -892,15 +921,16 @@
   <script src="./vendor/qrcode.js?v=27"></script>
   <script src="./hotel-streets.js?v=28"></script>
   <script src="./haram-map.js?v=40"></script>
-  <script src="./stay.js?v=36"></script>
+  <script src="./stay.js?v=37"></script>
   <script src="./dua-audio.js?v=34"></script>
   <script src="./alarm.js?v=35"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
+  <script src="./family-program.js?v=1"></script>
   <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
-  <script src="./offline.js?v=47"></script>
+  <script src="./offline.js?v=48"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1195,7 +1225,7 @@
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
-      const expandable={'#checklist':'bag-panel','#qibla':'qibla'}[location.hash];
+      const expandable={'#checklist':'bag-panel','#qibla':'qibla','#programme':'programme','#reservations':'travel-booking'}[location.hash];
       if(expandable){
         setPanel('today',null);
         const target=byId(expandable);
@@ -2095,6 +2125,7 @@
     });
     const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
+    renderFamilyProgram(byId('family-program-days'));
     const todayHub=initTodayHub();
     const qibla=initQibla({el:byId,t:bilingual});
     for(const rite of ['tawaf','sai']){
