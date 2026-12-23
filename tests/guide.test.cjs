@@ -458,5 +458,34 @@ test('Google My Maps : lien direct en lecture seule depuis la Sîra et le progra
   const url=new URL(siraMyMapsUrl);assert.equal(url.hostname,'www.google.com');assert.ok(url.pathname.endsWith('/viewer'));assert.equal(url.searchParams.get('mid'),'1FE8gDs1Rr4hJDio2R556IqmhrL7Rg4s');
   const {ids}=guide('#mes-parcours');const link=ids['sira-circuit'].children.find(e=>e.id==='sira-mymaps-direct');assert.equal(link.href,siraMyMapsUrl);assert.equal(link.rel,'noopener noreferrer');
   assert.ok(read('index.html').includes(siraMyMapsUrl.replaceAll('&','&amp;')));
-  assert.ok(read('sw.js').includes('./sira-circuit.js?v=3'));
+  assert.ok(read('sw.js').includes('./sira-circuit.js?v=4'));
+});
+
+test('Sîra : 56 distances et durées routées, totaux et cumul cohérents pour les dix circuits',()=>{
+  const {siraCircuits,siraEstimate,siraRouteSegments,siraRouteEntries,siraMetricsSource}=require('../sira-circuit.js');
+  assert.equal(siraMetricsSource.provider,'Mapbox Directions');
+  assert.equal(siraCircuits.reduce((n,c)=>n+siraEstimate(c).legs.length,0),56);
+  for(const c of siraCircuits){
+    const m=siraEstimate(c);assert.ok(m,c.id);assert.equal(m.mode,c.mode);
+    const entries=siraRouteEntries(c);assert.equal(m.legs.length,entries.length-1);
+    for(const [i,l] of m.legs.entries()){
+      assert.equal(l.from,entries[i].id);assert.equal(l.to,entries[i+1].id);
+      assert.ok(Number.isInteger(l.meters)&&l.meters>0);assert.ok(Number.isInteger(l.seconds)&&l.seconds>0);
+    }
+    assert.equal(m.meters,m.legs.reduce((n,l)=>n+l.meters,0));assert.equal(m.seconds,m.legs.reduce((n,l)=>n+l.seconds,0));
+    const segments=siraRouteSegments(c);assert.equal(segments.reduce((n,s)=>n+s.estimate.meters,0),m.meters);assert.equal(segments.reduce((n,s)=>n+s.estimate.seconds,0),m.seconds);
+    assert.deepEqual(segments.flatMap(s=>s.hops.map(h=>h.estimate)),m.legs);
+    if(c.id==='transfert')assert.equal(entries.at(-1).id,'base-mek');else assert.equal(entries.at(-1).id,entries[0].id);
+  }
+  const {run,ids}=guide('#mes-parcours');
+  for(const c of siraCircuits){
+    run(`siraState.circuit=${JSON.stringify(c.id)};renderSiraCircuit()`);
+    const list=ids['sira-circuit'].children.find(e=>e.id==='sira-leg-list');const total=ids['sira-circuit'].children.find(e=>e.id==='sira-estimate-total');
+    assert.equal(list.children.length,siraEstimate(c).legs.length);
+    assert.ok(total.children[1].textContent.includes('km'));
+    assert.ok(list.children.every(el=>el.children[1].href.startsWith('https://www.google.com/maps/dir/?')));
+  }
+  ids['language-toggle'].click();
+  assert.ok(ids['sira-circuit'].children.find(e=>e.id==='sira-estimate-total').children[1].textContent.includes('كم'));
+  assert.ok(read('sw.js').includes('./sira-circuit.js?v=4'));
 });

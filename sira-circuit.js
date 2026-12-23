@@ -1007,8 +1007,6 @@ const siraCircuits = [
       "ali"
     ],
     "mode": "walking",
-    "km": 4.8,
-    "min": 57,
     "note": [
       "Rendez-vous et permis Rawda inchangés ; scinder les visites selon la fatigue.",
       "مواعيد وتصاريح الروضة ثابتة؛ قسّموا الزيارات حسب التعب."
@@ -1035,8 +1033,6 @@ const siraCircuits = [
       "unaif"
     ],
     "mode": "driving",
-    "km": 37,
-    "min": 49,
     "note": [
       "Garder le créneau Rawda et As-Safiyyah ; choisir les arrêts complémentaires disponibles.",
       "حافظوا على موعد الروضة والصفية؛ اختاروا المحطات الإضافية المتاحة."
@@ -1067,8 +1063,6 @@ const siraCircuits = [
       "urwa"
     ],
     "mode": "driving",
-    "km": 29.5,
-    "min": 52,
     "note": [
       "Les petits sites et le palais sont facultatifs si le programme de l’après-midi est maintenu.",
       "المعالم الصغيرة والقصر اختيارية إذا بقي برنامج بعد الظهر."
@@ -1101,8 +1095,6 @@ const siraCircuits = [
       "khulays"
     ],
     "mode": "driving",
-    "km": 685,
-    "min": 474,
     "note": [
       "Départ 06:30 proposé, à confirmer avec le chauffeur. Le trajet direct et le transfert confirmé restent la solution de repli. En ihram, privilégier Badr et les pauses; supprimer les détours si nécessaire. Ne pas imposer une heure de Omra si l’arrivée se décale.",
       "انطلاق مقترح 06:30 بعد تأكيد السائق. يبقى النقل المباشر المؤكد خياراً بديلاً. في الإحرام أعطوا الأولوية لبدر والاستراحات وألغوا الالتفافات عند الحاجة. لا تفرضوا موعد العمرة إذا تأخر الوصول."
@@ -1132,8 +1124,6 @@ const siraCircuits = [
       "tuwa"
     ],
     "mode": "walking",
-    "km": 8.7,
-    "min": 106,
     "note": [
       "Respecter la Jumu’a et les heures d’accès. Les repères internes du Haram sont à découvrir pendant les rites ou la prière.",
       "احترموا الجمعة وأوقات الدخول. اكتشفوا المعالم الداخلية أثناء المناسك أو الصلاة."
@@ -1158,8 +1148,6 @@ const siraCircuits = [
       "hira"
     ],
     "mode": "driving",
-    "km": 26.4,
-    "min": 39,
     "note": [
       "Quartier culturel et musée en priorité. Ascension uniquement de jour, avec forme physique, chaussures, eau et accès confirmé ; les autres peuvent rester au pied.",
       "الحي الثقافي والمتحف أولاً. الصعود نهاراً فقط مع لياقة وحذاء وماء وتأكيد الإتاحة؛ ويمكن للباقين البقاء في الأسفل."
@@ -1183,8 +1171,6 @@ const siraCircuits = [
       "thawr"
     ],
     "mode": "driving",
-    "km": 27.1,
-    "min": 34,
     "note": [
       "Visiter après l’Omra, séparément de Hira. Exposition et Ala Khutah au pied ; disponibilité à vérifier, ascension facultative.",
       "الزيارة بعد العمرة منفصلة عن حراء. المعرض وتجربة على خطاه أسفل الجبل؛ تحققوا من الإتاحة، والصعود اختياري."
@@ -1213,8 +1199,6 @@ const siraCircuits = [
       "rahma"
     ],
     "mode": "driving",
-    "km": null,
-    "min": null,
     "note": [
       "Visites extérieures uniquement lorsque l’accès est restreint. Ne pas reproduire les rites du Hajj hors Hajj.",
       "المشاهدة الخارجية فقط عند تقييد الدخول. لا تؤدوا مناسك الحج خارج الحج."
@@ -1240,8 +1224,6 @@ const siraCircuits = [
       "hudaybiyah"
     ],
     "mode": "driving",
-    "km": 132.5,
-    "min": 120,
     "note": [
       "Visites historiques facultatives. Pour une nouvelle Omra, choisir un seul point hors Haram et respecter les conditions Nusuk.",
       "زيارات تاريخية اختيارية. لعمرة جديدة اختاروا موضعاً واحداً خارج الحرم والتزموا بشروط نسك."
@@ -1268,8 +1250,6 @@ const siraCircuits = [
       "qarn"
     ],
     "mode": "driving",
-    "km": 234,
-    "min": 186,
     "note": [
       "Ne pas prévoir Taïf et Djeddah le même jour. Garder le 7 janvier pour le transfert aéroport confirmé.",
       "لا تجمعوا الطائف وجدة في اليوم نفسه. خصصوا 7 يناير للنقل المؤكد إلى المطار."
@@ -1307,6 +1287,10 @@ function siraSave(){
 }
 // Route entries have stable names and coordinates; unlocated sub-sites are retained
 // as historical notes, never represented by invented GPS coordinates.
+// Mapbox directions, calculated 2026-12-23, ordered routes, without real-time traffic.
+// Distances in metres; durations in seconds; stops, visits and climbs excluded.
+const siraMetricsSource={provider:'Mapbox Directions',date:'2026-12-23'};
+const siraRouteMetrics={"med-centre":{"mode":"walking","meters":4775,"seconds":3444,"legs":[{"from":"base-med","to":"nabawi","meters":854,"seconds":613},{"from":"nabawi","to":"baqi","meters":337,"seconds":252},{"from":"baqi","to":"omar","meters":1012,"seconds":724},{"from":"omar","to":"ghamama","meters":451,"seconds":312},{"from":"ghamama","to":"abubakr","meters":460,"seconds":334},{"from":"abubakr","to":"ali","meters":427,"seconds":284},{"from":"ali","to":"base-med","meters":1234,"seconds":925}]},"med-quba":{"mode":"driving","meters":37232,"seconds":2937,"legs":[{"from":"base-med","to":"jumua","meters":8767,"seconds":727},{"from":"jumua","to":"ghars","meters":4259,"seconds":410},{"from":"ghars","to":"quba","meters":7313,"seconds":444},{"from":"quba","to":"unaif","meters":8155,"seconds":526},{"from":"unaif","to":"base-med","meters":8738,"seconds":830}]},"med-nord":{"mode":"driving","meters":28949,"seconds":2945,"legs":[{"from":"base-med","to":"ijabahmed","meters":455,"seconds":74},{"from":"ijabahmed","to":"uhud","meters":4156,"seconds":346},{"from":"uhud","to":"rumah","meters":5569,"seconds":453},{"from":"rumah","to":"qiblatayn","meters":2030,"seconds":463},{"from":"qiblatayn","to":"trench","meters":3350,"seconds":442},{"from":"trench","to":"suqya","meters":4065,"seconds":306},{"from":"suqya","to":"urwa","meters":3725,"seconds":309},{"from":"urwa","to":"base-med","meters":5599,"seconds":552}]},"transfert":{"mode":"driving","meters":695860,"seconds":28173,"legs":[{"from":"base-med","to":"miqat","meters":11659,"seconds":934},{"from":"miqat","to":"rawha","meters":70481,"seconds":2521},{"from":"rawha","to":"safra","meters":82937,"seconds":2901},{"from":"safra","to":"arish","meters":63482,"seconds":2630},{"from":"arish","to":"badr","meters":1084,"seconds":106},{"from":"badr","to":"abwa","meters":128233,"seconds":4837},{"from":"abwa","to":"rabigh","meters":64953,"seconds":3138},{"from":"rabigh","to":"juhfa","meters":23488,"seconds":1186},{"from":"juhfa","to":"kaec","meters":46321,"seconds":1837},{"from":"kaec","to":"khulays","meters":67334,"seconds":2704},{"from":"khulays","to":"base-mek","meters":135888,"seconds":5379}]},"mek-centre":{"mode":"walking","meters":8732,"seconds":6385,"legs":[{"from":"base-mek","to":"haram","meters":945,"seconds":706},{"from":"haram","to":"birth","meters":1004,"seconds":766},{"from":"birth","to":"jinn","meters":1091,"seconds":849},{"from":"jinn","to":"mualla","meters":494,"seconds":379},{"from":"mualla","to":"tuwa","meters":2681,"seconds":1914},{"from":"tuwa","to":"base-mek","meters":2517,"seconds":1771}]},"hira-day":{"mode":"driving","meters":26382,"seconds":2217,"legs":[{"from":"base-mek","to":"ijabahmek","meters":6423,"seconds":603},{"from":"ijabahmek","to":"hira","meters":9149,"seconds":732},{"from":"hira","to":"base-mek","meters":10810,"seconds":882}]},"thawr-day":{"mode":"driving","meters":24225,"seconds":2003,"legs":[{"from":"base-mek","to":"thawr","meters":12710,"seconds":1002},{"from":"thawr","to":"base-mek","meters":11515,"seconds":1001}]},"hajj-day":{"mode":"driving","meters":64437,"seconds":4773,"legs":[{"from":"base-mek","to":"bayah","meters":10130,"seconds":983},{"from":"bayah","to":"mina","meters":9549,"seconds":901},{"from":"mina","to":"muzdalifah","meters":6626,"seconds":501},{"from":"muzdalifah","to":"namira","meters":13004,"seconds":879},{"from":"namira","to":"rahma","meters":1911,"seconds":161},{"from":"rahma","to":"base-mek","meters":23217,"seconds":1348}]},"outskirts":{"mode":"driving","meters":132519,"seconds":7022,"legs":[{"from":"base-mek","to":"jiranah","meters":31678,"seconds":1814},{"from":"jiranah","to":"taneem","meters":31895,"seconds":1580},{"from":"taneem","to":"hudaybiyah","meters":31094,"seconds":1390},{"from":"hudaybiyah","to":"base-mek","meters":37852,"seconds":2238}]},"taif-day":{"mode":"driving","meters":234172,"seconds":11163,"legs":[{"from":"base-mek","to":"addas","meters":93607,"seconds":4626},{"from":"addas","to":"ibnabbas","meters":4152,"seconds":471},{"from":"ibnabbas","to":"qarn","meters":51941,"seconds":2483},{"from":"qarn","to":"base-mek","meters":84472,"seconds":3583}]}};
 const siraBasePoints={
  med:{id:'base-med',title:['Base à Médine','نقطة الانطلاق بالمدينة'],coord:siraHotels.med},
  mek:{id:'base-mek',title:['Base à La Mecque','نقطة الانطلاق بمكة'],coord:siraHotels.mek}
@@ -1323,13 +1307,23 @@ function siraDirections(points,mode){
   if(points.length>2)p.set('waypoints',points.slice(1,-1).map(v=>v.coord.join(',')).join('|'));
   return 'https://www.google.com/maps/dir/?'+p.toString();
 }
+function siraEstimate(circuit){
+  const m=siraRouteMetrics[circuit.id],points=siraRouteEntries(circuit);
+  if(!m||m.mode!==circuit.mode||m.legs.length!==points.length-1||!m.legs.every((leg,i)=>leg.from===points[i].id&&leg.to===points[i+1].id))return null;
+  return m;
+}
+function siraSumLegs(legs){
+  if(!legs.length||legs.some(l=>!l))return null;
+  return legs.reduce((sum,l)=>({meters:sum.meters+l.meters,seconds:sum.seconds+l.seconds}),{meters:0,seconds:0});
+}
 function siraRouteSegments(circuit){
-  const points=siraRouteEntries(circuit),segments=[];
+  const points=siraRouteEntries(circuit),segments=[],metrics=siraEstimate(circuit);
   // Google Maps URLs: mobile browsers support at most 3 intermediate stops.
   // The final point of each part becomes the origin of the next part.
   for(let start=0;start<points.length-1;start+=4){
     const stops=points.slice(start,start+5);
-    segments.push({stops,url:siraDirections(stops,circuit.mode),hops:stops.slice(1).map((to,i)=>({from:stops[i],to,url:siraDirections([stops[i],to],circuit.mode)}))});
+    const hops=stops.slice(1).map((to,i)=>({from:stops[i],to,url:siraDirections([stops[i],to],circuit.mode),estimate:metrics?.legs[start+i]??null}));
+    segments.push({stops,url:siraDirections(stops,circuit.mode),hops,estimate:siraSumLegs(hops.map(h=>h.estimate))});
   }
   return segments;
 }
@@ -1354,6 +1348,13 @@ function renderSiraCircuit(){
   };
   const btn=(label,fn)=>{const b=create('button',label,'btn');b.type='button';b.addEventListener('click',fn);return b;};
   const link=(label,url)=>{const a=create('a',label,'btn');a.href=url;if(/^https:/.test(url)){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+  const distance=meters=>meters<1000?Math.max(10,Math.round(meters/10)*10)+' '+t('m','م'):t((meters/1000).toFixed(1).replace('.',',')+' km',(meters/1000).toFixed(1)+' كم');
+  const duration=seconds=>{const minutes=Math.max(1,Math.round(seconds/60)),h=Math.floor(minutes/60),m=minutes%60;return h?h+' '+t('h','س')+(m?' '+m+' '+t('min','د'):''):m+' '+t('min','د');};
+  const fmt=m=>m?distance(m.meters)+' · '+duration(m.seconds):t('Estimation indisponible','التقدير غير متوفر');
+  const mode=circuit=>circuit.mode==='walking'?t('À pied','مشياً'):t('En voiture','بالسيارة');
+  const asEstimate=m=>t('≈ ','حوالي ')+fmt(m);
+  const estimateNote=t('Calcul Mapbox du 23/12/2026 : déplacements estimatifs, sans trafic en temps réel, visites, arrêts ni ascensions. Google Maps recalcule les itinéraires au départ. Accès et conditions locales à confirmer.','حساب Mapbox بتاريخ 23/12/2026: تقديرات التنقل دون احتساب حركة المرور الآنية والزيارات والتوقفات والصعود. تعيد خرائط Google حساب الطريق عند الانطلاق. تحققوا من الإتاحة والظروف المحلية.');
+
   const c=siraCircuits.find(x=>x.id===siraState.circuit)||siraCircuits[0];
   host.replaceChildren();
   host.append(create('h3',t('Sur les traces du Prophète ﷺ','على خطى الرسول ﷺ')),
@@ -1372,30 +1373,33 @@ function renderSiraCircuit(){
   journey.append(exports,create('p',t('La carte familiale est déjà créée : ouvrez-la directement avec un compte autorisé. Le fichier KML reste une solution de secours importable sur ordinateur. Les liens ci-dessous calculent les trajets routiers ou piétons dans Google Maps.','تم إنشاء خريطة العائلة: افتحوها مباشرة من حساب مصرح له. ملف KML خيار احتياطي للاستيراد على الكمبيوتر. تحسب الروابط أدناه المسارات بالسيارة أو مشياً.')));
   for(const group of full){
     const day=create('details',undefined,'sira-journey-day');
-    day.append(create('summary',tr(group.circuit.date)+' · '+tr(group.circuit.title)),create('p',tr(group.circuit.note),'sira-note'));
+    day.append(create('summary',tr(group.circuit.date)+' · '+tr(group.circuit.title)+' · '+asEstimate(siraEstimate(group.circuit))),create('p',mode(group.circuit)+' · '+t('Total déplacement','إجمالي التنقل')+' : '+asEstimate(siraEstimate(group.circuit))+' · '+t('hors visites','دون الزيارات')),create('p',tr(group.circuit.note),'sira-note'));
     for(const segment of group.segments){
       const part=create('div',undefined,'sira-segment');
       const route=segment.stops.map(p=>tr(p.title)).join(' → ');
-      part.append(create('strong',t('Tronçon ','الجزء ')+segment.number+' / '+total),create('p',route),link(t('Ouvrir ce tronçon dans Google Maps','فتح هذا الجزء في خرائط Google'),segment.url));
-      const hops=create('details');hops.append(create('summary',t('Si Google Maps ignore un arrêt : navigation étape par étape','إذا تجاهلت خرائط Google محطة: التنقل محطة بمحطة')));
-      for(const hop of segment.hops)hops.append(link(tr(hop.from.title)+' → '+tr(hop.to.title),hop.url));
+      part.append(create('strong',t('Tronçon ','الجزء ')+segment.number+' / '+total+' · '+asEstimate(segment.estimate)),create('p',route),link(t('Ouvrir ce tronçon dans Google Maps','فتح هذا الجزء في خرائط Google'),segment.url));
+      const hops=create('details');hops.append(create('summary',t('Distances, durées et navigation étape par étape','المسافات والمدد والتنقل محطة بمحطة')));
+      for(const hop of segment.hops)hops.append(link(tr(hop.from.title)+' → '+tr(hop.to.title)+' · '+asEstimate(hop.estimate),hop.url));
       part.append(hops);day.append(part);
     }
     const missing=group.circuit.ids.map(id=>siraById[id]).filter(p=>!p.coord);
     if(missing.length)day.append(create('p',t('À visiter depuis les secteurs voisins, sans GPS distinct vérifié : ','للزيارة من المناطق المجاورة، دون إحداثيات مستقلة مؤكدة: ')+missing.map(p=>tr(p.title)).join(' · ')));
     journey.append(day);
   }
+  journey.append(create('small',estimateNote));
   host.append(journey);
   const status=create('p','','sira-status');status.setAttribute('role','status');
   const label=create('label',t('Choisir un circuit','اختر مساراً'));label.htmlFor='sira-select';
   const select=create('select');select.id='sira-select';
-  for(const item of siraCircuits){const opt=create('option',tr(item.date)+' · '+tr(item.title));opt.value=item.id;select.append(opt);}
+  for(const item of siraCircuits){const opt=create('option',tr(item.date)+' · '+tr(item.title)+' · '+fmt(siraEstimate(item)));opt.value=item.id;select.append(opt);}
   select.value=c.id;select.addEventListener('change',()=>{siraState.circuit=select.value;siraSave();renderSiraCircuit();document.getElementById('sira-select')?.focus();});
   host.append(label,select);
   const counter=()=>c.ids.filter(id=>siraState.visited[id]).length;
   const progress=create('p',t('Visites cochées : ','الزيارات المسجلة: ')+counter()+' / '+c.ids.length,'sira-progress');
   const refreshProgress=()=>{progress.textContent=t('Visites cochées : ','الزيارات المسجلة: ')+counter()+' / '+c.ids.length;};
-  host.append(create('h4',tr(c.title)),create('p',tr(c.date)+' · '+tr(c.duration)+(c.km===null?'':' · '+c.km+' km · '+c.min+' min '+t('en déplacement, hors visites','تنقل دون الزيارات'))),create('p',tr(c.note),'sira-note'),progress);
+  const stats=create('div',undefined,'sira-estimate-total');stats.id='sira-estimate-total';
+  stats.append(create('small',mode(c)+' · '+t('Distance et durée de déplacement estimées','مسافة ومدة التنقل التقديرية')),create('strong',asEstimate(siraEstimate(c))),create('p',t('Durée de sortie proposée (avec visites) : ','مدة الجولة المقترحة مع الزيارات: ')+tr(c.duration)));
+  host.append(create('h4',tr(c.title)),create('p',tr(c.date)),stats,create('small',estimateNote),create('p',tr(c.note),'sira-note'),progress);
   if(c.id==='transfert'){
     const a=link(t('Trajet direct de repli','المسار المباشر البديل'),
         'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:siraHotels.med.join(','),destination:siraHotels.mek.join(','),travelmode:'driving'}).toString());
@@ -1419,10 +1423,26 @@ function renderSiraCircuit(){
   });
   frame.append(svg,create('figcaption',t('Schéma hors ligne : positions relatives, pas un tracé routier. Les fiches sans GPS appartiennent au site voisin.','مخطط دون اتصال للمواقع النسبية، وليس مساراً طرقياً. البطاقات دون إحداثيات تابعة للمعلم المجاور.')));
   host.append(frame);
+  // Each journey leg, visible without opening an accordion. Distances and durations are cached.
+  const allLegs=siraRouteSegments(c).flatMap(segment=>segment.hops);
+  const legList=create('ol',undefined,'sira-leg-list');legList.id='sira-leg-list';
+  host.append(create('h4',t('Distances et durées entre chaque étape','المسافات والمدد بين كل محطة')));
+  let cumMeters=0,cumSeconds=0,known=true;
+  for(const [index,hop] of allLegs.entries()){
+    const item=create('li',undefined,'sira-leg');
+    if(hop.estimate){cumMeters+=hop.estimate.meters;cumSeconds+=hop.estimate.seconds;}else known=false;
+    const text=create('div',undefined,'sira-leg-text');
+    text.append(create('strong',String(index+1)+'. '+tr(hop.from.title)+' → '+tr(hop.to.title)),create('p',t('Trajet : ','التنقل: ')+asEstimate(hop.estimate),'sira-leg-metric'));
+    if(known)text.append(create('small',t('Cumul depuis le départ : ','المجموع منذ الانطلاق: ')+asEstimate({meters:cumMeters,seconds:cumSeconds})));
+    item.append(text,link(t('GPS','الملاحة'),hop.url));legList.append(item);
+  }
+  host.append(legList);
+  const missing=c.ids.map(id=>siraById[id]).filter(p=>!p.coord);
+  if(missing.length)host.append(create('p',t('Sites complémentaires sans GPS distinct et sans durée mesurée séparément : ','مواقع إضافية دون إحداثيات مستقلة أو مدة منفصلة: ')+missing.map(p=>tr(p.title)).join(' · ')));
   const nav=create('div',undefined,'sira-segment-list');
   for(const [i,segment] of siraRouteSegments(c).entries()){
     const part=create('div',undefined,'sira-segment');
-    part.append(create('p',segment.stops.map(p=>tr(p.title)).join(' → ')),link(t('Google Maps · tronçon ','خرائط Google · الجزء ')+(i+1),segment.url));
+    part.append(create('p',segment.stops.map(p=>tr(p.title)).join(' → ')+' · '+asEstimate(segment.estimate)),link(t('Google Maps · tronçon ','خرائط Google · الجزء ')+(i+1),segment.url));
     nav.append(part);
   }
   host.append(nav,create('p',t('Navigation externe : Internet ou cartes téléchargées séparément. Les arrêts et accès sont à confirmer.','الملاحة الخارجية تحتاج الإنترنت أو خرائط محمّلة مسبقاً. تحققوا من المحطات والإتاحة.')));
@@ -1460,4 +1480,4 @@ function renderSiraCircuit(){
   const more=create('details');more.append(create('summary',t('Sites complémentaires à confirmer à Médine','معالم إضافية تحتاج إلى تأكيد بالمدينة')),create('p',t('Al-Mustarah, Banu Haram, Ar-Rayah, As-Sajdah, Ad-Dur’, Al-Manaratayn, Misbah : à ajouter avec un guide après vérification de l’accès. Ce ne sont pas des étapes obligatoires.','المستراح وبني حرام والراية والسجدة والدرع والمنارتين ومصباح: تضاف مع مرشد بعد التحقق من الدخول. ليست محطات لازمة.')),link('Saudipedia · المساجد','https://saudipedia.com/en/a-list-of-mosques-where-the-prophet-prayed-in-al-madinah-al-munawwarah'));
   host.append(more,link(t('Voir le programme familial confirmé / proposé','عرض برنامج العائلة المؤكد والمقترح'),'#programme'));
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={siraMyMapsUrl,siraPlaces,siraSources,siraCircuits,siraBasePoints,siraSubsites,siraRouteEntries,siraRoutePoints,siraRouteSegments,siraRouteLinks,siraFullJourney,siraMapLink};
+if(typeof module!=='undefined'&&module.exports)module.exports={siraMetricsSource,siraRouteMetrics,siraEstimate,siraSumLegs,siraMyMapsUrl,siraPlaces,siraSources,siraCircuits,siraBasePoints,siraSubsites,siraRouteEntries,siraRoutePoints,siraRouteSegments,siraRouteLinks,siraFullJourney,siraMapLink};
