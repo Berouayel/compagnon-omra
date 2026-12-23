@@ -401,3 +401,21 @@ test('Nusuk Connect extrait les horaires bilingues sans choisir un type ambigu',
   assert.equal(services.length,22);
   assert.ok(services.every(s=>/^[a-z/-]+$/.test(s[0])&&s[1]&&s[2]));
 });
+
+
+test('Sîra : dix circuits, catalogue bilingue, navigation et état hors ligne',()=>{
+  const {run,ids,storage}=guide('#mes-parcours');
+  assert.equal(ids['stories-view'].hidden,false);
+  assert.equal(run('siraCircuits.length'),10);
+  assert.equal(run('siraPlaces.length'),52);
+  assert.equal(run('siraPlaces.filter(p=>p.coord).length'),46);
+  assert.ok(run('siraPlaces.every(p=>p.title.length===2&&p.desc.length===2&&siraSources[p.source])'));
+  assert.ok(run('siraCircuits.every(c=>c.ids.every(id=>siraById[id]))'));
+  assert.ok(run('siraCircuits.every(c=>siraRouteLinks(c).every(u=>u.startsWith("https://www.google.com/maps/dir/?")))'));
+  assert.ok(run('siraCircuits.find(c=>c.id==="transfert").ids.includes("abwa")'));
+  assert.ok(run('siraById.thawr.coord&&siraById.hira.coord'));
+  run('siraState.visited.hira=true;siraState.notes["hira-day"]="Visite en famille";siraSave()');
+  assert.equal(JSON.parse(storage.get('rafik-sira-v1')).visited.hira,true);
+  ids['language-toggle'].click();
+  assert.ok(ids['sira-circuit'].children[0].textContent.includes('على خطى'));
+});

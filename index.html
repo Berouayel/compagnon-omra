@@ -327,6 +327,10 @@
     #today-hub{display:grid;gap:14px;margin:16px 0}.day-box{border:1px solid var(--edge);padding:16px;border-radius:14px}.day-box h3,.day-box h4{margin:0 0 .5rem}.day-box p:empty{display:none}.day-box .btn{margin-block:4px}.day-box li{margin-block:.35rem}.day-box textarea{width:100%;font:inherit}.day-box [hidden]{display:none!important}#family-map{height:280px;position:relative;z-index:0;margin-block:10px}.city-brief{border-top:1px solid var(--edge);padding-block:12px}.city-brief details{margin-block:5px}.brief-item{padding:7px 0}.brief-item small{display:block}.day-box summary{cursor:pointer}
     .stories-head{padding:clamp(16px,3vw,28px);margin-block-end:14px}
     .stories-head h2,.stories-head>p{margin-top:0}.stories-head [aria-current="page"]{background:var(--pine);color:white}
+    #sira-circuit{padding:14px;border:1px solid var(--edge);border-radius:14px;margin:0 0 18px;background:var(--white)}
+    #sira-circuit h3{margin-top:0}#sira-circuit select,#sira-circuit textarea{width:100%;min-height:44px;box-sizing:border-box;padding:9px;border:1px solid var(--edge);border-radius:8px;font:inherit;color:var(--ink);background:var(--white)}
+    .sira-note{border-inline-start:3px solid #a88b42;padding-inline-start:10px}.sira-map{margin:8px 0;padding:8px;border:1px solid var(--edge);border-radius:9px;background:#eef3e9}.sira-map svg{display:block;width:100%;max-height:310px}.sira-map figcaption,.sira-list small{font-size:.82rem;color:var(--muted)}
+    .sira-list{padding-inline-start:1.3rem}.sira-list>li{padding:10px 0;border-bottom:1px solid var(--edge)}.sira-list p{margin:4px 0 8px}.sira-line{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650}.sira-line input{width:21px;height:21px;flex:none}.sira-line label{cursor:pointer}.sira-status{min-height:1.5em}.sira-progress{font-weight:700}
     #story-list h3{margin:1.5em 0 .4em}.story-row{border-bottom:1px solid var(--edge);padding:.7em 0}
     .story-row summary{font-weight:650;cursor:pointer}.story-row>p{max-width:70ch}.story-path{font-weight:600}
     .story-row blockquote{margin:1em 0;border-inline-start:3px solid var(--pine);padding-inline-start:1em;font-size:1.25em}
@@ -543,6 +547,7 @@
           </details>
           <p data-fr="Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents." data-ar="حدّدوا مكان اللقاء ومرافقاً بالغاً للطفلة في كل خروج. اختاروا نقاط نزول قريبة وفترات راحة للجدّين.">Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents.</p>
           <a class="btn" href="#nusuk" data-fr="Suivre les permis Nusuk" data-ar="متابعة تصاريح نسك">Suivre les permis Nusuk</a>
+          <div class="route-card"><strong data-fr="Circuit complémentaire : sur les traces du Prophète ﷺ" data-ar="مسار تكميلي: على خطى الرسول ﷺ">Circuit complémentaire : sur les traces du Prophète ﷺ</strong><p data-fr="10 circuits, 52 fiches et 46 repères GPS. Le 31 décembre, le grand détour via Badr nécessite l’accord du chauffeur. Vos réservations et permis ne sont pas modifiés." data-ar="10 مسارات و52 بطاقة و46 موقعاً. يوم 31 ديسمبر يحتاج المسار عبر بدر إلى موافقة السائق. لا تغيير على حجوزاتكم وتصاريحكم.">10 circuits, 52 fiches et 46 repères GPS. Le 31 décembre, le grand détour via Badr nécessite l’accord du chauffeur. Vos réservations et permis ne sont pas modifiés.</p><a class="btn" href="#mes-parcours" data-fr="Ouvrir le circuit de la Sîra" data-ar="فتح مسارات السيرة">Ouvrir le circuit de la Sîra</a></div>
           <div id="family-program-days"></div>
         </details>
         <details class="day-box" id="qibla">
@@ -728,10 +733,11 @@
     <section id="guide-panel" aria-label="Mes parcours" hidden>
       <section class="card stories-head">
         <h2 id="stories-title">Mes parcours</h2>
-        <div class="row"><a class="btn" id="stories-tab" href="#mes-parcours">Les 10 récits de visite</a><a class="btn" id="rites-tab" href="#omra">Suivre ma Omra</a></div>
+        <div class="row"><a class="btn" id="stories-tab" href="#mes-parcours" data-fr="Circuit de la Sîra et récits" data-ar="مسارات السيرة والروايات">Circuit de la Sîra et récits</a><a class="btn" id="rites-tab" href="#omra">Suivre ma Omra</a></div>
       </section>
       <div id="stories-view" class="card stories-head" hidden>
         <p id="stories-intro">Choisissez un parcours pour lire son histoire en famille, le verset à méditer et les hadiths qui racontent la scène.</p>
+        <section id="sira-circuit" aria-label="Circuit de la Sîra · مسارات السيرة"></section>
         <div id="story-list"></div>
       </div>
       <div id="rites-view"><button type="button" class="btn" id="ritual-mode"></button><div class="ritual-shortcuts"><a class="btn" href="#rendezvous" id="ritual-meet"></a><a class="btn" href="#hotel" id="ritual-hotel"></a></div>
@@ -936,9 +942,10 @@
   <script src="./family-program.js?v=2"></script>
   <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
+  <script src="./sira-circuit.js?v=1"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=51"></script>
+  <script src="./offline.js?v=52"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1860,6 +1867,7 @@
       updateRitualMode();
       salatPanel.render();
       renderStoryRoutes();
+      renderSiraCircuit();
       for (const id of ['visits-advice','circuit-advice']) {
         const target=byId(id);
         const wasOpen=target.firstElementChild?.open;
