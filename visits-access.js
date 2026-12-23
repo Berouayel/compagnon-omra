@@ -20,8 +20,8 @@ const accessLabels = {
 };
 
 const accessEntry = (ticket,booking,fr,ar,links=[])=>({ticket,booking,note:[fr,ar],links});
-const umrahPermit = [['Permis Omra sur Nusuk','تصريح العمرة عبر نسك'],'https://www.nusuk.sa/service-details/174'];
-const rawdahPermit = [['Créneaux Rawda sur Nusuk','مواعيد الروضة عبر نسك'],'https://www.nusuk.sa/service-details/152'];
+const umrahPermit = [['Permis Omra sur Nusuk','تصريح العمرة عبر نسك'],'https://www.nusuk.sa/fr/service/umrah-permit/'];
+const rawdahPermit = [['Créneaux Rawda sur Nusuk','مواعيد الروضة عبر نسك'],'https://www.nusuk.sa/fr/service/rawdah-permit/'];
 const mobilityHaram = [['Fauteuils et voiturettes du Haram','الكراسي المتحركة والعربات في الحرم'],'https://alharamain.gov.sa/public/?page=faq-fr'];
 
 const visitAccess = {
@@ -34,10 +34,10 @@ const visitAccess = {
     'الصلاة المعتادة في المسجد النبوي دون تذكرة زيارة. للصلاة في الروضة احجزوا موعدًا في نسك لكل زائر مؤهل. للرجال والنساء مواعيد ومسارات منفصلة. اتّبعوا نقطة التجمع المبيّنة في التصريح.',
     [rawdahPermit,[['Consignes de la Rawda','إرشادات زيارة الروضة'],'https://alharamain.gov.sa/public/?page=rawdah-en&site=en']]),
   rawdah:accessEntry('freePass','required',
-    'Demandez un permis gratuit et nominatif dans Nusuk. À l’heure confirmée, rejoignez le point de rassemblement indiqué. Repères publiés le 20 octobre 2026 : hommes de 2 h à fajr et de 11 h 20 à icha (9 h le vendredi pour la seconde plage). Femmes après fajr jusqu’à 11 h (9 h le vendredi), puis après icha jusqu’à 2 h. Le créneau confirmé dans Nusuk fait foi.',
-    'استخرجوا تصريحًا مجانيًا باسم الزائر عبر نسك. اذهبوا إلى نقطة التجمع في الموعد المؤكد. وفق إعلان 20 أكتوبر 2026: الرجال من 02:00 إلى الفجر ومن 11:20 إلى العشاء (09:00 يوم الجمعة للفترة الثانية). النساء بعد الفجر إلى 11:00 (09:00 يوم الجمعة)، وبعد العشاء إلى 02:00. الموعد المؤكد في نسك هو المعتمد.',
+    'Demandez un permis gratuit et nominatif dans Nusuk. Confirmez entre 48 h et 2 h avant la visite. Rejoignez le point de rassemblement 30 min en avance. Repères publiés le 20 octobre 2026 : hommes de 2 h à fajr et de 11 h 20 à icha (9 h le vendredi pour la seconde plage). Femmes après fajr jusqu’à 11 h (9 h le vendredi), puis après icha jusqu’à 2 h. Le créneau confirmé dans Nusuk fait foi.',
+    'استخرجوا تصريحًا مجانيًا باسم الزائر عبر نسك. أكّدوا الحضور بين 48 وساعتين قبل الموعد واحضروا قبل 30 دقيقة. وفق إعلان 20 أكتوبر 2026: الرجال من 02:00 إلى الفجر ومن 11:20 إلى العشاء (09:00 يوم الجمعة للفترة الثانية). النساء بعد الفجر إلى 11:00 (09:00 يوم الجمعة)، وبعد العشاء إلى 02:00. الموعد المؤكد في نسك هو المعتمد.',
     [[['Réserver la Rawdah dans Nusuk','حجز الروضة في نسك'],'https://www.nusuk.sa/rawdah/'],rawdahPermit,
-      [['Permis Rawdah · autre fiche Nusuk','تصريح الروضة · خدمة نسك'],'https://www.nusuk.sa/service-details/151'],
+      [['Permis Rawdah · autre fiche Nusuk','تصريح الروضة · خدمة نسك'],'https://www.nusuk.sa/service/rawdah-permit/'],
       [['Plages annoncées par la SPA','الأوقات المنشورة لدى واس'],'https://spa.gov.sa/en/w2705557']]),
   sira:accessEntry('paid','required',
     'Réservez la visite guidée du musée dans la langue choisie. Le musée indique 40 SAR pour l’entrée standard et 70 SAR pour la formule complète. Les moins de 7 ans et les personnes en situation de handicap bénéficient de la gratuité affichée. Vérifiez les modalités et les places pour votre groupe.',
@@ -212,7 +212,7 @@ const visitAdvice = [
       ['Fixez un point de rencontre pour les groupes hommes et femmes. Réservez le musée dans la bonne langue à un autre horaire, avec du temps pour les files et les déplacements.','حدّدوا نقطة لقاء لمجموعتَي الرجال والنساء. احجزوا المتحف باللغة المطلوبة في وقت آخر مع فسحة للانتظار والتنقل.']
     ],
     sources:[
-      [['Nusuk · règles de la Rawda','نسك · ضوابط الروضة'],'https://www.nusuk.sa/service-details/152'],
+      [['Nusuk · règles de la Rawda','نسك · ضوابط الروضة'],'https://www.nusuk.sa/fr/service/rawdah-permit/'],
       [['Autorité des Deux Saintes Mosquées · voie instantanée','هيئة الحرمين · المسار الفوري'],'https://alharamain.gov.sa/public/?page=nusuk-en'],
       [['Retour de pèlerins · Reddit','تجربة معتمرين · ريديت'],'https://www.reddit.com/r/Umrah/comments/1xjsykr/5_things_i_wish_i_knew_before_my_first_umrah/']
     ]

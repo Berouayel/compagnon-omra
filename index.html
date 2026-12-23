@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="وَأَرِنَا مَنَاسِكَنَا">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./nusuk.css?v=1">
   <style>
     :root{color-scheme:light;--paper:#f4f3ea;--white:#fffef9;--ink:#183a30;--muted:#4c6259;--pine:#123b30;--gold:#f3c377;--edge:#d8e0d7;--lime:#e8eee0;--radius:22px;--control-radius:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
     *{box-sizing:border-box}
@@ -497,6 +498,10 @@
           <a class="btn" href="#hotel" data-fr="Plans hors ligne" data-ar="خرائط دون اتصال">Plans hors ligne</a>
           <button type="button" class="btn alarm-trigger" id="alarm-shortcut" data-fr="SOS Famille" data-ar="تنبيه العائلة">SOS Famille</button>
         </div>
+        <details id="nusuk">
+          <summary><strong data-fr="Nusuk · Permis et rendez-vous" data-ar="نسك · التصاريح والمواعيد">Nusuk · Permis et rendez-vous</strong><span id="ns-summary"></span><span id="ns-action" aria-live="polite"></span></summary>
+          <div id="ns-body"><a href="https://www.nusuk.sa/">Nusuk · نسك</a></div>
+        </details>
         <details class="day-box" id="travel-booking" open>
           <summary><strong data-fr="Vols, hôtels et transferts" data-ar="الرحلات الجوية والفنادق والتنقلات">Vols, hôtels et transferts</strong></summary>
           <p data-fr="Horaires locaux indiqués sur le billet Royal Air Maroc." data-ar="المواعيد بالتوقيت المحلي حسب تذكرة الخطوط الملكية المغربية.">Horaires locaux indiqués sur le billet Royal Air Maroc.</p>
@@ -537,6 +542,7 @@
             </ul>
           </details>
           <p data-fr="Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents." data-ar="حدّدوا مكان اللقاء ومرافقاً بالغاً للطفلة في كل خروج. اختاروا نقاط نزول قريبة وفترات راحة للجدّين.">Pour chaque sortie, fixer un point de rendez-vous et désigner un adulte avec l’enfant. Prévoir des déposes proches et des pauses assises pour les grands-parents.</p>
+          <a class="btn" href="#nusuk" data-fr="Suivre les permis Nusuk" data-ar="متابعة تصاريح نسك">Suivre les permis Nusuk</a>
           <div id="family-program-days"></div>
         </details>
         <details class="day-box" id="qibla">
@@ -903,8 +909,8 @@
   </main>
   <script src="./content.js?v=45"></script>
   <script src="./rite-tracking.js?v=40"></script>
-  <script src="./travel.js?v=19"></script>
-  <script src="./visits-access.js?v=12"></script>
+  <script src="./travel.js?v=20"></script>
+  <script src="./visits-access.js?v=13"></script>
   <script src="./visit-conditions.js?v=1"></script>
   <script src="./bons-plans.js?v=13"></script>
   <script src="./reviews.js?v=18"></script>
@@ -927,10 +933,11 @@
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
-  <script src="./family-program.js?v=1"></script>
+  <script src="./family-program.js?v=2"></script>
   <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
-  <script src="./offline.js?v=49"></script>
+  <script src="./nusuk.js?v=1"></script>
+  <script src="./offline.js?v=50"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1225,7 +1232,7 @@
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
       const quick={'#depart':'plan','#rendezvous':'meet','#hotel':'hotel','#groupe':'group'}[location.hash];
       if(quick){setPanel('today',null);todayHub.open(quick);return;}
-      const expandable={'#checklist':'bag-panel','#qibla':'qibla','#programme':'programme','#reservations':'travel-booking'}[location.hash];
+      const expandable={'#nusuk':'nusuk','#checklist':'bag-panel','#qibla':'qibla','#programme':'programme','#reservations':'travel-booking'}[location.hash];
       if(expandable){
         setPanel('today',null);
         const target=byId(expandable);
@@ -1846,6 +1853,7 @@
       offlinePackage.render();
       weatherPanel.render();
       todayHub.render();
+      permits?.render();
       haramain.render();
       qibla.render();
       updateRitualMode();
@@ -2127,6 +2135,7 @@
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     renderFamilyProgram(byId('family-program-days'));
     const todayHub=initTodayHub();
+    const permits=window.initNusuk?.();
     const qibla=initQibla({el:byId,t:bilingual});
     for(const rite of ['tawaf','sai']){
       byId('progress-'+rite).addEventListener('click',()=>{

@@ -20,7 +20,7 @@ const travelPlaces = {
     map:'Al Masjid an Nabawi, Madinah',
     story:['Le Prophète ﷺ et ses compagnons ont bâti la première mosquée à cet emplacement après l’Hégire. Le bâtiment actuel résulte de plusieurs agrandissements. La Rawda se trouve dans la partie historique, entre l’emplacement de sa demeure et son minbar.','بنى النبي ﷺ وأصحابه المسجد الأول في هذا الموضع بعد الهجرة. والمبنى الحالي ثمرة توسعات متتابعة. وتقع الروضة الشريفة في الجزء التاريخي بين موضع بيته ومنبره.'],
     visit:['Prévoyez un temps pour prier et découvrir les cours. Réservez les créneaux de la Rawda dans Nusuk, qui organise les visites des hommes et des femmes. Si vous venez en voiture, choisissez un stationnement autorisé à proximité et rejoignez les entrées à pied.','خصّصوا وقتًا للصلاة والتجوّل في الساحات. احجزوا موعد الروضة عبر نسك، الذي ينظّم الزيارات للرجال والنساء. عند القدوم بالسيارة اختاروا موقفًا مسموحًا قرب المسجد وأكملوا سيرًا على الأقدام.'],
-    sources:[[['Histoire de la construction','تاريخ بناء المسجد النبوي'],'https://saudipedia.com/en/architecture-of-prophet%22s-mosque-exhibition'],[['Réservation de la Rawda sur Nusuk','حجز الروضة عبر نسك'],'https://www.nusuk.sa/service-details/152']]
+    sources:[[['Histoire de la construction','تاريخ بناء المسجد النبوي'],'https://saudipedia.com/en/architecture-of-prophet%22s-mosque-exhibition'],[['Réservation de la Rawda sur Nusuk','حجز الروضة عبر نسك'],'https://www.nusuk.sa/fr/service/rawdah-permit/']]
   },
   rawdah:{
     name:['Rawdah · Mosquée du Prophète','الروضة الشريفة · المسجد النبوي'],

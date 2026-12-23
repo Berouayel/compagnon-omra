@@ -12,10 +12,10 @@ const familyProgram = {
       ["17:30","Mosquée du Prophète","المسجد النبوي","Accès libre. Maghrib vers 17:42.","دخول حر. المغرب نحو 17:42.","#lieu/nabawi"]
     ], [["karakMed","baikMed"],["sea","karakMed"]]],
     ["2026-12-29", "Quba, Rawdah et As-Safiyyah", "قباء والروضة والصفية", [
-      ["06:30","Rawdah, créneau proposé pour les femmes","الروضة، موعد مقترح للنساء","Permis gratuit dans Nusuk. Repli le 30 au matin. Confirmer l’accès enfant et la présence dans Nusuk.","تصريح مجاني عبر نسك. الموعد البديل صباح 30 ديسمبر. تحقّقوا من تصريح الطفلة وأكّدوا الحضور في نسك.","https://www.nusuk.sa/en/rawdah/"],
+      ["06:30","Rawdah, créneau proposé pour les femmes","الروضة، موعد مقترح للنساء","Permis gratuit dans Nusuk. Repli le 30 au matin. Vérifier l’accès enfant. Confirmer entre 48 h et 2 h avant. Si 06 h 30 est retenu, se présenter à 06 h.","تصريح مجاني عبر نسك. الموعد البديل صباح 30 ديسمبر. تحقّقوا من تصريح الطفلة وأكّدوا الحضور بين 48 وساعتين قبل الموعد. لموعد 06:30 احضروا الساعة 06:00.","https://www.nusuk.sa/en/rawdah/"],
       ["08:45","Mosquée de Quba","مسجد قباء","Accès libre et gratuit. Dépose courte près de la mosquée.","الدخول مجاني دون موعد. النزول قرب المسجد.","#lieu/quba"],
       ["09:35","Avenue de Quba","جادة قباء","Promenade gratuite, avec halte assise.","جولة مجانية مع استراحة للجلوس."],
-      ["12:45","Rawdah, créneau proposé pour les hommes","الروضة، موعد مقترح للرجال","Permis gratuit dans Nusuk. Repli le 30 après Dhuhr. Confirmer la présence entre 48 h et 2 h avant.","تصريح مجاني عبر نسك. الموعد البديل يوم 30 بعد الظهر. أكّدوا الحضور قبل الموعد بما بين ساعتين و48 ساعة.","https://www.nusuk.sa/en/rawdah/"],
+      ["12:45","Rawdah, créneau proposé pour les hommes","الروضة، موعد مقترح للرجال","Permis gratuit dans Nusuk. Repli le 30 après Dhuhr. Confirmer entre 48 h et 2 h avant. Pour 12 h 45, se présenter à 12 h 15. Privilégier un créneau compatible avec Dhuhr.","تصريح مجاني عبر نسك. الموعد البديل يوم 30 بعد الظهر. أكّدوا الحضور قبل الموعد بما بين ساعتين و48 ساعة. لموعد 12:45 احضروا الساعة 12:15. اختاروا موعدًا يناسب صلاة الظهر.","https://www.nusuk.sa/en/rawdah/"],
       ["16:00","As-Safiyyah, musée de la Création et jardin","متحف قصة الخلق وحديقة الصفية","Billet horodaté conseillé. 25 SAR par visiteur, 175 SAR pour sept. Visite guidée de 35–45 min. Mardi 07:30–23:30.","يُفضّل حجز موعد. 25 ريالاً للفرد و175 للسبعة. الجولة 35–45 دقيقة. الثلاثاء 07:30–23:30.","https://assafiyyah.com/museum/"]
     ], [["son","zaitMed"],["sea","baikMed"]]],
     ["2026-12-30", "Uhud, Qiblatayn et marché des dattes", "أحد والقبلتان وسوق التمور", [
@@ -117,16 +117,16 @@ const familyProgram = {
       ["20:45–21:00","Préparer les affaires du lendemain. Coucher tôt."]
     ],
     [
-      ["05:30–06:15","Fajr au Nabawi et courte lecture pour ceux qui ont récupéré."],
-      ["06:15–07:20","Rawdah vers 06:30 pour les femmes si le permis correspond. Les autres peuvent prendre un temps calme."],
+      ["05:30–06:00","Fajr selon l’horaire local. Pour la Rawdah, vérifier la compatibilité avec le rassemblement."],
+      ["06:00–07:20","Rassemblement à 06:00 pour la Rawdah vers 06:30 pour les femmes si le permis correspond. Les autres peuvent prendre un temps calme."],
       ["07:20–08:20","Petit-déjeuner à l’hôtel."],
       ["08:20–08:45","Van jusqu’à Quba."],
       ["08:45–09:35","Mosquée de Quba, prière si les conditions s’y prêtent et récit de l’Hégire."],
       ["09:35–10:50","Avenue de Quba, pause café et jeu photo de l’enfant du groupe. Marche fractionnable et rendez-vous avec le van."],
       ["10:50–11:15","Retour vers le Nabawi."],
       ["11:15–12:00","Lecture des repères historiques du quartier, à partir de la carte. Assis si besoin, repérer les accès et les grands ensembles du Nabawi."],
-      ["12:10–12:45","Dhuhr au Nabawi."],
-      ["12:45–13:30","Rawdah pour les hommes si le permis correspond. Sinon, prière, lecture ou salâm via l’accès autorisé au Nabawi."],
+      ["12:10–12:45","Dhuhr au Nabawi. Conflit si rassemblement à 12:15 pour la Rawdah, décaler la visite si possible."],
+      ["12:45–13:30","Rawdah pour les hommes si le permis correspond. Rassemblement 30 min avant. Sinon, prière, lecture ou salâm via l’accès autorisé au Nabawi."],
       ["13:30–14:15","Déjeuner simple."],
       ["14:15–15:15","Sieste à l’hôtel."],
       ["15:18–15:40","Asr à proximité."],
@@ -150,7 +150,7 @@ const familyProgram = {
       ["10:25–11:20","Court arrêt historique aux Sept Mosquées si accessible. Sinon, passage commenté depuis le van."],
       ["11:20–11:45","Retour à l’hôtel."],
       ["11:45–12:05","Petite pause jeux de cartes ou dessins près du lobby."],
-      ["12:10–12:50","Dhuhr au Nabawi."],
+      ["12:10–12:50","Dhuhr au Nabawi. Conflit si rassemblement à 12:15 pour la Rawdah, décaler la visite si possible."],
       ["12:50–13:35","Déjeuner."],
       ["13:35–15:15","Sieste ou repos."],
       ["15:18–15:45","Asr près de l’hôtel."],
