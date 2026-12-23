@@ -452,3 +452,11 @@ test('Sîra Google Maps : 17 tronçons contigus, 46 repères, zéro arrêt perdu
   const {ids}=guide('#mes-parcours');
   assert.ok(ids['sira-circuit'].children.some(e=>e.id==='sira-google-maps'));
 });
+
+test('Google My Maps : lien direct en lecture seule depuis la Sîra et le programme familial',()=>{
+  const {siraMyMapsUrl}=require('../sira-circuit.js');
+  const url=new URL(siraMyMapsUrl);assert.equal(url.hostname,'www.google.com');assert.ok(url.pathname.endsWith('/viewer'));assert.equal(url.searchParams.get('mid'),'1FE8gDs1Rr4hJDio2R556IqmhrL7Rg4s');
+  const {ids}=guide('#mes-parcours');const link=ids['sira-circuit'].children.find(e=>e.id==='sira-mymaps-direct');assert.equal(link.href,siraMyMapsUrl);assert.equal(link.rel,'noopener noreferrer');
+  assert.ok(read('index.html').includes(siraMyMapsUrl.replaceAll('&','&amp;')));
+  assert.ok(read('sw.js').includes('./sira-circuit.js?v=3'));
+});

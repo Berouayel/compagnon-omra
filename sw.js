@@ -1,12 +1,12 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v53';
+const version = 'v54';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v52';
+const previousCache = prefix + 'v53';
 const offlineFiles = [
   './', './nusuk-connect.js?v=2', './vendor/ocr/tesseract.min.js', './vendor/ocr/worker.min.js', './vendor/ocr/tesseract-core-lstm.wasm.js', './vendor/ocr/eng.traineddata.gz', './vendor/ocr/fra.traineddata.gz', './vendor/ocr/ara.traineddata.gz', './nusuk.js?v=2', './nusuk.css?v=2', './content.js?v=45', './rite-tracking.js?v=40', './travel.js?v=20', './visits-access.js?v=13', './visit-conditions.js?v=1',
   './bons-plans.js?v=13', './reviews.js?v=18', './circuit.js?v=25', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=18',
-  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=53', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=21', './sira-circuit.js?v=2', './sira-google-maps.kml',
+  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=54', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=18', './story-routes.js?v=21', './sira-circuit.js?v=3', './sira-google-maps.kml',
   './alarm.js?v=35', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=32', './haramain.js?v=45', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './qibla.js?v=35', './dua-audio.js?v=34', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',

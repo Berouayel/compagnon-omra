@@ -1286,6 +1286,7 @@ const siraStatus = {
  option:['Facultatif','اختياري'],tradition:['Attribution traditionnelle','نسبة تقليدية'],
  grotte:['Ascension facultative · GPS au pied','الصعود اختياري · الموقع عند السفح']
 };
+const siraMyMapsUrl = 'https://www.google.com/maps/d/u/0/viewer?mid=1FE8gDs1Rr4hJDio2R556IqmhrL7Rg4s&ll=22.890277770679127%2C39.6086965&z=8';
 const siraKey = 'rafik-sira-v1';
 let siraState={circuit:'med-centre',visited:{},notes:{}};
 let siraLoaded=false;
@@ -1357,6 +1358,9 @@ function renderSiraCircuit(){
   host.replaceChildren();
   host.append(create('h3',t('Sur les traces du Prophète ﷺ','على خطى الرسول ﷺ')),
     create('p',t('10 circuits, 52 fiches dont 46 repères GPS. Programme complémentaire : hôtels, vols, permis et transferts confirmés restent inchangés.','10 مسارات و52 بطاقة منها 46 موقعاً جغرافياً. برنامج تكميلي؛ الفنادق والرحلات والتصاريح والنقل المؤكد دون تغيير.')));
+  const mapDirect=link(t('Ouvrir la carte complète · Google My Maps','فتح الخريطة الكاملة · خرائط Google'),siraMyMapsUrl);
+  mapDirect.id='sira-mymaps-direct';
+  host.append(mapDirect,create('p',t('48 repères sur la carte familiale. Consultation selon les droits Google ; sinon utilisez les liens GPS ci-dessous, qui ne nécessitent pas d’accès à cette carte.','48 موقعاً في خريطة العائلة. العرض حسب صلاحيات Google؛ وإلا استخدموا روابط الملاحة أدناه دون الحاجة إلى صلاحية الخريطة.')));
   // One continuous, ordered navigation index, separate from the day's circuit.
   const full=siraFullJourney(),total=full.reduce((n,g)=>n+g.segments.length,0);
   const journey=create('details',undefined,'sira-journey');journey.id='sira-google-maps';
@@ -1364,8 +1368,8 @@ function renderSiraCircuit(){
     create('p',t(`Les 46 repères GPS et les deux bases sont organisés en ${total} tronçons numérotés. Ouvrez-les dans l’ordre ; chaque tronçon reprend à l’arrivée du précédent. Les alternatives restent facultatives.`,`46 موقعاً جغرافياً ونقطتا انطلاق موزعة على ${total} جزءاً مرقماً. افتحوها بالترتيب؛ يبدأ كل جزء من نهاية الجزء السابق. تبقى البدائل اختيارية.`)));
   const exports=create('div',undefined,'row');
   const kml=link(t('Télécharger la carte KML (48 repères)','تنزيل خريطة KML (48 نقطة)'),'./sira-google-maps.kml');kml.setAttribute('download','Rafik-Omra-Sira.kml');
-  exports.append(kml,link(t('Ouvrir Google My Maps','فتح خرائطي من Google'),'https://www.google.com/mymaps'));
-  journey.append(exports,create('p',t('Pour afficher tous les points ensemble dans Google Maps : sur ordinateur, créez une carte dans My Maps, puis importez le fichier KML. La carte donne les repères, et les liens ci-dessous calculent les trajets routiers ou piétons dans Google Maps.','لعرض جميع النقاط معاً في خرائط Google: أنشئوا خريطة في خرائطي على الكمبيوتر ثم استوردوا ملف KML. تعرض الخريطة المواقع، وتحسب الروابط أدناه المسارات بالسيارة أو مشياً.')));
+  exports.append(link(t('Consulter la carte complète','عرض الخريطة الكاملة'),siraMyMapsUrl),kml);
+  journey.append(exports,create('p',t('La carte familiale est déjà créée : ouvrez-la directement avec un compte autorisé. Le fichier KML reste une solution de secours importable sur ordinateur. Les liens ci-dessous calculent les trajets routiers ou piétons dans Google Maps.','تم إنشاء خريطة العائلة: افتحوها مباشرة من حساب مصرح له. ملف KML خيار احتياطي للاستيراد على الكمبيوتر. تحسب الروابط أدناه المسارات بالسيارة أو مشياً.')));
   for(const group of full){
     const day=create('details',undefined,'sira-journey-day');
     day.append(create('summary',tr(group.circuit.date)+' · '+tr(group.circuit.title)),create('p',tr(group.circuit.note),'sira-note'));
@@ -1456,4 +1460,4 @@ function renderSiraCircuit(){
   const more=create('details');more.append(create('summary',t('Sites complémentaires à confirmer à Médine','معالم إضافية تحتاج إلى تأكيد بالمدينة')),create('p',t('Al-Mustarah, Banu Haram, Ar-Rayah, As-Sajdah, Ad-Dur’, Al-Manaratayn, Misbah : à ajouter avec un guide après vérification de l’accès. Ce ne sont pas des étapes obligatoires.','المستراح وبني حرام والراية والسجدة والدرع والمنارتين ومصباح: تضاف مع مرشد بعد التحقق من الدخول. ليست محطات لازمة.')),link('Saudipedia · المساجد','https://saudipedia.com/en/a-list-of-mosques-where-the-prophet-prayed-in-al-madinah-al-munawwarah'));
   host.append(more,link(t('Voir le programme familial confirmé / proposé','عرض برنامج العائلة المؤكد والمقترح'),'#programme'));
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={siraPlaces,siraSources,siraCircuits,siraBasePoints,siraSubsites,siraRouteEntries,siraRoutePoints,siraRouteSegments,siraRouteLinks,siraFullJourney,siraMapLink};
+if(typeof module!=='undefined'&&module.exports)module.exports={siraMyMapsUrl,siraPlaces,siraSources,siraCircuits,siraBasePoints,siraSubsites,siraRouteEntries,siraRoutePoints,siraRouteSegments,siraRouteLinks,siraFullJourney,siraMapLink};
