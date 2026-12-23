@@ -489,3 +489,12 @@ test('Sîra : 56 distances et durées routées, totaux et cumul cohérents pour 
   assert.ok(ids['sira-circuit'].children.find(e=>e.id==='sira-estimate-total').children[1].textContent.includes('كم'));
   assert.ok(read('sw.js').includes('./sira-circuit.js?v=4'));
 });
+
+test('sans Internet, le guide distingue le cache local des alertes non envoyées',async()=>{
+  const {ids,confirmed}=guide('#alerte');
+  assert.equal(ids['offline-network-warning'].hidden,false);
+  assert.match(ids['offline-network-warning'].textContent,/Hors connexion/);
+  await ids['alarm-send'].onclick();
+  assert.match(ids['alarm-status'].textContent,/Alerte NON envoyée/);
+  assert.equal(confirmed(),0);
+});

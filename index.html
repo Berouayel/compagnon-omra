@@ -61,6 +61,7 @@
       min-height:46px;color:var(--ink);font-weight:700;line-height:1.2}
     .panels button[aria-pressed="true"]{background:var(--pine);color:white;box-shadow:0 1px 3px #183a3033}
     #offline-state{font-size:.82rem;color:#355446;font-weight:650}
+    #offline-network-warning{padding:10px 12px;margin:8px 0;background:#fff3da;color:#633800;border:1px solid #e7c58c;border-radius:10px;font-size:.85rem;overflow-wrap:anywhere}
     #offline-state:empty{display:none}
     #offline-state:not(:empty){padding:4px 9px;border-radius:8px;background:#e6ede1}
     .steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 13px;padding:0}
@@ -494,6 +495,7 @@
       </nav>
       <span id="offline-state" role="status"></span>
     </div>
+    <p id="offline-network-warning" role="status" hidden></p>
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
       <h2 id="today-title" tabindex="-1">Aujourd’hui</h2>
       <p id="today-intro">Programme conseillé, adaptable aux horaires du groupe de 7.</p>
@@ -937,7 +939,7 @@
   <script src="./haram-map.js?v=40"></script>
   <script src="./stay.js?v=37"></script>
   <script src="./dua-audio.js?v=34"></script>
-  <script src="./alarm.js?v=35"></script>
+  <script src="./alarm.js?v=36"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=32"></script>
@@ -947,7 +949,7 @@
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=55"></script>
+  <script src="./offline.js?v=56"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {

@@ -124,6 +124,11 @@ function initFamilyAlarm(ui,session,api){
     catch{if(session()===s)notify(['Position non transmise. Actualisez-la avec une connexion.','لم يُرسل الموقع. أعد المحاولة عند الاتصال.']);}
   }
   async function send(existing){
+    if(navigator.onLine===false){
+      notify(['Alerte NON envoyée : aucune connexion. Rétablissez Internet et réessayez, ou contactez un proche par un autre moyen.','لم يُرسل التنبيه: لا يوجد اتصال. أعد الاتصال وحاول مجددًا أو اطلب المساعدة بطريقة أخرى.']);
+      el('alarm-status').scrollIntoView({block:'nearest'});
+      return;
+    }
     const s=session();if(!s){location.hash='groupe';return;}
     if(busy)return;
     if(!existing&&!confirm(t('Alerter votre famille et partager votre position actuelle ?','هل تريد تنبيه عائلتك ومشاركة موقعك الحالي؟')))return;

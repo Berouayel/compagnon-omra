@@ -1,5 +1,5 @@
 function createOfflinePackage({byId,bilingual,numeral}) {
-  const version='v55';
+  const version='v56';
   const worker=navigator.serviceWorker;
   const button=byId('prepare-offline');
   let status='idle';
@@ -20,11 +20,19 @@ function createOfflinePackage({byId,bilingual,numeral}) {
     button.disabled=inProgress||status==='unavailable';
     const ready=status==='ready';
     byId('offline-state').textContent=ready?bilingual(['Guide prêt hors connexion','الدليل جاهز دون اتصال']):'';
+    const network=byId('offline-network-warning');
+    if(network){
+      network.hidden=navigator.onLine!==false;
+      network.textContent=network.hidden?'':bilingual([
+        'Hors connexion · Le guide téléchargé reste utilisable. Le partage GPS, les alertes familiales et les services en temps réel nécessitent Internet.',
+        'دون اتصال · يبقى الدليل المحفوظ متاحًا. مشاركة الموقع والتنبيهات العائلية والخدمات الفورية تحتاج إلى الإنترنت.'
+      ]);
+    }
     const detail=byId('offline-package-status');
     detail.textContent=ready?
       numeral(cached)+' / '+numeral(total)+' · '+bilingual([
-        'Guide complet sur cet appareil. Les fonds de carte et les photos distantes se chargent avec Internet.',
-        'الدليل كامل على هذا الجهاز. تُحمّل خلفيات الخرائط والصور الخارجية عند الاتصال بالإنترنت.'
+        'Guide complet sur cet appareil. Les fonds de carte, les photos distantes, le partage GPS et les alertes familiales nécessitent Internet.',
+        'الدليل كامل على هذا الجهاز. تحتاج خلفيات الخرائط والصور الخارجية ومشاركة الموقع والتنبيهات العائلية إلى الإنترنت.'
       ]):bilingual(descriptions[status]);
   }
 
@@ -74,6 +82,9 @@ function createOfflinePackage({byId,bilingual,numeral}) {
   }
 
   function start() {
+    window.addEventListener('online',render);
+    window.addEventListener('offline',render);
+    render();
     if (!worker||!isSecureContext) {
       status='unavailable';
       render();

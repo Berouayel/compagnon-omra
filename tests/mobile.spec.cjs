@@ -166,6 +166,12 @@ test('les raccourcis, la qibla et la progression utilisent les données du guide
   await page.locator('#show-today').click();
   await expect(progress).toBeHidden();
   await expect(page.locator('#qibla-bearing')).toHaveText(/\d+° من الشمال الجغرافي/);
+  await expect(page.locator('#offline-network-warning')).toBeVisible();
+  await page.locator('#alarm-shortcut').click();
+  await expect(page.locator('#alarm-status')).toContainText('لم يُرسل التنبيه');
+  await expect(page).toHaveURL(/#aujourdhui$/);
+  await context.setOffline(false);
+  await expect(page.locator('#offline-network-warning')).toBeHidden();
   await page.locator('#alarm-shortcut').click();
   await expect(page).toHaveURL(/#groupe$/);
 });
