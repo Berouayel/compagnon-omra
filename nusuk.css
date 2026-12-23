@@ -35,3 +35,12 @@
 @media(max-width:480px){#ns-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ns-body .ns-links{grid-template-columns:1fr}#ns-body .ns-form{padding:10px}}
 #ns-body .ns-steps li{padding-inline-start:5px}
 #ns-body .ns-steps svg{width:28px;height:28px;vertical-align:middle;margin-inline-end:8px;color:#276646}
+#ns-catalog-list,#ns-trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;max-height:420px;overflow:auto}
+#ns-body .ns-service{border:1px solid #c1d4c7;border-radius:10px;padding:10px;display:grid;gap:5px;background:white}
+#ns-body .ns-service small{color:#405b50;line-height:1.4}
+#ns-body .ns-service a{font-size:.91rem;font-weight:650}
+#ns-body textarea{width:100%;min-height:76px;font:inherit;border:1px solid #9caf9d;border-radius:8px;padding:8px}
+#ns-body #ns-candidate[hidden]{display:none}
+#ns-body #ns-candidate{padding:10px;margin-block:10px;border:1px solid #c1d4c7;border-radius:10px}
+#ns-body #ns-apply,#ns-body #ns-trip-add{background:#123b30;color:white;width:100%}
+.ns-program .ns-overlap{color:#75441c;background:#fff0d3;border-radius:6px;padding:6px}

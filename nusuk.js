@@ -8,7 +8,7 @@ window.initNusuk = function () {
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const stamp=v=>new Intl.DateTimeFormat(arabic()?'ar-SA':'fr-FR',{timeZone:'Asia/Riyadh',calendar:'gregory',numberingSystem:'latn',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(v);
   const ms=v=>Date.parse(v+':00+03:00');
-  const valid=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)&&v>='2026-12-26T00:00'&&v<='2027-01-07T23:59'&&Number.isFinite(ms(v));
+  const valid=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)&&v>='2026-12-26T00:00'&&v<='2027-01-07T23:59'&&Number.isFinite(ms(v))&&new Date(ms(v)+3*hour).toISOString().slice(0,16)===v;
   let current=0,failed=false,watch=null,gps='',people;
   const empty=()=>({name:'',group:'',child:false,adult:'',raw:'',omra:'',confirmed:false,skip:false});
   function read(){
@@ -58,12 +58,13 @@ window.initNusuk = function () {
       card.querySelector('.ns-program')?.remove();
       card.querySelector('summary .ns-count')?.remove();
       for(const li of card.querySelectorAll('.family-timeline li'))li.classList.remove('ns-overlap');
-      if(!items.length)continue;
+      const outings=window.NusukConnect.readTrips().filter(x=>x.at.slice(0,10)===card.dataset.date);
+      if(!items.length&&!outings.length)continue;
       const box=document.createElement('div');box.className='ns-program';
       const title=document.createElement('strong');
       title.textContent=t('Nusuk · Vos horaires prioritaires','نسك · الأولوية لمواعيدكم');
       box.append(title);
-      const badge=document.createElement('span');badge.className='ns-count';badge.textContent=' · '+t('Nusuk','نسك')+' '+items.length;
+      const badge=document.createElement('span');badge.className='ns-count';badge.textContent=' · '+t('Nusuk','نسك')+' '+(items.length+outings.length);
       card.querySelector('summary').append(badge);
       for(const e of items){
         const row=document.createElement('p');
@@ -75,6 +76,18 @@ window.initNusuk = function () {
           if(parts?.length!==2)continue;
           const [a,b]=parts.map(v=>ms(e.day+'T'+v));
           if(start<b&&e.at>=a&&!/Rawdah (pour|vers)|pour la Rawdah vers|Tawaf, sept/.test(li.textContent))li.classList.add('ns-overlap');
+        }
+      }
+      for(const x of outings){
+        const at=ms(x.at),end=at+x.duration*60000,row=document.createElement('p');
+        const conflict=items.some(e=>at<e.at+hour/2&&end>e.at-hour/2);
+        row.textContent=t('Excursion personnelle · ','جولة شخصية · ')+x.title+' · '+stamp(at)+' · '+x.duration+' min'+(conflict?t(' · Vérifier le conflit avec un permis',' · راجع التعارض مع التصريح'):'');
+        if(conflict)row.className='ns-overlap';box.append(row);
+        for(const li of card.querySelectorAll('.family-timeline li')){
+          const parts=li.querySelector('bdi')?.textContent.split('–');
+          if(parts?.length!==2)continue;
+          const [a,b]=parts.map(v=>ms(x.at.slice(0,10)+'T'+v));
+          if(at<b&&end>a)li.classList.add('ns-overlap');
         }
       }
       const note=document.createElement('p');
@@ -100,7 +113,7 @@ window.initNusuk = function () {
     }
     if(p.child&&!p.adult.trim())el('ns-alerts').append(t('Précisez qui accompagnera l’enfant en cas de refus.','حدّد مرافق الطفل إن تعذّر الدخول.'));
     if(p.raw&&!p.group)el('ns-alerts').append(t(' Vérifier le parcours hommes ou femmes.',' تحقّق من مسار الرجال أو النساء.'));
-    el('ns-cal').disabled=!all.some(e=>e.i===current&&e.at>now);
+    el('ns-cal').disabled=!all.some(e=>e.i===current&&e.at>now)&&!window.NusukConnect.readTrips().some(x=>ms(x.at)>now);
     el('ns-confirm').disabled=!p.raw;
     itinerary(all);
   }
@@ -109,7 +122,7 @@ window.initNusuk = function () {
     const existing=new Set([...body.querySelectorAll('details[open]')].map(n=>n.id));
     const field=(k,title)=>`<label>${title}<input type="datetime-local" id="ns-${k}" data-field="${k}" min="2026-12-26T00:00" max="2027-01-07T23:59" value="${esc(p[k])}" dir="ltr"></label>`;
     body.innerHTML=`
-      <div class="ns-links">${link('https://onelink.to/nusuk',t('Installer Nusuk','تحميل نسك'))}${link(rawLink,t('Réserver la Rawdah','حجز الروضة'))}${link(omraLink,t('Permis Omra','تصريح العمرة'))}</div>
+      <div class="ns-links">${link('https://onelink.to/nusukportal1',t('Installer Nusuk','تحميل نسك'))}${link(rawLink,t('Réserver la Rawdah','حجز الروضة'))}${link(omraLink,t('Permis Omra','تصريح العمرة'))}</div>
       <p id="ns-store"></p>
       <details id="ns-help"><summary>${t('Comment réserver en 3 étapes','طريقة الحجز في ٣ خطوات')}</summary>
         <ol class="ns-steps"><li>${t('Ouvrez Nusuk et connectez-vous. Vérifiez les accompagnants éligibles, y compris les enfants.','سجّل الدخول إلى نسك وتحقّق من أهلية المرافقين بمن فيهم الأطفال.')}</li>
@@ -128,12 +141,12 @@ window.initNusuk = function () {
         <label id="ns-adult" ${p.child?'':'hidden'}>${t('Adulte de relais si accès refusé','المرافق البديل إذا تعذّر الدخول')}<input maxlength="24" data-field="adult" value="${esc(p.adult)}"></label>
         <p class="ns-hint">${t('Heure saoudienne (UTC+3). Saisissez uniquement les créneaux obtenus dans Nusuk. Effacez le champ en cas d’annulation.','بتوقيت السعودية. أدخل المواعيد المحجوزة في نسك فقط وامسح الموعد عند إلغائه.')}</p>
         ${field('raw',t('Rawdah · créneau réservé','الروضة · موعد محجوز'))}
-        <label class="ns-check"><input type="checkbox" id="ns-confirm" data-field="confirmed" ${p.confirmed?'checked':''}>${t('Présence confirmée dans Nusuk · QR reçu','أكّدت الحضور في نسك واستلمت الرمز')}</label>
+        <label class="ns-check"><input type="checkbox" id="ns-confirm" data-field="confirmed" ${p.confirmed?'checked':''}>${t('Présence confirmée dans Nusuk (QR à vérifier)','أكّدت الحضور في نسك (تحقّق من الرمز)')}</label>
         <label class="ns-check"><input type="checkbox" id="ns-skip" data-field="skip" ${p.skip?'checked':''} ${p.raw?'disabled':''}>${t('Visite non prévue ou non éligible','الزيارة غير مقررة أو غير مؤهل')}</label>
         ${field('omra',t('Omra · horaire du permis délivré','العمرة · موعد التصريح الصادر'))}
         <div id="ns-alerts" role="status"></div>
         <button type="button" id="ns-cal">${t('Exporter mes rappels (.ics)','تصدير التذكيرات (.ics)')}</button>
-        <p class="ns-small">${t('Importez le fichier dans votre agenda et vérifiez les alertes. Pour la Rawdah, rappels à 48 h, 6 h et 2 h, puis 30 min avant. À 2 h, la confirmation est déjà close. Après modification, remplacez les anciens événements.','استورد الملف إلى التقويم وتحقّق من التنبيهات. تذكير قبل 48 و6 وساعتين ثم 30 دقيقة. عند بقاء ساعتين ينتهي التأكيد. استبدل المواعيد القديمة بعد التغيير.')}</p>
+        <p class="ns-small">${t('Importez le fichier dans votre agenda et vérifiez les alertes. Les excursions personnelles ont un rappel à 1 h. Pour la Rawdah, rappels à 48 h, 6 h et 2 h, puis 30 min avant. À 2 h, la confirmation est déjà close. Après modification, remplacez les anciens événements.','استورد الملف إلى التقويم وتحقّق من التنبيهات. تذكير الجولات قبل ساعة. تذكير قبل 48 و6 وساعتين ثم 30 دقيقة. عند بقاء ساعتين ينتهي التأكيد. استبدل المواعيد القديمة بعد التغيير.')}</p>
       </div>
       <p>${t('Propositions uniquement · 29 déc. à 06 h 30 (femmes) et 12 h 45 (hommes), repli le 30. Omra le 31 à 20 h 50.','مجرد اقتراحات · 29 ديسمبر 06:30 للنساء و12:45 للرجال والبديل يوم 30. العمرة يوم 31 الساعة 20:50.')}</p>
       <a href="#programme">${t('Voir les horaires et conflits dans le programme','عرض المواعيد والتعارضات في البرنامج')}</a>
@@ -148,6 +161,12 @@ window.initNusuk = function () {
       '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zm6 4v6m4-6v6m3-6v6"/>'
     ];
     body.querySelectorAll('.ns-steps li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+icons[i]+'</svg>'));
+    window.NusukConnect.mount(body,{refresh,apply(k,v,status){
+      const p=people[current];
+      if(p[k]&&p[k]!==v&&!window.confirm(t('Remplacer le rendez-vous dans Rafik uniquement ?','استبدال الموعد في رفيق فقط؟')))return;
+      if(k==='raw'&&(p.raw!==v||status==='pending')){p.confirmed=false;p.skip=false;}
+      p[k]=v;save();render();el('ns-import').open=true;el('ns-scan-status').textContent=t('Rendez-vous ajouté localement.','تمت إضافة الموعد محليًا.');
+    }});
     for(const id of existing)if(el(id))el(id).open=true;
     refresh();geoText();
   }
@@ -164,6 +183,13 @@ window.initNusuk = function () {
         if(at<=now+n*60000||raw&&p.confirmed&&n>120)continue;
         lines.push('BEGIN:VALARM','TRIGGER:-PT'+n+'M','ACTION:DISPLAY','DESCRIPTION:'+desc,'END:VALARM');
       }
+      lines.push('END:VEVENT');
+    }
+    for(const x of window.NusukConnect.readTrips()){
+      const at=ms(x.at);if(at<=now)continue;
+      const safe=x.title.replace(/[\\;,]/g,c=>'\\'+c).replace(/[\r\n]/g,' ');
+      lines.push('BEGIN:VEVENT','UID:rafik-tour-'+x.id+'@berouayel.github.io','DTSTAMP:'+iso(now),'DTSTART:'+iso(at),'DTEND:'+iso(at+x.duration*60000),'SUMMARY:'+safe);
+      if(at>now+hour)lines.push('BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:'+t('Excursion personnelle','جولة شخصية'),'END:VALARM');
       lines.push('END:VEVENT');
     }
     lines.push('END:VCALENDAR','');

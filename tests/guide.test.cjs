@@ -386,3 +386,18 @@ test('un avis officiel ouvre les infos du Haram et ne déclenche pas le SOS fami
   handlers.notificationclick({waitUntil,notification:{data:shown[0].data,close(){}}});await result;
   assert.deepEqual(opened,[site+'#infos-haramain']);
 });
+
+test('Nusuk Connect extrait les horaires bilingues sans choisir un type ambigu',()=>{
+  const {parse,valid,services}=require('../nusuk-connect.js');
+  assert.deepEqual(parse('29 Dec 2026\n06:00 PM\nAwaiting Confirmation'),{dates:['2026-12-29'],times:['18:00'],kind:'',status:'pending'});
+  assert.deepEqual(parse('الروضة ٢٩ ديسمبر ٢٠٢٦ ٠٦:٠٠ م'),{dates:['2026-12-29'],times:['18:00'],kind:'raw',status:null});
+  assert.equal(parse('29 décembre 2026 18h00').times[0],'18:00');
+  assert.equal(parse('06/01/2027 10:30').dates.length,2);
+  assert.equal(parse('29 Dec 2026 06:00 PM 05:00 PM').times.length,2);
+  assert.equal(parse('31 Feb 2026 18:00').dates.length,0);
+  assert.equal(valid('2026-12-29T18:00'),true);
+  assert.equal(valid('2026-12-29T24:00'),false);
+  assert.equal(valid('2027-01-08T18:00'),false);
+  assert.equal(services.length,22);
+  assert.ok(services.every(s=>/^[a-z/-]+$/.test(s[0])&&s[1]&&s[2]));
+});
