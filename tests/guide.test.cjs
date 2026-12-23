@@ -419,3 +419,36 @@ test('Sîra : dix circuits, catalogue bilingue, navigation et état hors ligne',
   ids['language-toggle'].click();
   assert.ok(ids['sira-circuit'].children[0].textContent.includes('على خطى'));
 });
+
+test('Sîra Google Maps : 17 tronçons contigus, 46 repères, zéro arrêt perdu',()=>{
+  const {siraPlaces,siraFullJourney,siraRouteEntries,siraSubsites}=require('../sira-circuit.js');
+  const groups=siraFullJourney();
+  const segments=groups.flatMap(g=>g.segments);
+  assert.equal(segments.length,17);
+  assert.deepEqual(segments.map(s=>s.number),Array.from({length:17},(_,i)=>i+1));
+  const pins=new Set();
+  for(const g of groups){
+    const covered=g.segments.flatMap((s,i)=>i?s.stops.slice(1):s.stops);
+    assert.deepEqual(covered.map(p=>p.id),siraRouteEntries(g.circuit).map(p=>p.id));
+    for(const s of g.segments){
+      assert.ok(s.stops.length>=2&&s.stops.length<=5);
+      const route=new URL(s.url);assert.equal(route.hostname,'www.google.com');assert.equal(route.pathname,'/maps/dir/');
+      assert.equal(route.searchParams.get('origin'),s.stops[0].coord.join(','));
+      assert.equal(route.searchParams.get('destination'),s.stops.at(-1).coord.join(','));
+      assert.deepEqual((route.searchParams.get('waypoints')||'').split('|').filter(Boolean),s.stops.slice(1,-1).map(p=>p.coord.join(',')));
+      assert.equal(s.hops.length,s.stops.length-1);
+      for(const h of s.hops){const q=new URL(h.url).searchParams;assert.equal(q.get('origin'),h.from.coord.join(','));assert.equal(q.get('destination'),h.to.coord.join(','));assert.equal(q.has('waypoints'),false);}
+      s.stops.forEach(p=>pins.add(p.id));
+    }
+  }
+  for(let i=1;i<segments.length;i++)assert.equal(segments[i-1].stops.at(-1).id,segments[i].stops[0].id);
+  assert.equal(pins.size,48);
+  for(const p of siraPlaces)assert.equal(pins.has(p.id),!!p.coord);
+  const kml=read('sira-google-maps.kml');
+  assert.equal((kml.match(/<Placemark id=/g)||[]).length,48);
+  for(const id of pins)assert.ok(kml.includes(`<Placemark id="${id}">`));
+  for(const id of Object.keys(siraSubsites))assert.ok(kml.includes(siraPlaces.find(p=>p.id===id).title[0].replaceAll('&','&amp;')));
+  assert.ok(read('sw.js').includes("'./sira-google-maps.kml'"));
+  const {ids}=guide('#mes-parcours');
+  assert.ok(ids['sira-circuit'].children.some(e=>e.id==='sira-google-maps'));
+});

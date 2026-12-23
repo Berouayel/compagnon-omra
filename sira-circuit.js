@@ -1304,22 +1304,38 @@ function siraLoad(){
 function siraSave(){
   try{localStorage.setItem(siraKey,JSON.stringify(siraState));return true;}catch{return false;}
 }
-function siraRoutePoints(circuit){
+// Route entries have stable names and coordinates; unlocated sub-sites are retained
+// as historical notes, never represented by invented GPS coordinates.
+const siraBasePoints={
+ med:{id:'base-med',title:['Base à Médine','نقطة الانطلاق بالمدينة'],coord:siraHotels.med},
+ mek:{id:'base-mek',title:['Base à La Mecque','نقطة الانطلاق بمكة'],coord:siraHotels.mek}
+};
+const siraSubsites={rawda:'nabawi',archers:'uhud',haramsites:'haram',hashim:'birth',jamarat:'mina',wadiwaj:'ibnabbas'};
+function siraRouteEntries(circuit){
   const from=circuit.id.startsWith('med-')||circuit.id==='transfert'?'med':'mek';
   const to=circuit.id==='transfert'?'mek':from;
-  return [siraHotels[from],...circuit.ids.map(id=>siraById[id]?.coord).filter(Boolean),siraHotels[to]];
+  return [siraBasePoints[from],...circuit.ids.map(id=>siraById[id]).filter(p=>p.coord),siraBasePoints[to]];
 }
-function siraRouteLinks(circuit){
-  const points=siraRoutePoints(circuit);
-  // Break long routes into segments compatible with mobile Maps waypoint limits.
-  const links=[];
+function siraRoutePoints(circuit){return siraRouteEntries(circuit).map(p=>p.coord);}
+function siraDirections(points,mode){
+  const p=new URLSearchParams({api:'1',origin:points[0].coord.join(','),destination:points.at(-1).coord.join(','),travelmode:mode});
+  if(points.length>2)p.set('waypoints',points.slice(1,-1).map(v=>v.coord.join(',')).join('|'));
+  return 'https://www.google.com/maps/dir/?'+p.toString();
+}
+function siraRouteSegments(circuit){
+  const points=siraRouteEntries(circuit),segments=[];
+  // Google Maps URLs: mobile browsers support at most 3 intermediate stops.
+  // The final point of each part becomes the origin of the next part.
   for(let start=0;start<points.length-1;start+=4){
-    const part=points.slice(start,start+5);
-    const p=new URLSearchParams({api:'1',origin:part[0].join(','),destination:part.at(-1).join(','),travelmode:circuit.mode});
-    if(part.length>2)p.set('waypoints',part.slice(1,-1).map(v=>v.join(',')).join('|'));
-    links.push('https://www.google.com/maps/dir/?'+p.toString());
+    const stops=points.slice(start,start+5);
+    segments.push({stops,url:siraDirections(stops,circuit.mode),hops:stops.slice(1).map((to,i)=>({from:stops[i],to,url:siraDirections([stops[i],to],circuit.mode)}))});
   }
-  return links;
+  return segments;
+}
+function siraRouteLinks(circuit){return siraRouteSegments(circuit).map(s=>s.url);}
+function siraFullJourney(){
+  let number=0;
+  return siraCircuits.map(c=>({circuit:c,segments:siraRouteSegments(c).map(segment=>({...segment,number:++number}))}));
 }
 function siraMapLink(p){
   return p.coord?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.coord.join(',')):null;
@@ -1341,6 +1357,31 @@ function renderSiraCircuit(){
   host.replaceChildren();
   host.append(create('h3',t('Sur les traces du Prophète ﷺ','على خطى الرسول ﷺ')),
     create('p',t('10 circuits, 52 fiches dont 46 repères GPS. Programme complémentaire : hôtels, vols, permis et transferts confirmés restent inchangés.','10 مسارات و52 بطاقة منها 46 موقعاً جغرافياً. برنامج تكميلي؛ الفنادق والرحلات والتصاريح والنقل المؤكد دون تغيير.')));
+  // One continuous, ordered navigation index, separate from the day's circuit.
+  const full=siraFullJourney(),total=full.reduce((n,g)=>n+g.segments.length,0);
+  const journey=create('details',undefined,'sira-journey');journey.id='sira-google-maps';
+  journey.append(create('summary',t('Google Maps · trajet complet de A à Z','خرائط Google · المسار الكامل')),
+    create('p',t(`Les 46 repères GPS et les deux bases sont organisés en ${total} tronçons numérotés. Ouvrez-les dans l’ordre ; chaque tronçon reprend à l’arrivée du précédent. Les alternatives restent facultatives.`,`46 موقعاً جغرافياً ونقطتا انطلاق موزعة على ${total} جزءاً مرقماً. افتحوها بالترتيب؛ يبدأ كل جزء من نهاية الجزء السابق. تبقى البدائل اختيارية.`)));
+  const exports=create('div',undefined,'row');
+  const kml=link(t('Télécharger la carte KML (48 repères)','تنزيل خريطة KML (48 نقطة)'),'./sira-google-maps.kml');kml.setAttribute('download','Rafik-Omra-Sira.kml');
+  exports.append(kml,link(t('Ouvrir Google My Maps','فتح خرائطي من Google'),'https://www.google.com/mymaps'));
+  journey.append(exports,create('p',t('Pour afficher tous les points ensemble dans Google Maps : sur ordinateur, créez une carte dans My Maps, puis importez le fichier KML. La carte donne les repères, et les liens ci-dessous calculent les trajets routiers ou piétons dans Google Maps.','لعرض جميع النقاط معاً في خرائط Google: أنشئوا خريطة في خرائطي على الكمبيوتر ثم استوردوا ملف KML. تعرض الخريطة المواقع، وتحسب الروابط أدناه المسارات بالسيارة أو مشياً.')));
+  for(const group of full){
+    const day=create('details',undefined,'sira-journey-day');
+    day.append(create('summary',tr(group.circuit.date)+' · '+tr(group.circuit.title)),create('p',tr(group.circuit.note),'sira-note'));
+    for(const segment of group.segments){
+      const part=create('div',undefined,'sira-segment');
+      const route=segment.stops.map(p=>tr(p.title)).join(' → ');
+      part.append(create('strong',t('Tronçon ','الجزء ')+segment.number+' / '+total),create('p',route),link(t('Ouvrir ce tronçon dans Google Maps','فتح هذا الجزء في خرائط Google'),segment.url));
+      const hops=create('details');hops.append(create('summary',t('Si Google Maps ignore un arrêt : navigation étape par étape','إذا تجاهلت خرائط Google محطة: التنقل محطة بمحطة')));
+      for(const hop of segment.hops)hops.append(link(tr(hop.from.title)+' → '+tr(hop.to.title),hop.url));
+      part.append(hops);day.append(part);
+    }
+    const missing=group.circuit.ids.map(id=>siraById[id]).filter(p=>!p.coord);
+    if(missing.length)day.append(create('p',t('À visiter depuis les secteurs voisins, sans GPS distinct vérifié : ','للزيارة من المناطق المجاورة، دون إحداثيات مستقلة مؤكدة: ')+missing.map(p=>tr(p.title)).join(' · ')));
+    journey.append(day);
+  }
+  host.append(journey);
   const status=create('p','','sira-status');status.setAttribute('role','status');
   const label=create('label',t('Choisir un circuit','اختر مساراً'));label.htmlFor='sira-select';
   const select=create('select');select.id='sira-select';
@@ -1374,9 +1415,12 @@ function renderSiraCircuit(){
   });
   frame.append(svg,create('figcaption',t('Schéma hors ligne : positions relatives, pas un tracé routier. Les fiches sans GPS appartiennent au site voisin.','مخطط دون اتصال للمواقع النسبية، وليس مساراً طرقياً. البطاقات دون إحداثيات تابعة للمعلم المجاور.')));
   host.append(frame);
-  const nav=create('div',undefined,'row');
-  const urls=siraRouteLinks(c);
-  urls.forEach((url,i)=>nav.append(link(t('GPS · tronçon ','الملاحة · الجزء ')+(i+1),url)));
+  const nav=create('div',undefined,'sira-segment-list');
+  for(const [i,segment] of siraRouteSegments(c).entries()){
+    const part=create('div',undefined,'sira-segment');
+    part.append(create('p',segment.stops.map(p=>tr(p.title)).join(' → ')),link(t('Google Maps · tronçon ','خرائط Google · الجزء ')+(i+1),segment.url));
+    nav.append(part);
+  }
   host.append(nav,create('p',t('Navigation externe : Internet ou cartes téléchargées séparément. Les arrêts et accès sont à confirmer.','الملاحة الخارجية تحتاج الإنترنت أو خرائط محمّلة مسبقاً. تحققوا من المحطات والإتاحة.')));
   const list=create('ol',undefined,'sira-list');
   let pin=0;
@@ -1412,4 +1456,4 @@ function renderSiraCircuit(){
   const more=create('details');more.append(create('summary',t('Sites complémentaires à confirmer à Médine','معالم إضافية تحتاج إلى تأكيد بالمدينة')),create('p',t('Al-Mustarah, Banu Haram, Ar-Rayah, As-Sajdah, Ad-Dur’, Al-Manaratayn, Misbah : à ajouter avec un guide après vérification de l’accès. Ce ne sont pas des étapes obligatoires.','المستراح وبني حرام والراية والسجدة والدرع والمنارتين ومصباح: تضاف مع مرشد بعد التحقق من الدخول. ليست محطات لازمة.')),link('Saudipedia · المساجد','https://saudipedia.com/en/a-list-of-mosques-where-the-prophet-prayed-in-al-madinah-al-munawwarah'));
   host.append(more,link(t('Voir le programme familial confirmé / proposé','عرض برنامج العائلة المؤكد والمقترح'),'#programme'));
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={siraPlaces,siraSources,siraCircuits,siraRoutePoints,siraRouteLinks,siraMapLink};
+if(typeof module!=='undefined'&&module.exports)module.exports={siraPlaces,siraSources,siraCircuits,siraBasePoints,siraSubsites,siraRouteEntries,siraRoutePoints,siraRouteSegments,siraRouteLinks,siraFullJourney,siraMapLink};

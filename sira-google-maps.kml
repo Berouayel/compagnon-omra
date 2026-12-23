@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Rafik Omra – Sur les traces du Prophète ﷺ</name><description>46 sites géolocalisés, 2 bases, 6 fiches sans coordonnées distinctes décrites dans les secteurs correspondants. Carte de repères, pas une navigation routière. Les deux grottes sont indiquées au pied de leur montagne. Pour la navigation, ouvrir les 17 tronçons dans Rafik Omra. Les alternatives et accès restent à confirmer.</description><Style id="base"><IconStyle><color>ff305145</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c1"><IconStyle><color>ff177953</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c2"><IconStyle><color>ff1970a8</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c3"><IconStyle><color>ff8a5e21</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c4"><IconStyle><color>ff0f7640</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c5"><IconStyle><color>ff9d5a1e</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c6"><IconStyle><color>ff933c76</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c7"><IconStyle><color>ff6d39ab</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c8"><IconStyle><color>ff2248a9</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c9"><IconStyle><color>ff556b2f</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Style id="c10"><IconStyle><color>ff546071</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style><Folder><name>Bases / نقاط الانطلاق</name><Placemark id="base-med"><name>Base à Médine / نقطة الانطلاق بالمدينة</name><description>Point de départ / retour du circuit, coordonnées de référence. / نقطة انطلاق وعودة للمسار.</description><styleUrl>#base</styleUrl><ExtendedData><Data name="Circuit"><value>Bases / نقاط الانطلاق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.47223722%2C39.61334877</value></Data></ExtendedData><Point><coordinates>39.61334877,24.47223722,0</coordinates></Point></Placemark>
+<Placemark id="base-mek"><name>Base à La Mecque / نقطة الانطلاق بمكة</name><description>Point de départ / retour du circuit, coordonnées de référence. / نقطة انطلاق وعودة للمسار.</description><styleUrl>#base</styleUrl><ExtendedData><Data name="Circuit"><value>Bases / نقاط الانطلاق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.41804992%2C39.82556699</value></Data></ExtendedData><Point><coordinates>39.82556699,21.41804992,0</coordinates></Point></Placemark></Folder><Folder><name>1. Médine · centre historique / المدينة · المركز التاريخي</name><Placemark id="nabawi"><name>01 · Mosquée du Prophète / المسجد النبوي</name><description>La mosquée fondée par le Prophète ﷺ après son arrivée à Médine.
+المسجد الذي أسسه النبي ﷺ بعد وصوله إلى المدينة.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Rawda et chambre prophétique / الروضة والحجرة النبوية. Dans l’enceinte du Nabawi : la Rawda est entre la demeure et le minbar. La chambre abrite les sépultures du Prophète ﷺ, d’Abou Bakr et d’Omar. Permis Rawda selon Nusuk.
+داخل المسجد النبوي: الروضة بين الحجرة والمنبر، وفي الحجرة قبور النبي ﷺ وأبي بكر وعمر. تصريح الروضة حسب نسك.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.46736886%2C39.61114828</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.46736886%2C39.61114828</value></Data></ExtendedData><Point><coordinates>39.61114828,24.46736886,0</coordinates></Point></Placemark>
+<Placemark id="baqi"><name>02 · Al-Baqi / البقيع</name><description>Cimetière historique de la famille du Prophète ﷺ et de nombreux compagnons. Respecter les règles d’accès.
+مقبرة تاريخية لأهل بيت النبي ﷺ ولعدد من الصحابة. التزموا بضوابط الدخول.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.46716889%2C39.61351813</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.46716889%2C39.61351813</value></Data></ExtendedData><Point><coordinates>39.61351813,24.46716889,0</coordinates></Point></Placemark>
+<Placemark id="omar"><name>03 · Mosquée Omar ibn Al-Khattab / مسجد عمر بن الخطاب</name><description>Mosquée historique proche d’Al-Ghamama.
+مسجد تاريخي قرب الغمامة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4643056%2C39.6066667</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4643056%2C39.6066667</value></Data></ExtendedData><Point><coordinates>39.6066667,24.4643056,0</coordinates></Point></Placemark>
+<Placemark id="ghamama"><name>04 · Al-Ghamama / مسجد الغمامة</name><description>Lieu associé aux prières de l’Aïd et de demande de pluie.
+موضع مرتبط بصلاة العيد والاستسقاء.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4658333%2C39.6069444</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4658333%2C39.6069444</value></Data></ExtendedData><Point><coordinates>39.6069444,24.4658333,0</coordinates></Point></Placemark>
+<Placemark id="abubakr"><name>05 · Mosquée Abou Bakr / مسجد أبي بكر الصديق</name><description>Mosquée historique au sud-ouest du Nabawi.
+مسجد تاريخي جنوب غرب المسجد النبوي.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4661389%2C39.6063611</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4661389%2C39.6063611</value></Data></ExtendedData><Point><coordinates>39.6063611,24.4661389,0</coordinates></Point></Placemark>
+<Placemark id="ali"><name>06 · Mosquée Ali ibn Abi Talib / مسجد علي بن أبي طالب</name><description>Lieu historique de prière selon les récits locaux.
+موضع صلاة تاريخي حسب الروايات المحلية.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4669722%2C39.6063333</description><styleUrl>#c1</styleUrl><ExtendedData><Data name="Circuit"><value>1. Médine · centre historique / المدينة · المركز التاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4669722%2C39.6063333</value></Data></ExtendedData><Point><coordinates>39.6063333,24.4669722,0</coordinates></Point></Placemark></Folder>
+<Folder><name>2. Médine · Quba et arrivée de l’Hégire / المدينة · قباء والوصول في الهجرة</name><Placemark id="jumua"><name>07 · Al-Jum’a / مسجد الجمعة</name><description>Lieu associé à la première prière du vendredi du Prophète ﷺ à Médine.
+موضع مرتبط بأول جمعة صلاها النبي ﷺ في المدينة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4455%2C39.615333</description><styleUrl>#c2</styleUrl><ExtendedData><Data name="Circuit"><value>2. Médine · Quba et arrivée de l’Hégire / المدينة · قباء والوصول في الهجرة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4455%2C39.615333</value></Data></ExtendedData><Point><coordinates>39.615333,24.4455,0</coordinates></Point></Placemark>
+<Placemark id="ghars"><name>08 · Puits Ghars / بئر غرس</name><description>Puits historique associé à la vie du Prophète ﷺ. Ne pas présumer que son eau est potable.
+بئر تاريخية مرتبطة بسيرة النبي ﷺ. لا تفترضوا أن ماءها صالح للشرب.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4451667%2C39.6271667</description><styleUrl>#c2</styleUrl><ExtendedData><Data name="Circuit"><value>2. Médine · Quba et arrivée de l’Hégire / المدينة · قباء والوصول في الهجرة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4451667%2C39.6271667</value></Data></ExtendedData><Point><coordinates>39.6271667,24.4451667,0</coordinates></Point></Placemark>
+<Placemark id="quba"><name>09 · Mosquée de Quba / مسجد قباء</name><description>Mosquée fondée lors de l’Hégire ; le Prophète ﷺ aimait y revenir.
+مسجد أسس عند الهجرة وكان النبي ﷺ يعود إليه.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4391667%2C39.6172222</description><styleUrl>#c2</styleUrl><ExtendedData><Data name="Circuit"><value>2. Médine · Quba et arrivée de l’Hégire / المدينة · قباء والوصول في الهجرة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4391667%2C39.6172222</value></Data></ExtendedData><Point><coordinates>39.6172222,24.4391667,0</coordinates></Point></Placemark>
+<Placemark id="unaif"><name>10 · Bani Unaif / مسجد بني أنيف</name><description>Mosquée restaurée en pierre associée à des visites et prières du Prophète ﷺ.
+مسجد حجري مرمم مرتبط بزيارات النبي ﷺ وصلواته.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4356944%2C39.6154167</description><styleUrl>#c2</styleUrl><ExtendedData><Data name="Circuit"><value>2. Médine · Quba et arrivée de l’Hégire / المدينة · قباء والوصول في الهجرة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4356944%2C39.6154167</value></Data></ExtendedData><Point><coordinates>39.6154167,24.4356944,0</coordinates></Point></Placemark></Folder>
+<Folder><name>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</name><Placemark id="ijabahmed"><name>11 · Al-Ijabah à Médine / مسجد الإجابة بالمدينة</name><description>Mosquée associée aux invocations du Prophète ﷺ.
+مسجد مرتبط بدعاء النبي ﷺ.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.47194444%2C39.61833333</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.47194444%2C39.61833333</value></Data></ExtendedData><Point><coordinates>39.61833333,24.47194444,0</coordinates></Point></Placemark>
+<Placemark id="uhud"><name>12 · Uhud et cimetière des martyrs / أحد ومقبرة الشهداء</name><description>Montagne et lieu de mémoire d’Uhud, où repose notamment Hamza. Observer depuis le bas.
+جبل وموضع ذكرى أحد، وفيه مقبرة حمزة رضي الله عنه. المشاهدة من الأسفل.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Colline des archers / جبل الرماة. Repère historique voisin du cimetière d’Uhud ; privilégier la vue depuis le bas.
+معلم تاريخي بجوار مقبرة أحد؛ يفضل المشاهدة من الأسفل.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.50346813%2C39.61184378</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.50346813%2C39.61184378</value></Data></ExtendedData><Point><coordinates>39.61184378,24.50346813,0</coordinates></Point></Placemark>
+<Placemark id="rumah"><name>13 · Puits de Rumah / بئر رومة</name><description>Puits acquis par Othmane ibn Affan et consacré à l’usage de la communauté.
+بئر اشتراها عثمان بن عفان رضي الله عنه وجعلها وقفاً للمسلمين.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4928611%2C39.5772222</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4928611%2C39.5772222</value></Data></ExtendedData><Point><coordinates>39.5772222,24.4928611,0</coordinates></Point></Placemark>
+<Placemark id="qiblatayn"><name>14 · Al-Qiblatayn / مسجد القبلتين</name><description>Mosquée associée au changement de direction de la prière vers la Kaaba.
+مسجد مرتبط بتحويل القبلة نحو الكعبة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.4841%2C39.5789</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.4841%2C39.5789</value></Data></ExtendedData><Point><coordinates>39.5789,24.4841,0</coordinates></Point></Placemark>
+<Placemark id="trench"><name>15 · Al-Khandaq et complexe des Sept Mosquées / الخندق والمساجد السبعة</name><description>Lieu de mémoire de la bataille du Fossé ; le complexe comprend Al-Fath, Salman, Abou Bakr, Omar, Ali et Fatima. Petites mosquées : accès à vérifier.
+موضع ذكرى غزوة الخندق؛ يضم الفتح وسلمان وأبا بكر وعمر وعلياً وفاطمة. تحققوا من فتح المساجد الصغيرة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.47803792%2C39.59303839</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.47803792%2C39.59303839</value></Data></ExtendedData><Point><coordinates>39.59303839,24.47803792,0</coordinates></Point></Placemark>
+<Placemark id="suqya"><name>16 · As-Suqya / مسجد السقيا</name><description>Lieu de prière associé au départ vers Badr.
+موضع صلاة مرتبط بالخروج إلى بدر.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.463253%2C39.597218</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.463253%2C39.597218</value></Data></ExtendedData><Point><coordinates>39.597218,24.463253,0</coordinates></Point></Placemark>
+<Placemark id="urwa"><name>17 · Wadi Al-Aqiq et palais d’Urwa / وادي العقيق وقصر عروة</name><description>Vallée historique et patrimoine des premières générations musulmanes ; le palais est postérieur à la vie du Prophète ﷺ.
+وادٍ تاريخي وتراث الأجيال الإسلامية الأولى؛ القصر من فترة لاحقة لعهد النبي ﷺ.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.45039%2C39.5816615</description><styleUrl>#c3</styleUrl><ExtendedData><Data name="Circuit"><value>3. Médine · Uhud, Qiblatayn et le Fossé / المدينة · أحد والقبلتان والخندق</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.45039%2C39.5816615</value></Data></ExtendedData><Point><coordinates>39.5816615,24.45039,0</coordinates></Point></Placemark></Folder>
+<Folder><name>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</name><Placemark id="miqat"><name>18 · Dhul-Hulayfa, Abyar Ali / ميقات ذي الحليفة، أبيار علي</name><description>Pour votre Omra, entrer en ihram avec l’intention au plus tard avant de franchir le miqat.
+للعمرة أحرموا بالنية عند الميقات أو قبل تجاوزه.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.41337446%2C39.5410611</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.41337446%2C39.5410611</value></Data></ExtendedData><Point><coordinates>39.5410611,24.41337446,0</coordinates></Point></Placemark>
+<Placemark id="rawha"><name>19 · Puits Ar-Rawha / بئر الروحاء</name><description>Ancienne halte des voyageurs et lieu associé aux déplacements du Prophète ﷺ.
+محطة قديمة للمسافرين مرتبطة بأسفار النبي ﷺ.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.07458%2C39.1673722</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.07458%2C39.1673722</value></Data></ExtendedData><Point><coordinates>39.1673722,24.07458,0</coordinates></Point></Placemark>
+<Placemark id="safra"><name>20 · Wadi Al-Safra / وادي الصفراء</name><description>Vallée historique du corridor de Badr. Repère approximatif ; demander au chauffeur un arrêt accessible.
+وادٍ تاريخي في طريق بدر. الموقع تقريبي؛ نسّقوا محطة آمنة مع السائق.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.00768227%2C39.06002182</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=24.00768227%2C39.06002182</value></Data></ExtendedData><Point><coordinates>39.06002182,24.00768227,0</coordinates></Point></Placemark>
+<Placemark id="arish"><name>21 · Mosquée Al-Arish / مسجد العريش</name><description>Lieu associé à l’histoire de Badr.
+موضع مرتبط بتاريخ بدر.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=23.7751571%2C38.7935772</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=23.7751571%2C38.7935772</value></Data></ExtendedData><Point><coordinates>38.7935772,23.7751571,0</coordinates></Point></Placemark>
+<Placemark id="badr"><name>22 · Cimetière et sites historiques de Badr / مقبرة شهداء بدر ومعالمها</name><description>Lieu de mémoire de Badr. Les paysages d’Al-Adwa et les autres repères se découvrent avec un guide local, sans traverser de zones fermées.
+موضع ذكرى بدر، وتستكشف معالم العدوتين وغيرها مع مرشد محلي دون دخول مناطق مغلقة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=23.77196283%2C38.789715</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=23.77196283%2C38.789715</value></Data></ExtendedData><Point><coordinates>38.789715,23.77196283,0</coordinates></Point></Placemark>
+<Placemark id="abwa"><name>23 · Al-Abwa / الأبواء</name><description>Lieu traditionnellement associé à Amina bint Wahb, mère du Prophète ﷺ. Visite extérieure selon accès.
+موضع مرتبط بآمنة بنت وهب والدة النبي ﷺ. زيارة خارجية حسب الإتاحة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=23.1098611%2C39.0496944</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=23.1098611%2C39.0496944</value></Data></ExtendedData><Point><coordinates>39.0496944,23.1098611,0</coordinates></Point></Placemark>
+<Placemark id="rabigh"><name>24 · Rabigh / رابغ</name><description>Pause familiale, repas et repos sur le littoral ; pas un rite.
+استراحة عائلية وطعام على الساحل؛ ليست من المناسك.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.796827%2C39.033504</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=22.796827%2C39.033504</value></Data></ExtendedData><Point><coordinates>39.033504,22.796827,0</coordinates></Point></Placemark>
+<Placemark id="juhfa"><name>25 · Al-Juhfah / الجحفة</name><description>Miqat historique du Maghreb pour ceux qui arrivent par cette direction. Depuis Médine vous êtes déjà en ihram.
+ميقات أهل المغرب لمن يأتي من جهته. القادم من المدينة يكون قد أحرم.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.70415%2C39.147125</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=22.70415%2C39.147125</value></Data></ExtendedData><Point><coordinates>39.147125,22.70415,0</coordinates></Point></Placemark>
+<Placemark id="kaec"><name>26 · Bay La Sun, KAEC / البيلسان، مدينة الملك عبدالله الاقتصادية</name><description>Pause facultative à la marina et au parc Juman. Vérifier l’accès ; à supprimer en cas de fatigue.
+استراحة اختيارية في المرسى وحديقة جمان. تحققوا من الدخول وألغوها عند التعب.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.40732439%2C39.08362272</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=22.40732439%2C39.08362272</value></Data></ExtendedData><Point><coordinates>39.08362272,22.40732439,0</coordinates></Point></Placemark>
+<Placemark id="khulays"><name>27 · Khulays / خليص</name><description>Station historique des routes des caravanes et de l’Hégire.
+محطة تاريخية على طريق القوافل والهجرة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.1631944%2C39.3403611</description><styleUrl>#c4</styleUrl><ExtendedData><Data name="Circuit"><value>4. Médine → Badr → La Mecque / المدينة ← بدر ← مكة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=22.1631944%2C39.3403611</value></Data></ExtendedData><Point><coordinates>39.3403611,22.1631944,0</coordinates></Point></Placemark></Folder>
+<Folder><name>5. La Mecque ancienne / مكة القديمة</name><Placemark id="haram"><name>28 · Masjid Al-Haram et Kaaba / المسجد الحرام والكعبة</name><description>Centre de la Omra. La visite ne se substitue pas aux rites.
+مركز العمرة؛ الزيارة لا تغني عن المناسك.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Pierre noire, Maqam Ibrahim, Hijr, Zamzam, Safa et Marwa / الحجر الأسود ومقام إبراهيم والحِجر وزمزم والصفا والمروة. Repères de la mosquée et du Sa’i, à découvrir sans gêner la circulation ni chercher à franchir les restrictions.
+معالم المسجد والسعي، تُرى دون إعاقة الحركة أو تجاوز القيود.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.42332911%2C39.82552263</description><styleUrl>#c5</styleUrl><ExtendedData><Data name="Circuit"><value>5. La Mecque ancienne / مكة القديمة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.42332911%2C39.82552263</value></Data></ExtendedData><Point><coordinates>39.82552263,21.42332911,0</coordinates></Point></Placemark>
+<Placemark id="birth"><name>29 · Bibliothèque, site traditionnel de la naissance / مكتبة مكة، موقع المولد المنسوب</name><description>Bâtiment moderne sur un lieu traditionnellement identifié au quartier de Banu Hashim. Il ne s’agit pas de la maison d’origine conservée. Visite extérieure selon accès.
+مبنى حديث في موضع يُنسب تقليدياً إلى المولد في شعب بني هاشم؛ ليس المنزل الأصلي المحفوظ. المعاينة الخارجية حسب الإتاحة.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Quartier historique de Banu Hashim / شعب بني هاشم. Quartier associé à la famille du Prophète ﷺ ; les bâtiments anciens n’ont pas tous été conservés.
+حي مرتبط بأسرة النبي ﷺ؛ لم تُحفظ جميع المباني القديمة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.42493%2C39.82994</description><styleUrl>#c5</styleUrl><ExtendedData><Data name="Circuit"><value>5. La Mecque ancienne / مكة القديمة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.42493%2C39.82994</value></Data></ExtendedData><Point><coordinates>39.82994,21.42493,0</coordinates></Point></Placemark>
+<Placemark id="jinn"><name>30 · Mosquée Al-Jinn / مسجد الجن</name><description>Mosquée associée à la récitation du Coran devant des djinns.
+مسجد مرتبط بتلاوة القرآن على الجن.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.43342002%2C39.82894872</description><styleUrl>#c5</styleUrl><ExtendedData><Data name="Circuit"><value>5. La Mecque ancienne / مكة القديمة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.43342002%2C39.82894872</value></Data></ExtendedData><Point><coordinates>39.82894872,21.43342002,0</coordinates></Point></Placemark>
+<Placemark id="mualla"><name>31 · Al-Mualla / مقبرة المعلاة</name><description>Cimetière historique où repose notamment Khadija selon les sources historiques. Règles d’accès locales.
+مقبرة تاريخية تُنسب إليها مدافن منها خديجة رضي الله عنها. اتبعوا ضوابط الدخول.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.436991%2C39.829213</description><styleUrl>#c5</styleUrl><ExtendedData><Data name="Circuit"><value>5. La Mecque ancienne / مكة القديمة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.436991%2C39.829213</value></Data></ExtendedData><Point><coordinates>39.829213,21.436991,0</coordinates></Point></Placemark>
+<Placemark id="tuwa"><name>32 · Puits Dhi Tuwa / بئر ذي طوى</name><description>Ancienne halte du Prophète ﷺ avant d’entrer dans La Mecque ; accès extérieur selon état du site.
+محطة قديمة للنبي ﷺ قبل دخول مكة. المعاينة الخارجية حسب حالة الموقع.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.43161045%2C39.81665436</description><styleUrl>#c5</styleUrl><ExtendedData><Data name="Circuit"><value>5. La Mecque ancienne / مكة القديمة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.43161045%2C39.81665436</value></Data></ExtendedData><Point><coordinates>39.81665436,21.43161045,0</coordinates></Point></Placemark></Folder>
+<Folder><name>6. Ghar Hira et la Révélation / غار حراء والوحي</name><Placemark id="ijabahmek"><name>33 · Al-Ijabah à La Mecque / مسجد الإجابة بمكة</name><description>Lieu de prière attribué au Prophète ﷺ dans le quartier d’Al-Ma’abidah.
+موضع صلاة منسوب للنبي ﷺ في حي المعابدة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.44212117%2C39.83821905</description><styleUrl>#c6</styleUrl><ExtendedData><Data name="Circuit"><value>6. Ghar Hira et la Révélation / غار حراء والوحي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.44212117%2C39.83821905</value></Data></ExtendedData><Point><coordinates>39.83821905,21.44212117,0</coordinates></Point></Placemark>
+<Placemark id="hira"><name>34 · Jabal Al-Nour, Ghar Hira et quartier culturel / جبل النور وغار حراء وحي حراء الثقافي</name><description>Première révélation, Al-Alaq 96:1–5. Point GPS au quartier culturel ; musée et exposition en alternative à l’ascension difficile, facultative.
+أول الوحي، العلق 96:1–5. الإحداثيات للحي الثقافي؛ المتحف والمعرض بديلان عن الصعود الصعب والاختياري.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.45620316%2C39.86905331</description><styleUrl>#c6</styleUrl><ExtendedData><Data name="Circuit"><value>6. Ghar Hira et la Révélation / غار حراء والوحي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.45620316%2C39.86905331</value></Data></ExtendedData><Point><coordinates>39.86905331,21.45620316,0</coordinates></Point></Placemark></Folder>
+<Folder><name>7. Ghar Thawr et l’Hégire / غار ثور والهجرة</name><Placemark id="thawr"><name>35 · Jabal Thawr, Ghar Thawr et quartier culturel / جبل ثور وغار ثور والحي الثقافي</name><description>Refuge du Prophète ﷺ et d’Abou Bakr durant trois nuits de l’Hégire, At-Tawba 9:40. GPS au quartier culturel, pas au sommet. Ascension facultative.
+ملجأ النبي ﷺ وأبي بكر ثلاث ليالٍ في الهجرة، التوبة 9:40. الإحداثيات للحي الثقافي لا للقمة. الصعود اختياري.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.38828916%2C39.84980875</description><styleUrl>#c7</styleUrl><ExtendedData><Data name="Circuit"><value>7. Ghar Thawr et l’Hégire / غار ثور والهجرة</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.38828916%2C39.84980875</value></Data></ExtendedData><Point><coordinates>39.84980875,21.38828916,0</coordinates></Point></Placemark></Folder>
+<Folder><name>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</name><Placemark id="bayah"><name>36 · Mosquée Al-Bay’a / مسجد البيعة</name><description>Lieu du pacte d’Al-Aqaba précédant l’Hégire.
+موضع بيعة العقبة التي سبقت الهجرة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.42467101%2C39.86747998</description><styleUrl>#c8</styleUrl><ExtendedData><Data name="Circuit"><value>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.42467101%2C39.86747998</value></Data></ExtendedData><Point><coordinates>39.86747998,21.42467101,0</coordinates></Point></Placemark>
+<Placemark id="mina"><name>37 · Mina et mosquée Al-Khayf / منى ومسجد الخيف</name><description>Lieu des rites du Hajj et de prières durant le pèlerinage d’adieu. Découverte de l’extérieur.
+موضع مناسك الحج وصلوات حجة الوداع. المشاهدة من الخارج.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Jamarat / الجمرات. Site des rites du Hajj. Visite extérieure uniquement en suivant les indications des autorités.
+موضع من مناسك الحج؛ مشاهدة خارجية وفق تعليمات السلطات.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.41462005%2C39.89456871</description><styleUrl>#c8</styleUrl><ExtendedData><Data name="Circuit"><value>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.41462005%2C39.89456871</value></Data></ExtendedData><Point><coordinates>39.89456871,21.41462005,0</coordinates></Point></Placemark>
+<Placemark id="muzdalifah"><name>38 · Muzdalifah, Al-Mash’ar Al-Haram / مزدلفة والمشعر الحرام</name><description>Étape du Hajj liée au rappel d’Allah (2:198). Vue extérieure, pas de rite à reproduire pendant la Omra.
+محطة من الحج مرتبطة بذكر الله (2:198). مشاهدة خارجية بلا أداء مناسك الحج أثناء العمرة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.38622314%2C39.91245799</description><styleUrl>#c8</styleUrl><ExtendedData><Data name="Circuit"><value>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.38622314%2C39.91245799</value></Data></ExtendedData><Point><coordinates>39.91245799,21.38622314,0</coordinates></Point></Placemark>
+<Placemark id="namira"><name>39 · Arafat, mosquée Namira / عرفات ومسجد نمرة</name><description>Site associé au sermon du pèlerinage d’adieu. Mosquée généralement non ouverte aux visites hors Hajj.
+موضع مرتبط بخطبة حجة الوداع. المسجد غير متاح عادة للزيارات خارج الحج.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.35337702%2C39.96827111</description><styleUrl>#c8</styleUrl><ExtendedData><Data name="Circuit"><value>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.35337702%2C39.96827111</value></Data></ExtendedData><Point><coordinates>39.96827111,21.35337702,0</coordinates></Point></Placemark>
+<Placemark id="rahma"><name>40 · Jabal Al-Rahma / جبل الرحمة</name><description>Repère de la plaine d’Arafat. Aucune ascension nécessaire.
+معلم في سهل عرفات؛ لا حاجة للصعود.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.35303068%2C39.98300764</description><styleUrl>#c8</styleUrl><ExtendedData><Data name="Circuit"><value>8. Al-Aqaba et pèlerinage d’adieu / العقبة وحجة الوداع</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.35303068%2C39.98300764</value></Data></ExtendedData><Point><coordinates>39.98300764,21.35303068,0</coordinates></Point></Placemark></Folder>
+<Folder><name>9. Al-Ji’ranah, Tan’im et Hudaybiyah / الجعرانة والتنعيم والحديبية</name><Placemark id="jiranah"><name>41 · Al-Ji’ranah / مسجد الجعرانة</name><description>Lieu depuis lequel le Prophète ﷺ a accompli une Omra au retour des événements de Hunayn et Taïf.
+موضع أحرم منه النبي ﷺ للعمرة بعد أحداث حنين والطائف.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.56824008%2C39.95121097</description><styleUrl>#c9</styleUrl><ExtendedData><Data name="Circuit"><value>9. Al-Ji’ranah, Tan’im et Hudaybiyah / الجعرانة والتنعيم والحديبية</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.56824008%2C39.95121097</value></Data></ExtendedData><Point><coordinates>39.95121097,21.56824008,0</coordinates></Point></Placemark>
+<Placemark id="taneem"><name>42 · Al-Tan’im, mosquée Aïcha / التنعيم، مسجد عائشة</name><description>Lieu associé à la Omra d’Aïcha ; sortie du Haram pour une nouvelle Omra, si choisie.
+موضع مرتبط بعمرة عائشة؛ الخروج من الحرم للإحرام بعمرة جديدة إن اختيرت.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.47740337%2C39.79641621</description><styleUrl>#c9</styleUrl><ExtendedData><Data name="Circuit"><value>9. Al-Ji’ranah, Tan’im et Hudaybiyah / الجعرانة والتنعيم والحديبية</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.47740337%2C39.79641621</value></Data></ExtendedData><Point><coordinates>39.79641621,21.47740337,0</coordinates></Point></Placemark>
+<Placemark id="hudaybiyah"><name>43 · Al-Hudaybiyah / الحديبية</name><description>Site du traité de l’an 6 de l’Hégire, vestiges et ancien puits.
+موضع صلح الحديبية في السنة السادسة للهجرة، وبقايا وبئر قديمة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.38422839%2C39.63028624</description><styleUrl>#c9</styleUrl><ExtendedData><Data name="Circuit"><value>9. Al-Ji’ranah, Tan’im et Hudaybiyah / الجعرانة والتنعيم والحديبية</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.38422839%2C39.63028624</value></Data></ExtendedData><Point><coordinates>39.63028624,21.38422839,0</coordinates></Point></Placemark></Folder>
+<Folder><name>10. Taïf · extension historique / الطائف · امتداد تاريخي</name><Placemark id="addas"><name>44 · Mosquée Addas, Taïf / مسجد عداس بالطائف</name><description>Lieu traditionnellement associé à la rencontre avec Addas lors du voyage à Taïf.
+موضع يُنسب تقليدياً إلى لقاء عداس في رحلة الطائف.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.25768056%2C40.39093611</description><styleUrl>#c10</styleUrl><ExtendedData><Data name="Circuit"><value>10. Taïf · extension historique / الطائف · امتداد تاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.25768056%2C40.39093611</value></Data></ExtendedData><Point><coordinates>40.39093611,21.25768056,0</coordinates></Point></Placemark>
+<Placemark id="ibnabbas"><name>45 · Mosquée Abdullah ibn Abbas / مسجد عبدالله بن عباس</name><description>Patrimoine lié au compagnon et à la famille du Prophète ﷺ ; édifice postérieur à la Sîra.
+تراث مرتبط بالصحابي وأهل بيت النبي ﷺ؛ البناء من عهد لاحق.
+
+À repérer dans le secteur (pas de GPS distinct vérifié) / موقع في القطاع دون إحداثيات مستقلة مؤكدة : Wadi Waj et Al-Hada / وادي وج والهدا. Paysages et vallée historique de Taïf. Passage si l’itinéraire et la météo le permettent.
+مناظر ووادي الطائف التاريخي. مرور إن سمح الطريق والطقس.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.27038621%2C40.40810211</description><styleUrl>#c10</styleUrl><ExtendedData><Data name="Circuit"><value>10. Taïf · extension historique / الطائف · امتداد تاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.27038621%2C40.40810211</value></Data></ExtendedData><Point><coordinates>40.40810211,21.27038621,0</coordinates></Point></Placemark>
+<Placemark id="qarn"><name>46 · Qarn Al-Manazil / ميقات قرن المنازل</name><description>Miqat historique de ceux qui viennent par cette direction. Visite, pas nouvel ihram sauf intention d’une nouvelle Omra.
+ميقات تاريخي لمن يأتي من هذه الجهة. زيارة فقط ما لم تنووا عمرة جديدة.
+
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.63282297%2C40.42767809</description><styleUrl>#c10</styleUrl><ExtendedData><Data name="Circuit"><value>10. Taïf · extension historique / الطائف · امتداد تاريخي</value></Data><Data name="Google Maps"><value>https://www.google.com/maps/search/?api=1&amp;query=21.63282297%2C40.42767809</value></Data></ExtendedData><Point><coordinates>40.42767809,21.63282297,0</coordinates></Point></Placemark></Folder></Document></kml>
