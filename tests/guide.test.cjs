@@ -498,3 +498,14 @@ test('sans Internet, le guide distingue le cache local des alertes non envoyées
   assert.match(ids['alarm-status'].textContent,/Alerte NON envoyée/);
   assert.equal(confirmed(),0);
 });
+
+
+test('restaurants indépendants : données bilingues, prix sourcés, liens et itinéraires',()=>{
+  const {run}=guide();
+  assert.equal(run('independentRestaurants.length'),11);
+  assert.equal(run('independentRestaurants.filter(r=>r.city==="medina").length'),6);
+  assert.ok(run('independentRestaurants.every(r=>tripDirectoryById.has(r.id)&&r.restaurant.menu.length>0&&r.restaurant.walkUrl.includes("travelmode=walking")&&r.restaurant.mapsUrl.startsWith("https://www.google.com/maps/search/")&&r.name.length===2)'));
+  assert.ok(run('independentRestaurants.every(r=>r.restaurant.menu.every(m=>m.length===3)&&(r.restaurant.priceKind==="unknown" || !!r.restaurant.menuSource))'));
+  assert.equal(run('independentRestaurants.find(r=>r.id==="mak-vaps-ajyad").restaurant.routeStatus'),'branch-unconfirmed');
+  assert.ok(run('addressCard(independentRestaurants[0]).children.some(x=>x.className==="address-tip"&&x.children.length>=4)'));
+});

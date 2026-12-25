@@ -922,7 +922,7 @@
   <script src="./travel.js?v=20"></script>
   <script src="./visits-access.js?v=13"></script>
   <script src="./visit-conditions.js?v=1"></script>
-  <script src="./bons-plans.js?v=13"></script>
+  <script src="./bons-plans.js?v=14"></script>
   <script src="./reviews.js?v=18"></script>
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/fuse.basic.min.js?v=7.1.0"></script>
@@ -949,7 +949,7 @@
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=56"></script>
+  <script src="./offline.js?v=57"></script>
   <script src="./weather.js?v=18"></script>
   <script>
     const sources = {
@@ -1329,7 +1329,51 @@
         ['Tripadvisor · avis du quartier','تريب أدفايزر · آراء عن الحي']:
         ['Avis Tripadvisor','آراء تريب أدفايزر'],address.reviews));
       actions.append(visitLink(['Source de l’adresse','مصدر العنوان'],address.source));
-      card.append(title,tags,what,tip,reviewCard(address.id),actions,tripUI.entryActions(address.id));
+      const restaurant=address.restaurant;
+      if (restaurant) {
+        const block=document.createElement('div');
+        block.className='address-tip';
+        const route=document.createElement('p');
+        const distance=String(restaurant.meters)+' m · '+String(restaurant.minutes)+' min';
+        route.textContent=bilingual(['À pied depuis votre hôtel : ','سيرًا من فندقكم: '])+distance+
+          bilingual([' (calcul cartographique, accès réels à confirmer)',' (حساب خرائطي، تحقّق من المسارات المتاحة)']);
+        if(restaurant.routeStatus!=='calculated') route.textContent=bilingual(['Trajet indicatif : branche à confirmer · ','مسار تقديري: تحقّق من الفرع · '])+distance;
+        const caption=document.createElement('p');
+        const status={
+          official:['Prix du menu publié par l’enseigne','أسعار القائمة الرسمية'],
+          delivery:['Prix affichés en livraison · peuvent différer sur place','أسعار التوصيل المنشورة · قد تختلف في المطعم'],
+          otherBranch:['Repères d’autres succursales · prix de ce restaurant non vérifiés','أسعار مرجعية لفروع أخرى · أسعار هذا الفرع غير مؤكدة'],
+          reported:['Prix rapportés par un guide · à confirmer','أسعار مذكورة في دليل · تحتاج تأكيدًا'],
+          unknown:['Plats repérés · prix exacts non disponibles','أطباق معروفة · الأسعار الدقيقة غير متاحة']
+        };
+        caption.textContent=bilingual(status[restaurant.priceKind])+ ' · '+restaurant.checked;
+        const heading=document.createElement('strong');
+        heading.textContent=bilingual(['Menu · sélection','القائمة · مختارات']);
+        const menu=document.createElement('ul');
+        for(const [fr,ar,price] of restaurant.menu){
+          const item=document.createElement('li');
+          item.textContent=bilingual([fr,ar])+' · '+(price===null?bilingual(['prix à vérifier','السعر غير مؤكد']):price+' SAR');
+          menu.append(item);
+        }
+        block.append(route,heading,caption,menu);
+        card.append(title,tags,what,tip,block);
+        actions.append(visitLink(['Itinéraire piéton depuis l’hôtel','مسار مشي من الفندق'],restaurant.walkUrl,true));
+        if(restaurant.menuSource)actions.append(visitLink(['Menu / source des prix','القائمة / مصدر الأسعار'],restaurant.menuSource,true));
+        const share=document.createElement('button');
+        share.type='button';share.className='btn';
+        share.textContent=bilingual(['Partager la localisation','مشاركة الموقع']);
+        share.addEventListener('click',async()=>{
+          try {
+            if(navigator.share)await navigator.share({title:bilingual(address.name),url:restaurant.mapsUrl});
+            else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(restaurant.mapsUrl);share.textContent=bilingual(['Lien copié','تم نسخ الرابط']);}
+            else window.open(restaurant.mapsUrl,'_blank','noopener,noreferrer');
+          } catch(error){if(error.name!=='AbortError')window.open(restaurant.mapsUrl,'_blank','noopener,noreferrer');}
+        });
+        actions.append(share);
+        card.append(reviewCard(address.id),actions,tripUI.entryActions(address.id));
+      } else {
+        card.append(title,tags,what,tip,reviewCard(address.id),actions,tripUI.entryActions(address.id));
+      }
       return card;
     }
 

@@ -179,6 +179,613 @@ const goodAddresses = [
     reviews:'https://www.tripadvisor.com/Attraction_Review-g295419-d13535062-Reviews-Jeddah_Waterfront_Park-Jeddah_Makkah_Province.html'}
 ];
 
+
+// Restaurants indépendants : parcours calculés le 25 décembre 2026. Prix et source par fiche.
+const independentRestaurants = [
+  {
+    "id": "med-karak-badaah",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Karak Express · Bada’ah",
+      "كرك إكسبرس · بضاعة"
+    ],
+    "map": "Karak Express, Abi Ubaidah Bin Al Jarrah, Bada'ah, Madinah, Saudi Arabia",
+    "position": [
+      24.47159326,
+      39.61040115
+    ],
+    "placeId": "ChIJ0S3HJRG_vRURzbFKd0nzQ7o",
+    "find": [
+      "Shawarma, broast, burgers, biryani, pizzas.",
+      "شاورما وبروست وبرغر وبرياني وبيتزا."
+    ],
+    "tip": [
+      "15–35 SAR/personne (estim.).",
+      "١٥–٣٥ ريال للشخص (تقديري)."
+    ],
+    "source": "https://karakexpress.com/locations/madinah/badaah",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 339,
+      "minutes": 4,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "4 pièces de poulet + frites",
+          "٤ قطع دجاج مع بطاطس",
+          "30"
+        ],
+        [
+          "Burger poulet (menu)",
+          "وجبة برغر دجاج",
+          "24"
+        ],
+        [
+          "Shawarma sarookh (menu)",
+          "وجبة شاورما صاروخ",
+          "25"
+        ],
+        [
+          "Pizza fajita moyenne",
+          "بيتزا فاهيتا وسط",
+          "53"
+        ]
+      ],
+      "menuSource": "https://hungerstation.com/sa-en/restaurants/regions/al-madinah-al-munawwarah/badaah/karak-express-192490",
+      "priceKind": "delivery",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Karak%20Express%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJ0S3HJRG_vRURzbFKd0nzQ7o",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Karak%20Express%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJ0S3HJRG_vRURzbFKd0nzQ7o"
+    }
+  },
+  {
+    "id": "med-furni",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Furni by Chai Karak",
+      "فرني باي شاي كرك"
+    ],
+    "map": "Furni by Chai Karak, Abu Ubaidah ibn Al Jarrah, Bada'ah, Madinah, Saudi Arabia",
+    "position": [
+      24.47294477,
+      39.60890525
+    ],
+    "find": [
+      "Paratha burgers, snacks, thé karak et glace.",
+      "برغر براتا وشاي كرك وآيس كريم."
+    ],
+    "tip": [
+      "Thé dès 15 SAR, paratha burger 44 SAR.",
+      "شاي من ١٥ ريال، برغر براتا ٤٤ ريال."
+    ],
+    "source": "https://furni.cafe/our-branches/",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 782,
+      "minutes": 10,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "Karak chaud",
+          "كرك ساخن",
+          "15"
+        ],
+        [
+          "Karak glacé",
+          "كرك بارد",
+          "19"
+        ],
+        [
+          "Paratha burger",
+          "برغر براتا",
+          "44"
+        ],
+        [
+          "Frites",
+          "بطاطس مقلية",
+          "19"
+        ],
+        [
+          "Samosa chaat",
+          "سمبوسة تشات",
+          "29"
+        ]
+      ],
+      "menuSource": "https://furni.cafe/wp-content/uploads/2026/09/FURNI_MENU2_updated.pdf",
+      "priceKind": "official",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Furni%20by%20Chai%20Karak%2C%20Abu%20Ubaidah%20ibn%20Al%20Jarrah%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Furni%20by%20Chai%20Karak%2C%20Abu%20Ubaidah%20ibn%20Al%20Jarrah%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking"
+    }
+  },
+  {
+    "id": "med-tabakh",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Matam Tabakh Tasty Islamabad",
+      "مطعم طباخ إسلام آباد"
+    ],
+    "map": "Matam Tabakh Tasty Islamabad Pakistani Restaurant, ODST Building, Bada'ah, Madinah, Saudi Arabia",
+    "position": [
+      24.47457317,
+      39.60851561
+    ],
+    "placeId": "ChIJfSWVk3a_vRURerw4MEzmcjA",
+    "find": [
+      "Cuisine pakistanaise : lentilles, roti tandoori, currys, riz.",
+      "عدس وخبز تندوري وكاري وأرز."
+    ],
+    "tip": [
+      "15–35 SAR/personne (estim.).",
+      "١٥–٣٥ ريال للشخص (تقديري)."
+    ],
+    "source": "https://www.google.com/maps/search/?api=1&query=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 1000,
+      "minutes": 12,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "Daal de lentilles",
+          "دال عدس",
+          null
+        ],
+        [
+          "Roti tandoori",
+          "خبز تندوري",
+          null
+        ],
+        [
+          "Curry et riz",
+          "كاري وأرز",
+          null
+        ]
+      ],
+      "menuSource": null,
+      "priceKind": "unknown",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA"
+    }
+  },
+  {
+    "id": "med-seaspice",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Sea Spice · Taiba Center",
+      "سي سبايس · مركز طيبة"
+    ],
+    "map": "Sea Spice Restaurant, Taiba Shopping Center, King Fahd Road, Madinah, Saudi Arabia",
+    "position": [
+      24.47116709,
+      39.61065406
+    ],
+    "placeId": "ChIJNQqGq3O_vRURWEaSGKQ1Uv8",
+    "find": [
+      "Restaurant indépendant : crevettes, poisson, riz, curry, butter chicken.",
+      "مطعم مستقل: روبيان وسمك وأرز وكاري ودجاج بالزبدة."
+    ],
+    "tip": [
+      "35–65 SAR/personne (estim.). 1er étage, boutique 111.",
+      "٣٥–٦٥ ريال للشخص (تقديري). الطابق الأول، محل ١١١."
+    ],
+    "source": "https://madinahways.com/food-and-cafes/sea-spice-restaurant-kq1uv8",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 381,
+      "minutes": 4,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "Butter chicken",
+          "دجاج بالزبدة",
+          null
+        ],
+        [
+          "Curry de crevettes",
+          "كاري الروبيان",
+          null
+        ],
+        [
+          "Riz sauté",
+          "أرز مقلي",
+          null
+        ]
+      ],
+      "menuSource": "https://sea-spice-restaurant.res-discover.com/",
+      "priceKind": "unknown",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sea%20Spice%20Restaurant%2C%20Taiba%20Shopping%20Center%2C%20King%20Fahd%20Road%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJNQqGq3O_vRURWEaSGKQ1Uv8",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Sea%20Spice%20Restaurant%2C%20Taiba%20Shopping%20Center%2C%20King%20Fahd%20Road%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJNQqGq3O_vRURWEaSGKQ1Uv8"
+    }
+  },
+  {
+    "id": "med-albaik-faisal",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "ALBAIK · King Faisal Road",
+      "البيك · طريق الملك فيصل"
+    ],
+    "map": "ALBAIK, King Faisal Road, Bani Khidrah, Madinah, Saudi Arabia",
+    "position": [
+      24.46406972,
+      39.61606207
+    ],
+    "find": [
+      "Poulet croustillant, nuggets, sandwichs et poisson.",
+      "دجاج مقرمش وناجتس وشطائر وسمك."
+    ],
+    "tip": [
+      "15–30 SAR/personne (estim.).",
+      "١٥–٣٠ ريال للشخص (تقديري)."
+    ],
+    "source": "https://www.albaik.com/branches",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 1311,
+      "minutes": 16,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "4 pièces de poulet",
+          "٤ قطع دجاج",
+          "22"
+        ],
+        [
+          "10 nuggets",
+          "١٠ قطع ناجتس",
+          "22"
+        ],
+        [
+          "8 pièces de poulet",
+          "٨ قطع دجاج",
+          "42"
+        ]
+      ],
+      "menuSource": "https://ananinja.com/sa/en/restaurants/albaik-7173",
+      "priceKind": "otherBranch",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ALBAIK%2C%20King%20Faisal%20Road%2C%20Bani%20Khidrah%2C%20Madinah%2C%20Saudi%20Arabia",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=ALBAIK%2C%20King%20Faisal%20Road%2C%20Bani%20Khidrah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking"
+    }
+  },
+  {
+    "id": "med-harraq",
+    "city": "medina",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Harraq Shawarma Abu Sayah",
+      "شاورما الحراق أبو صياح"
+    ],
+    "map": "Harraq Shawarma Abu Sayah, 8456 Al Imam Abu Hanifah, Al Rayah, Madinah, Saudi Arabia",
+    "position": [
+      24.4864492,
+      39.6001933
+    ],
+    "placeId": "ChIJW73_H_C-vRURmFcwUbfcp10",
+    "find": [
+      "Shawarma libanais au poulet, pain samoli ; à emporter.",
+      "شاورما دجاج لبنانية بخبز الصامولي؛ سفري."
+    ],
+    "tip": [
+      "Prix rapporté : 6 SAR le sandwich. Attente possible.",
+      "سعر مذكور: ٦ ريالات للشطيرة. قد يوجد انتظار."
+    ],
+    "source": "https://gomedine.com/en/adresses/harraq-shawarma-abu-sayah/",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 2815,
+      "minutes": 33,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Grand Millennium Al Haram Hotel, Abi Ubaidah Bin Al Jarrah, Madinah, Saudi Arabia",
+      "menu": [
+        [
+          "Shawarma libanais",
+          "شاورما لبنانية",
+          "6"
+        ]
+      ],
+      "menuSource": "https://gomedine.com/en/adresses/harraq-shawarma-abu-sayah/",
+      "priceKind": "reported",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Harraq%20Shawarma%20Abu%20Sayah%2C%208456%20Al%20Imam%20Abu%20Hanifah%2C%20Al%20Rayah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJW73_H_C-vRURmFcwUbfcp10",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Harraq%20Shawarma%20Abu%20Sayah%2C%208456%20Al%20Imam%20Abu%20Hanifah%2C%20Al%20Rayah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJW73_H_C-vRURmFcwUbfcp10"
+    }
+  },
+  {
+    "id": "mak-romansiah-jabal",
+    "city": "makkah",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Al Romansiah · Jabal Omar",
+      "الرومانسية · جبل عمر"
+    ],
+    "map": "Al Romansiah Jabal Omar, 6910 Ibrahim Al Khalil, Ash Shubaikah, Makkah, Saudi Arabia",
+    "position": [
+      21.41936549,
+      39.8223986
+    ],
+    "find": [
+      "Mandi, kabsa, poulet grillé, agneau ; plats à partager.",
+      "مندي وكبسة ودجاج مشوي ولحم؛ أطباق للمشاركة."
+    ],
+    "tip": [
+      "30–70 SAR/personne (estim.). Restaurant indépendant en centre commercial.",
+      "٣٠–٧٠ ريال للشخص (تقديري). مطعم مستقل في المجمع التجاري."
+    ],
+    "source": "https://alromansiah.com/manifest.json/branches",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 1033,
+      "minutes": 13,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
+      "menu": [
+        [
+          "Mandi poulet (prix observés à La Mecque)",
+          "مندي دجاج (أسعار فروع مكة)",
+          "24–32"
+        ],
+        [
+          "Mandi agneau",
+          "مندي لحم",
+          null
+        ],
+        [
+          "Madhbi poulet",
+          "مظبي دجاج",
+          null
+        ]
+      ],
+      "menuSource": "https://drivethruindex.com/brands/al-romansiah-sa/makkah?lang=en",
+      "priceKind": "otherBranch",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al%20Romansiah%20Jabal%20Omar%2C%206910%20Ibrahim%20Al%20Khalil%2C%20Ash%20Shubaikah%2C%20Makkah%2C%20Saudi%20Arabia",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Al%20Romansiah%20Jabal%20Omar%2C%206910%20Ibrahim%20Al%20Khalil%2C%20Ash%20Shubaikah%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking"
+    }
+  },
+  {
+    "id": "mak-lahori",
+    "city": "makkah",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Shaheer Lahori Restaurant",
+      "مطعم شهير لاهوري"
+    ],
+    "map": "Shaheer Lahori Restaurant, 3267 Ibrahim Al Khalil, Jarham, Makkah, Saudi Arabia",
+    "position": [
+      21.41076214,
+      39.82042633
+    ],
+    "placeId": "ChIJJdhLUF4FwhURqK48VvD6JfU",
+    "find": [
+      "Cuisine pakistanaise : biryani, karahi, tikka, nihari.",
+      "برياني وكراهي وتكا ونهاري."
+    ],
+    "tip": [
+      "10–25 SAR/personne (estim.). Confort simple ; avis mitigés sur la propreté.",
+      "١٠–٢٥ ريال للشخص (تقديري). مكان بسيط وتقييمات متفاوتة للنظافة."
+    ],
+    "source": "https://halalhq.io/sa/makkah/jarham-district/restaurants/shaheer-lahori-restaurant",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 1195,
+      "minutes": 14,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
+      "menu": [
+        [
+          "Biryani poulet",
+          "برياني دجاج",
+          null
+        ],
+        [
+          "Karahi agneau",
+          "كراهي لحم",
+          null
+        ],
+        [
+          "Tikka",
+          "تكا",
+          null
+        ]
+      ],
+      "menuSource": null,
+      "priceKind": "unknown",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shaheer%20Lahori%20Restaurant%2C%203267%20Ibrahim%20Al%20Khalil%2C%20Jarham%2C%20Makkah%2C%20Saudi%20Arabia&query_place_id=ChIJJdhLUF4FwhURqK48VvD6JfU",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Shaheer%20Lahori%20Restaurant%2C%203267%20Ibrahim%20Al%20Khalil%2C%20Jarham%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJJdhLUF4FwhURqK48VvD6JfU"
+    }
+  },
+  {
+    "id": "mak-turkish-broast",
+    "city": "makkah",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Turkish Broast Cafeteria",
+      "كافتيريا بروست تركي"
+    ],
+    "map": "Turkish Broast Cafeteria, CRCM+XH6, Al Saad, Ajyad, Makkah, Saudi Arabia",
+    "position": [
+      21.4224125,
+      39.833890625
+    ],
+    "find": [
+      "Poulet broast et snacks turcs et orientaux.",
+      "بروست دجاج ووجبات تركية وشرقية سريعة."
+    ],
+    "tip": [
+      "10–25 SAR/personne (estim.).",
+      "١٠–٢٥ ريال للشخص (تقديري)."
+    ],
+    "source": "https://halalhq.io/sa/makkah/ajyad/restaurants/turkish-broast-cafeteria",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 2120,
+      "minutes": 27,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
+      "menu": [
+        [
+          "Poulet broast",
+          "بروست دجاج",
+          null
+        ]
+      ],
+      "menuSource": null,
+      "priceKind": "unknown",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Turkish%20Broast%20Cafeteria%2C%20CRCM%2BXH6%2C%20Al%20Saad%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Turkish%20Broast%20Cafeteria%2C%20CRCM%2BXH6%2C%20Al%20Saad%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking"
+    }
+  },
+  {
+    "id": "mak-alasema-ajyad",
+    "city": "makkah",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Alasema Ice Cream · Ajyad",
+      "آيس كريم العاصمة · أجياد"
+    ],
+    "map": "Alasema Ice Cream, Ajyad Street, Makkah, Saudi Arabia",
+    "position": [
+      21.41893,
+      39.82734
+    ],
+    "placeId": "ChIJJWxVILgEwhURA9MZ-OPXMVM",
+    "find": [
+      "Glaces mangue, vanille, mélanges de fruits.",
+      "آيس كريم مانجو وفانيلا وفواكه مشكلة."
+    ],
+    "tip": [
+      "10–15 SAR (estim. d’après avis, non vérifiée pour cette branche).",
+      "١٠–١٥ ريال (تقدير من التقييمات غير مؤكد لهذا الفرع)."
+    ],
+    "source": "https://mapcarta.com/N4870697894",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 883,
+      "minutes": 11,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "calculated",
+      "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
+      "menu": [
+        [
+          "Glace mangue ou vanille",
+          "آيس كريم مانجو أو فانيلا",
+          null
+        ]
+      ],
+      "menuSource": null,
+      "priceKind": "unknown",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alasema%20Ice%20Cream%2C%20Ajyad%20Street%2C%20Makkah%2C%20Saudi%20Arabia&query_place_id=ChIJJWxVILgEwhURA9MZ-OPXMVM",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Alasema%20Ice%20Cream%2C%20Ajyad%20Street%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJJWxVILgEwhURA9MZ-OPXMVM"
+    }
+  },
+  {
+    "id": "mak-vaps-ajyad",
+    "city": "makkah",
+    "kinds": [
+      "food"
+    ],
+    "name": [
+      "Shawarma Vaps · Ajyad",
+      "شاورما فابس · أجياد"
+    ],
+    "map": "Shawarma Vaps, Ajyad, Makkah, Saudi Arabia",
+    "position": [
+      21.41768903,
+      39.85400242
+    ],
+    "placeId": "ChIJL5YuWiwFwhURZlp9SluXL5s",
+    "find": [
+      "Shawarma, burgers, poulet frit et wraps.",
+      "شاورما وبرغر ودجاج مقلي ولفائف."
+    ],
+    "tip": [
+      "Adresse géocodée éloignée : confirmer le point de vente dans Google Maps avant le départ.",
+      "الموقع الناتج بعيد: تحقّقوا من الفرع في خرائط Google قبل الانطلاق."
+    ],
+    "source": "https://www.shawarmavaps.com/menu.html",
+    "restaurant": {
+      "checked": "2026-12-25",
+      "meters": 4715,
+      "minutes": 58,
+      "routeProvider": "Mapbox walking",
+      "routeStatus": "branch-unconfirmed",
+      "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
+      "menu": [
+        [
+          "Shawarma moyen",
+          "شاورما وسط",
+          "7"
+        ],
+        [
+          "Menu shawarma moyen",
+          "وجبة شاورما وسط",
+          "13"
+        ],
+        [
+          "Shawarma grand",
+          "شاورما كبير",
+          "10"
+        ],
+        [
+          "Menu grand",
+          "وجبة كبيرة",
+          "16"
+        ],
+        [
+          "Deluxe Arabic",
+          "عربي ديلوكس",
+          "16–28"
+        ],
+        [
+          "Deluxe Family",
+          "ديلوكس عائلي",
+          "26"
+        ]
+      ],
+      "menuSource": "https://www.shawarmavaps.com/menu.html",
+      "priceKind": "official",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Vaps%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia&query_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Shawarma%20Vaps%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s"
+    }
+  }
+];
+goodAddresses.push(...independentRestaurants);
+
 const buyingTips = [
   ['Dattes','التمور','Comparez en SAR/kg et notez l’origine et le poids net. Prenez une petite boîte à goûter avant d’acheter des cadeaux en quantité.',
     'قارنوا السعر بالريال لكل كيلو وسجّلوا المنشأ والوزن الصافي. اشتروا علبة صغيرة للتذوق قبل شراء الهدايا بكميات.'],
@@ -205,3 +812,7 @@ const addressesNearPlace = {
   corniche:['jed-seafront','jed-shati','jed-redsea'],
   rahma:['jed-redsea','jed-shati']
 };
+
+// Présents aussi dans les adresses à proximité des lieux principaux.
+addressesNearPlace.nabawi.push(...independentRestaurants.filter(x=>x.city==='medina').map(x=>x.id));
+for (const place of ['fairmont','haram','kingGate']) addressesNearPlace[place].push(...independentRestaurants.filter(x=>x.city==='makkah').map(x=>x.id));
