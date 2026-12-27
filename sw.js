@@ -1,15 +1,15 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v62';
+const version = 'v63';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v61';
+const previousCache = prefix + 'v62';
 const offlineFiles = [
   './', './nusuk-connect.js?v=2', './vendor/ocr/tesseract.min.js', './vendor/ocr/worker.min.js', './vendor/ocr/tesseract-core-lstm.wasm.js', './vendor/ocr/eng.traineddata.gz', './vendor/ocr/fra.traineddata.gz', './vendor/ocr/ara.traineddata.gz', './nusuk.js?v=2', './nusuk.css?v=2', './content.js?v=46', './rite-tracking.js?v=40', './travel.js?v=20', './visits-access.js?v=13', './visit-conditions.js?v=1',
   './bons-plans.js?v=15', './reviews.js?v=18', './circuit.js?v=25', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=18',
-  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=62', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
+  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=63', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
   './alarm.js?v=36', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=34', './haramain.js?v=61', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
-  './qibla.js?v=35', './dua-audio.js?v=34','./hisn-titles.js?v=1','./hisn-data-1.js?v=1','./hisn-data-2.js?v=1','./hisn-data-3.js?v=1','./hisn-data-4.js?v=1','./hisn-data-5.js?v=1','./hisn-data-6.js?v=1','./hisn-library.js?v=1', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',
+  './qibla.js?v=35', './dua-audio.js?v=34','./hisn-titles.js?v=1','./hisn-data-1.js?v=2','./hisn-data-2.js?v=2','./hisn-data-3.js?v=2','./hisn-data-4.js?v=2','./hisn-data-5.js?v=2','./hisn-data-6.js?v=2','./hisn-manifest.js?v=1','./hisn-library.js?v=2', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);
 const appAssets = new Set(offlineFiles);

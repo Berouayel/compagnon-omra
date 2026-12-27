@@ -181,7 +181,7 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
 
 test('la version et le bouton de mise à jour restent accessibles sur mobile',async({page,context})=>{
   await page.goto(site+'#bons-plans');
-  await expect(page.locator('#app-version')).toHaveText('V62');
+  await expect(page.locator('#app-version')).toHaveText('V63');
   await expect(page.locator('#app-update')).toBeVisible();
   await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
   await page.locator('#language-toggle').click();
@@ -190,7 +190,7 @@ test('la version et le bouton de mise à jour restent accessibles sur mobile',as
   await expect(page.locator('#app-update')).toBeDisabled();
   await expect(page.locator('#offline-network-warning')).toBeVisible();
   await page.reload();
-  await expect(page.locator('#app-version')).toHaveText('V62');
+  await expect(page.locator('#app-version')).toHaveText('V63');
 });
 
 test('la bibliothèque audio Hisn al-Muslim filtre les douas, mémorise les favoris et lit une piste locale',async({page,context})=>{
@@ -216,5 +216,27 @@ test('la bibliothèque audio Hisn al-Muslim filtre les douas, mémorise les favo
   await context.setOffline(true);
   await fav.getByRole('button',{name:'Écouter la récitation'}).click();
   await expect(fav.locator('audio').first()).toHaveAttribute('src',/^blob:/);
+  await context.setOffline(false);
+});
+
+test('Android : vérifie et décode les 249 enregistrements téléchargés, réseau coupé',async({page,context},testInfo)=>{
+  test.skip(!process.env.HISN_AUDIO_DIR||!testInfo.project.name.includes('Android'),'Archive de test requise, contrôle Android spécifique');
+  test.setTimeout(180000);
+  const path=require('node:path'),fs=require('node:fs');
+  const original=process.env.HISN_AUDIO_DIR;
+  await context.route('https://audio.opendua.org/hisn/v0.0.3/*',async route=>{
+    const name=new URL(route.request().url()).pathname.split('/').pop();
+    if(!/^OD-\d{3}(?:-\d+)?\.mp3$/.test(name))return route.abort();
+    return route.fulfill({path:path.join(original,name),contentType:'audio/mpeg',headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await page.goto(site+'#bibliotheque-douas');
+  await expect(page.locator('#hisn-download-all')).toBeEnabled();
+  await page.locator('#hisn-download-all').click();
+  await expect(page.locator('#hisn-download-status')).toContainText('249 / 249',{timeout:90000});
+  await context.setOffline(true);
+  await page.locator('#hisn-verify-audio').click();
+  await expect(page.locator('#hisn-verify-status')).toContainText('Test hors connexion réussi',{timeout:90000});
+  await expect(page.locator('#hisn-verify-status')).toContainText('249 décodés');
+  await expect(page.locator('#hisn-verify-status')).toContainText('0 manquants');
   await context.setOffline(false);
 });

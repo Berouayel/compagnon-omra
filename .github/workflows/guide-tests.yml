@@ -11,7 +11,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -21,4 +21,10 @@ jobs:
       - run: npm test
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
+      - name: Prepare the licensed offline audio test corpus
+        run: |
+          mkdir -p "$RUNNER_TEMP/hisn-audio"
+          curl --fail --location --retry 2 --max-time 120 'https://audio.opendua.org/hisn/v0.0.3/opendua-audio-hisn-v0.0.3.zip' -o "$RUNNER_TEMP/hisn-audio.zip"
+          python3 -c 'import zipfile,pathlib,sys; z=zipfile.ZipFile(sys.argv[1]); d=pathlib.Path(sys.argv[2]); files=[n for n in z.namelist() if n.endswith(".mp3")]; assert len(files)==249; assert z.testzip() is None; [(d/pathlib.PurePosixPath(n).name).write_bytes(z.read(n)) for n in files]' "$RUNNER_TEMP/hisn-audio.zip" "$RUNNER_TEMP/hisn-audio"
+          echo "HISN_AUDIO_DIR=$RUNNER_TEMP/hisn-audio" >> "$GITHUB_ENV"
       - run: npm run test:browser

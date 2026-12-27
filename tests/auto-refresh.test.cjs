@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const root=path.resolve(__dirname,'..')+path.sep;
 
 test('les données et la version se rafraîchissent sans appui à la reprise et à la reconnexion',async()=>{
-let now=Date.parse('2026-12-27T16:20:00Z'),wc=0,bc=0,updates=0,release='v62';
+let now=Date.parse('2026-12-27T16:20:00Z'),wc=0,bc=0,updates=0,release='v63';
 class Clock extends Date {constructor(...a){super(...(a.length?a:[now]))}static now(){return now}}
 class El {constructor(){this.children=[];this.value='';this.events={}}append(...x){this.children.push(...x)}replaceChildren(...x){this.children=x}addEventListener(n,f){this.events[n]=f}setAttribute(){}}
 const els=new Map(),el=id=>{if(!els.has(id))els.set(id,new El);return els.get(id)};
@@ -13,7 +13,7 @@ const flush=()=>new Promise(r=>setImmediate(r));
 const fire=async(target,n)=>{for(const f of wires[target][n]??[])f();await flush();await flush()};
 const periodic=async(ms)=>{for(const [n,f] of intervals)if(n===ms)f();await flush();await flush()};
 const doc={hidden:false,documentElement:{lang:'fr'},createElement:()=>new El,addEventListener:(n,f)=>add('document',n,f)};
-const worker={controller:{postMessage(data,ports){const ans=data.action==='get-version'?{version:release}:{version:'v62',cached:40,total:40};queueMicrotask(()=>ports[0].postMessage(ans))}},register:async()=>({update:async()=>{updates++}}),addEventListener:(n,f)=>add('worker',n,f)};
+const worker={controller:{postMessage(data,ports){const ans=data.action==='get-version'?{version:release}:{version:'v63',cached:40,total:40};queueMicrotask(()=>ports[0].postMessage(ans))}},register:async()=>({update:async()=>{updates++}}),addEventListener:(n,f)=>add('worker',n,f)};
 const navigator={onLine:true,serviceWorker:worker};
 class MockChannel {constructor(){this.port1={close(){}};this.port2={postMessage:data=>queueMicrotask(()=>this.port1.onmessage?.({data}))}}}
 const data=new Map();
@@ -29,5 +29,5 @@ vm.runInContext("const wp=createWeatherPanel({byId:el,bilingual,numeral:String})
  doc.hidden=false;await fire('document','visibilitychange');assert.equal(wc,3);assert.equal(bc,3);console.log('PASS: foreground resume refreshes stale data');
  navigator.onLine=false;await fire('window','offline');now+=16*60000;await periodic(15*60000);await periodic(10*60000);assert.equal(wc,3);assert.equal(bc,3);assert.ok(el('weather-status').textContent.includes('enregistrées'));
  navigator.onLine=true;await fire('window','online');assert.equal(wc,4);assert.equal(bc,4);assert.ok(el('weather-status').textContent.includes('Dernier chargement'));console.log('PASS: offline cached data and automatic reconnect');
- release='v63';now+=6*60000;await periodic(5*60000);await flush();assert.ok(el('app-update').textContent.includes('Installer'));console.log('PASS: automatic new version detection without forced reload');
+ release='v64';now+=6*60000;await periodic(5*60000);await flush();assert.ok(el('app-update').textContent.includes('Installer'));console.log('PASS: automatic new version detection without forced reload');
 });

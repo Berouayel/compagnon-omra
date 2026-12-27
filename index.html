@@ -500,7 +500,7 @@
         <button type="button" id="show-explore" aria-pressed="false">Recherche et favoris</button>
       </nav>
       <span id="offline-state" role="status"></span>
-      <div class="row" id="app-release"><span id="app-version" class="version-tag">V62</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
+      <div class="row" id="app-release"><span id="app-version" class="version-tag">V63</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
     </div>
     <p id="offline-network-warning" role="status" hidden></p>
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
@@ -853,6 +853,8 @@
           <label class="trip-field"><span id="hisn-filter-label">Thème</span><select id="hisn-filter"></select></label>
           <div class="row"><button class="btn" type="button" id="hisn-download-all">Télécharger tous les audios (Wi-Fi)</button><button class="btn" type="button" id="hisn-cancel-download" hidden>Pause</button></div>
           <p id="hisn-download-status" role="status"></p>
+          <div class="row"><button id="hisn-verify-audio" class="btn" type="button">Vérifier les 249 audios sur cet appareil</button><button id="hisn-stop-verify" class="btn" type="button" hidden>Arrêter le test</button></div>
+          <p id="hisn-verify-help" class="source"></p><p id="hisn-verify-status" role="status" aria-live="polite"></p>
           <p id="hisn-count" role="status"></p><div id="hisn-list"></div>
           <div class="row"><button id="hisn-prev" class="btn" type="button">Précédent</button><button id="hisn-next" class="btn" type="button">Suivant</button></div>
           <p id="hisn-credit" class="source"></p><a class="source" href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua · CC BY 4.0</a>
@@ -960,13 +962,14 @@
   <script src="./stay.js?v=37"></script>
   <script src="./dua-audio.js?v=34"></script>
   <script src="./hisn-titles.js?v=1"></script>
-  <script src="./hisn-data-1.js?v=1"></script>
-  <script src="./hisn-data-2.js?v=1"></script>
-  <script src="./hisn-data-3.js?v=1"></script>
-  <script src="./hisn-data-4.js?v=1"></script>
-  <script src="./hisn-data-5.js?v=1"></script>
-  <script src="./hisn-data-6.js?v=1"></script>
-  <script src="./hisn-library.js?v=1"></script>
+  <script src="./hisn-data-1.js?v=2"></script>
+  <script src="./hisn-data-2.js?v=2"></script>
+  <script src="./hisn-data-3.js?v=2"></script>
+  <script src="./hisn-data-4.js?v=2"></script>
+  <script src="./hisn-data-5.js?v=2"></script>
+  <script src="./hisn-data-6.js?v=2"></script>
+  <script src="./hisn-manifest.js?v=1"></script>
+  <script src="./hisn-library.js?v=2"></script>
   <script src="./alarm.js?v=36"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
@@ -977,7 +980,7 @@
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=62"></script>
+  <script src="./offline.js?v=63"></script>
   <script src="./weather.js?v=19"></script>
   <script>
     const sources = {

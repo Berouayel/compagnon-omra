@@ -291,11 +291,11 @@ test('la mise à jour mobile ne dépend pas des gros fichiers et annonce sa vers
   assert.equal(files.get(site),'core');
   let response;
   handlers.message({data:{action:'get-version'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v62');
+  assert.equal(response.version,'v63');
   handlers.message({data:{action:'check-guide',version:'v58'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v62');
+  assert.equal(response.version,'v63');
   const {ids,storage}=guide();
-  assert.equal(ids['app-version'].textContent,'V62');
+  assert.equal(ids['app-version'].textContent,'V63');
   assert.ok(ids['app-update'].textContent.includes('Actualiser'));
   assert.equal(JSON.parse(storage.get('compagnon-omra-v1')).tawaf,3);
 });
@@ -566,5 +566,17 @@ test('Hisn al-Muslim : corpus complet, 249 fichiers audio, filtres arabes et fra
   assert.ok(run("hisnFiltered()[0].entry[4].includes('hajj-and-umrah')"));
   assert.equal(ids['hisn-list'].children.length,15);
   assert.match(ids['hisn-intro'].textContent,/249 pistes/);
-  assert.ok(read('sw.js').includes('hisn-data-6.js?v=1'));
+  assert.ok(read('sw.js').includes('hisn-data-6.js?v=2'));
+});
+
+test('Hisn : tous les 262 textes et tous les contextes ont une traduction française, empreintes audio exhaustives',()=>{
+  const {run}=guide('#bibliotheque-douas');
+  assert.deepEqual(JSON.parse(run(`JSON.stringify((()=>{
+    const ids=new Set(),missing=[],contextMissing=[];
+    for(const e of hisnEntries)for(const [,ss] of e[5])hisnWalk(ss,s=>{
+      if(s[0]==='r')for(const [ar,phon,en,fr,times,id] of s[1]){ids.add(id);if(!fr?.trim())missing.push(id);}
+      if(['i','n'].includes(s[0])&&s[3]&&!s[2]?.trim())contextMissing.push(e[0]);
+    });
+    return [ids.size,missing,contextMissing,hisnAllTracks.filter(n=>!hisnAudioManifest[n]),Object.keys(hisnAudioManifest).length];
+  })())`)),[262,[],[],[],249]);
 });

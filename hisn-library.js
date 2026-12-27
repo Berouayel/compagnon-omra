@@ -30,6 +30,36 @@ function hisnTrackNames(entry){
   return [...names];
 }
 const hisnAllTracks=[...new Set(hisnEntries.flatMap(hisnTrackNames))];
+async function hisnIntegrity(name,bytes){
+  const expected=hisnAudioManifest[name];
+  if(!expected||bytes.byteLength!==expected[0])return false;
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  return digest===expected[1];
+}
+// No network calls in this diagnostic. It checks bytes and then uses the device MP3 decoder.
+async function hisnVerifyCache(cache,decoder,{names=hisnAllTracks,progress=()=>{},cancel=()=>false}={}){
+  const result={total:names.length,checked:0,valid:0,decoded:0,missing:[],corrupt:[],decodeFailed:[],cancelled:false};
+  for(const name of names){
+    if(cancel()){result.cancelled=true;break;}
+    try{
+      const response=await cache.match(hisnAudioBase+name);
+      if(!response)result.missing.push(name);
+      else{
+        const bytes=await response.arrayBuffer();
+        if(!await hisnIntegrity(name,bytes))result.corrupt.push(name);
+        else{
+          result.valid++;
+          if(decoder){
+            try{const audio=await decoder.decodeAudioData(bytes);if(!audio||!Number.isFinite(audio.duration)||audio.duration<=0)throw Error('audio');result.decoded++;}
+            catch{result.decodeFailed.push(name);}
+          }
+        }
+      }
+    }catch{result.corrupt.push(name);}
+    result.checked++;progress(result);
+  }
+  return result;
+}
 function hisnNormalize(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/[أإآٱ]/g,'ا').toLowerCase().trim();}
 const hisnSearch=hisnEntries.map(e=>({entry:e,tracks:hisnTrackNames(e),index:hisnNormalize([e[0],hisnTitles[e[1]-1],...e[4].map(t=>hisnTags[t]||t),e[5]].flat(Infinity).join(' '))}));
 function hisnFiltered(query='',tag='all',favorites=new Set()){
@@ -40,7 +70,7 @@ function hisnFiltered(query='',tag='all',favorites=new Set()){
   function priority(e){return e[4].includes('hajj-and-umrah')?0:e[4].includes('travel')?1:e[4].includes('morning-and-evening')?2:3;}
 }
 function initHisnLibrary({el,t}){
-  let page=0,tag='all',query='',busy=false,cancelled=false,downloaded=0,failed=0,message='',active=null;
+  let page=0,tag='all',query='',busy=false,cancelled=false,downloaded=0,failed=0,message='',active=null,verifying=false,stopVerify=false,diagnostic=null;
   const blobs=new Set();
   let favorites=new Set();
   try{favorites=new Set(JSON.parse(localStorage.getItem('rafik-hisn-favorites')||'[]'));}catch{}
@@ -51,8 +81,16 @@ function initHisnLibrary({el,t}){
   const hasCache=()=>typeof caches!=='undefined';
   function report(){
     el('hisn-download-status').textContent=hasCache()?downloaded+' / '+hisnAllTracks.length+' · '+(busy?t(['Téléchargement en cours. Gardez cet écran ouvert.','جارٍ التنزيل. أبقِ هذه الشاشة مفتوحة.']):message?t(message):downloaded===hisnAllTracks.length?t(['Toutes les pistes sont disponibles hors connexion.','جميع التسجيلات متوفرة دون إنترنت.']):t(['Téléchargez les audios en Wi-Fi avant le départ (environ 60 Mo).','نزّل التسجيلات عبر الواي فاي قبل السفر (نحو 60 ميغابايت).']))+(failed?' · '+failed+' '+t(['échecs à réessayer','ملفات تحتاج إعادة المحاولة']):''):t(['Stockage audio indisponible dans ce navigateur.','تخزين الصوت غير متاح في هذا المتصفح.']);
-    el('hisn-download-all').disabled=busy||downloaded===hisnAllTracks.length||!hasCache();
+    el('hisn-download-all').disabled=busy||verifying||downloaded===hisnAllTracks.length||!hasCache();
     el('hisn-cancel-download').hidden=!busy;
+    el('hisn-verify-audio').disabled=busy||verifying||!hasCache();
+    el('hisn-stop-verify').hidden=!verifying;
+    if(diagnostic){
+      const d=diagnostic;
+      const detail=d.checked+' / '+d.total+' · '+d.valid+' '+t(['fichiers intègres','ملف سليم'])+' · '+d.decoded+' '+t(['décodés','تم فك ترميزها']);
+      const end=verifying?t(['Vérification locale en cours…','جارٍ التحقق المحلي…']):d.cancelled?t(['Vérification interrompue.','تم إيقاف التحقق.']):d.valid===d.total&&d.decoded===d.total?t(['Test hors connexion réussi : toutes les pistes sont lisibles sur cet appareil.','نجح الاختبار دون إنترنت: جميع التسجيلات قابلة للتشغيل على هذا الجهاز.']):t(['Test incomplet : vérifiez les fichiers manquants ou relancez le téléchargement.','اختبار غير مكتمل: تحقق من الملفات الناقصة أو أعد التنزيل.']);
+      el('hisn-verify-status').textContent=end+' '+detail+' · '+d.missing.length+' '+t(['manquants','مفقود'])+' · '+d.corrupt.length+' '+t(['altérés','تالف'])+' · '+d.decodeFailed.length+' '+t(['erreurs de décodage','خطأ في فك الترميز'])+(d.decoderUnavailable?' · '+t(['Décodeur Web Audio indisponible.','فك الترميز الصوتي غير متاح.']):'');
+    }
   }
   async function count(){
     if(!hasCache())return;
@@ -60,7 +98,7 @@ function initHisnLibrary({el,t}){
     report();
   }
   async function download(){
-    if(busy||!hasCache())return;
+    if(busy||verifying||!hasCache())return;
     busy=true;cancelled=false;failed=0;message='';report();
     try{
       const c=await caches.open(hisnCacheName);
@@ -73,6 +111,7 @@ function initHisnLibrary({el,t}){
           try{
             const response=await fetch(url(n),{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});
             if(!response.ok||!response.headers.get('content-type')?.includes('audio/'))throw Error('audio');
+            if(!await hisnIntegrity(n,await response.clone().arrayBuffer()))throw Error('integrity');
             await c.put(url(n),response);downloaded++;
           }catch{failed++;}
           report();
@@ -82,6 +121,21 @@ function initHisnLibrary({el,t}){
       else if(failed)message=['Téléchargement partiel : relancez pour les pistes restantes.','تنزيل جزئي: أعد المحاولة للملفات المتبقية.'];
     }catch{message=['Stockage indisponible ou saturé.','التخزين غير متاح أو ممتلئ.'];}
     finally{busy=false;await count();report();}
+  }
+  async function verify(){
+    if(busy||verifying||!hasCache())return;
+    verifying=true;stopVerify=false;diagnostic={total:hisnAllTracks.length,checked:0,valid:0,decoded:0,missing:[],corrupt:[],decodeFailed:[]};report();
+    let decoder;
+    try{
+      const AudioContext=window.AudioContext||window.webkitAudioContext;
+      if(AudioContext)try{decoder=new AudioContext();}catch{}
+      const c=await caches.open(hisnCacheName);
+      diagnostic=await hisnVerifyCache(c,decoder,{progress:r=>{diagnostic=r;report();},cancel:()=>stopVerify});
+      diagnostic.decoderUnavailable=!decoder;
+      // Invalid cache copies can be fetched again; never remove valid files with a decoder issue.
+      for(const name of diagnostic.corrupt)await c.delete(url(name));
+    }catch{diagnostic.cancelled=true;}
+    finally{if(decoder)try{await decoder.close();}catch{}verifying=false;await count();report();}
   }
   function audio(name){
     const box=node('div');box.className='dua-audio';
@@ -124,7 +178,7 @@ function initHisnLibrary({el,t}){
         parent.append(para(t(['Répéter ce passage ','كرر هذا المقطع '])+s[1]+t([' fois.',' مرات.']),'recitation-type'));renderSteps(parent,s[2]);
       }else{
         if(s[1])parent.append(para(s[1],'arabic','ar'));
-        if(s[2])parent.append(para(t(['Contexte (source anglaise) : ','السياق بالإنجليزية: '])+s[2],'meaning','en'));
+        if(s[2])parent.append(para(t(['Contexte : ','السياق بالفرنسية: '])+s[2],'meaning','fr'));
       }
     }
   }
@@ -157,7 +211,7 @@ function initHisnLibrary({el,t}){
     if(active){active.player.pause();active=null;}
     for(const blob of blobs)URL.revokeObjectURL(blob);blobs.clear();
     el('hisn-title').textContent=t(['Bibliothèque de douas · Hisn al-Muslim','مكتبة الأدعية · حصن المسلم']);
-    el('hisn-intro').textContent=t(['267 fiches, dont 230 invocations avec audio · 249 pistes en arabe. Le sens en français est disponible pour une sélection ; les autres traductions sont en anglais. Les textes et les audios existants sont conservés.','267 بطاقة، منها 230 دعاء مسجلا · 249 مقطعا بالعربية. المعنى بالفرنسية لمجموعة مختارة، وبالإنجليزية لباقي النصوص.']);
+    el('hisn-intro').textContent=t(['267 fiches, dont 230 invocations avec audio · 249 pistes en arabe. Tous les textes et contextes sont traduits en français. Les textes et audios arabes sont conservés.','267 بطاقة، منها 230 دعاء مسجلا · 249 مقطعا بالعربية. جميع النصوص والسياقات مترجمة إلى الفرنسية.']);
     el('hisn-query').placeholder=t(['Rechercher : voyage, pardon, دعاء…','ابحث: سفر، مغفرة، دعاء…']);
     el('hisn-query-label').textContent=t(['Rechercher une invocation','البحث عن دعاء']);
     el('hisn-filter-label').textContent=t(['Thème','الموضوع']);
@@ -165,6 +219,9 @@ function initHisnLibrary({el,t}){
     el('hisn-filter').replaceChildren(...options.map(([k,v])=>{const o=node('option',t(v));o.value=k;return o;}));el('hisn-filter').value=tag;
     el('hisn-download-all').textContent=t(['Télécharger tous les audios (Wi-Fi)','تنزيل جميع التسجيلات (واي فاي)']);
     el('hisn-cancel-download').textContent=t(['Mettre en pause','إيقاف مؤقت']);
+    el('hisn-verify-audio').textContent=t(['Vérifier les 249 audios sur cet appareil','تحقق من 249 تسجيلاً على هذا الجهاز']);
+    el('hisn-stop-verify').textContent=t(['Arrêter le test','إيقاف الاختبار']);
+    el('hisn-verify-help').textContent=t(['Le test lit exclusivement les fichiers téléchargés, vérifie leur empreinte et les décode sans connexion. Vous pouvez couper le Wi-Fi et les données mobiles avant de le lancer.','يختبر الملفات المحفوظة فقط ويتحقق من سلامتها ويفك ترميزها دون اتصال. يمكنك إيقاف الواي فاي والبيانات قبل البدء.']);
     el('hisn-credit').textContent=t(['Source : Hisn al-Muslim, OpenDua v0.0.5 (Ihsan Labs / Human Development Fund). Récitations Muhammad Jumah, CC BY 4.0. Sens français : adaptation Rafik Omra, non relue par un spécialiste.','المصدر: حصن المسلم، OpenDua v0.0.5 (Ihsan Labs / Human Development Fund). التلاوة: محمد جمعة، CC BY 4.0.']);
     const rows=hisnFiltered(query,tag,favorites),size=15,total=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,total-1);
     el('hisn-count').textContent=rows.length+' '+t(['résultats','نتيجة'])+' · '+(page+1)+'/'+total;
@@ -178,6 +235,8 @@ function initHisnLibrary({el,t}){
   el('hisn-next').addEventListener('click',()=>{page++;render();});
   el('hisn-download-all').addEventListener('click',download);
   el('hisn-cancel-download').addEventListener('click',()=>{cancelled=true;});
+  el('hisn-verify-audio').addEventListener('click',verify);
+  el('hisn-stop-verify').addEventListener('click',()=>{stopVerify=true;});
   count();
   return {render};
 }
