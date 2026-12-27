@@ -291,11 +291,11 @@ test('la mise à jour mobile ne dépend pas des gros fichiers et annonce sa vers
   assert.equal(files.get(site),'core');
   let response;
   handlers.message({data:{action:'get-version'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v61');
+  assert.equal(response.version,'v62');
   handlers.message({data:{action:'check-guide',version:'v58'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v61');
+  assert.equal(response.version,'v62');
   const {ids,storage}=guide();
-  assert.equal(ids['app-version'].textContent,'V61');
+  assert.equal(ids['app-version'].textContent,'V62');
   assert.ok(ids['app-update'].textContent.includes('Actualiser'));
   assert.equal(JSON.parse(storage.get('compagnon-omra-v1')).tawaf,3);
 });
@@ -552,4 +552,19 @@ test('filtre restaurants indépendants, rues et partage groupé',()=>{
  run('addressCity="makkah";renderAddresses()');
  assert.equal(ids['address-grid'].children.length,5);
  assert.equal(ids['restaurant-street-links'].children.length,3);
+});
+
+test('Hisn al-Muslim : corpus complet, 249 fichiers audio, filtres arabes et français, rites en priorité',()=>{
+  const {run,ids}=guide('#douas-audio');
+  assert.equal(run('hisnEntries.length'),267);
+  assert.equal(run('hisnTitles.length'),132);
+  assert.equal(run('hisnAllTracks.length'),249);
+  assert.equal(run("hisnSearch.filter(r=>r.tracks.length).length"),230);
+  assert.ok(run("hisnFiltered(' voyage ').some(r=>r.entry[0]===207)"));
+  assert.ok(run("hisnFiltered('السَّفَر').some(r=>r.entry[0]===207)"));
+  assert.equal(run("hisnFiltered('', 'favorites', new Set([235]))[0].entry[0]"),235);
+  assert.ok(run("hisnFiltered()[0].entry[4].includes('hajj-and-umrah')"));
+  assert.equal(ids['hisn-list'].children.length,15);
+  assert.match(ids['hisn-intro'].textContent,/249 pistes/);
+  assert.ok(read('sw.js').includes('hisn-data-6.js?v=1'));
 });

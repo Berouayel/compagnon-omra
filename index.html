@@ -126,6 +126,7 @@
     #count-plus{font-size:1rem;min-height:56px}
     .track{height:7px;background:#dbe5d7;border-radius:100px;overflow:hidden;margin:10px 0}
     #count-bar{width:0%;height:100%;background:#327d59;transition:width 150ms ease-out}
+    #hisn-library{min-width:0} #hisn-library .trip-field{margin:8px 0} #hisn-library audio{width:100%;max-width:100%} #hisn-library .meaning,#hisn-library .pronunciation{overflow-wrap:anywhere} #hisn-library .dua summary{white-space:normal}
     .inline-duas{margin-top:12px}
     .inline-duas>strong{font-size:.87rem}
     details.dua{border-top:1px solid var(--edge);padding:5px 0}
@@ -499,7 +500,7 @@
         <button type="button" id="show-explore" aria-pressed="false">Recherche et favoris</button>
       </nav>
       <span id="offline-state" role="status"></span>
-      <div class="row" id="app-release"><span id="app-version" class="version-tag">V61</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
+      <div class="row" id="app-release"><span id="app-version" class="version-tag">V62</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
     </div>
     <p id="offline-network-warning" role="status" hidden></p>
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
@@ -845,6 +846,17 @@
       <section id="douas-audio" class="day-box" aria-labelledby="douas-audio-title" tabindex="-1">
         <h3 id="douas-audio-title">Douas audio</h3>
         <div id="douas-audio-list"></div>
+        <section id="hisn-library" class="day-box" aria-labelledby="hisn-title" tabindex="-1">
+          <h3 id="hisn-title">Bibliothèque de douas · Hisn al-Muslim</h3>
+          <p id="hisn-intro"></p>
+          <label class="trip-field"><span id="hisn-query-label">Rechercher une invocation</span><input id="hisn-query" type="search" autocomplete="off"></label>
+          <label class="trip-field"><span id="hisn-filter-label">Thème</span><select id="hisn-filter"></select></label>
+          <div class="row"><button class="btn" type="button" id="hisn-download-all">Télécharger tous les audios (Wi-Fi)</button><button class="btn" type="button" id="hisn-cancel-download" hidden>Pause</button></div>
+          <p id="hisn-download-status" role="status"></p>
+          <p id="hisn-count" role="status"></p><div id="hisn-list"></div>
+          <div class="row"><button id="hisn-prev" class="btn" type="button">Précédent</button><button id="hisn-next" class="btn" type="button">Suivant</button></div>
+          <p id="hisn-credit" class="source"></p><a class="source" href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer">OpenDua · CC BY 4.0</a>
+        </section>
       </section>
       <section id="salat-hours" class="day-box salat-hours"></section>
       <section id="salat-calendar" class="day-box salat-hours" tabindex="-1"></section>
@@ -947,6 +959,14 @@
   <script src="./haram-map.js?v=40"></script>
   <script src="./stay.js?v=37"></script>
   <script src="./dua-audio.js?v=34"></script>
+  <script src="./hisn-titles.js?v=1"></script>
+  <script src="./hisn-data-1.js?v=1"></script>
+  <script src="./hisn-data-2.js?v=1"></script>
+  <script src="./hisn-data-3.js?v=1"></script>
+  <script src="./hisn-data-4.js?v=1"></script>
+  <script src="./hisn-data-5.js?v=1"></script>
+  <script src="./hisn-data-6.js?v=1"></script>
+  <script src="./hisn-library.js?v=1"></script>
   <script src="./alarm.js?v=36"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
@@ -957,7 +977,7 @@
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=61"></script>
+  <script src="./offline.js?v=62"></script>
   <script src="./weather.js?v=19"></script>
   <script>
     const sources = {
@@ -1249,6 +1269,7 @@
     function openBulletin(){setPanel('today','#bulletin');todayHub.refresh(true);byId('bulletin-title').scrollIntoView({block:'start'});}
     function restoreLocation() {
       if(location.hash==='#bulletin'){openBulletin();return;}
+      if(location.hash==='#bibliotheque-douas'){setPanel('duas',null);byId('hisn-library').focus({preventScroll:true});byId('hisn-library').scrollIntoView({block:'start'});return;}
       const official=location.hash.match(/^#infos-haramain(?:\/(mecque|medine|aide|affluence))?$/);
       if(official){openHaramain(official[1]);return;}
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
@@ -1938,6 +1959,7 @@
       byId('all-duas').replaceChildren(...Object.keys(duas).map(id=>duaCard(id)));
       byId('douas-audio-title').textContent=bilingual(['Douas audio','الأدعية الصوتية']);
       byId('douas-audio-list').replaceChildren(...Object.keys(duaAudio).map(id=>duaCard(id)));
+      hisnLibrary.render();
       renderVisits();
       renderGlobal();
       renderAddresses();
@@ -2256,6 +2278,7 @@
       el:byId,t:bilingual,geo:omraLocation,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
     });
     const haramain=initHaramain({el:byId,t:(fr,ar)=>bilingual([fr,ar]),open:openHaramain,openBulletin,refreshBulletin:()=>todayHub.refresh(true)});
+    const hisnLibrary=initHisnLibrary({el:byId,t:bilingual});
     applyLanguage();
     restoreLocation();
     haramain.start();

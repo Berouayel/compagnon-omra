@@ -181,7 +181,7 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
 
 test('la version et le bouton de mise à jour restent accessibles sur mobile',async({page,context})=>{
   await page.goto(site+'#bons-plans');
-  await expect(page.locator('#app-version')).toHaveText('V61');
+  await expect(page.locator('#app-version')).toHaveText('V62');
   await expect(page.locator('#app-update')).toBeVisible();
   await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
   await page.locator('#language-toggle').click();
@@ -190,5 +190,31 @@ test('la version et le bouton de mise à jour restent accessibles sur mobile',as
   await expect(page.locator('#app-update')).toBeDisabled();
   await expect(page.locator('#offline-network-warning')).toBeVisible();
   await page.reload();
-  await expect(page.locator('#app-version')).toHaveText('V61');
+  await expect(page.locator('#app-version')).toHaveText('V62');
+});
+
+test('la bibliothèque audio Hisn al-Muslim filtre les douas, mémorise les favoris et lit une piste locale',async({page,context})=>{
+  await page.goto(site+'#bibliotheque-douas');
+  await expect(page.locator('#hisn-library')).toBeVisible();
+  await expect(page.locator('#hisn-count')).toContainText('267');
+  await page.locator('#hisn-query').fill('Talbiya');
+  const dua=page.locator('#hisn-list details').filter({hasText:'233'});
+  await dua.locator('summary').click();
+  await expect(dua.locator('.arabic').first()).toBeVisible();
+  await dua.getByRole('button',{name:'Ajouter aux favoris'}).click();
+  await page.locator('#hisn-query').fill('');
+  await page.locator('#hisn-filter').selectOption('favorites');
+  await expect(page.locator('#hisn-list details')).toHaveCount(1);
+  const fav=page.locator('#hisn-list details').first();
+  await fav.locator('summary').click();
+  await page.evaluate(async()=>{
+    const cache=await caches.open('rafik-hisn-audio-v0.0.3');
+    const response=await fetch('./audio/talbiya.mp3');
+    if(!response.ok)throw Error('test audio unavailable');
+    await cache.put('https://audio.opendua.org/hisn/v0.0.3/OD-233.mp3',response);
+  });
+  await context.setOffline(true);
+  await fav.getByRole('button',{name:'Écouter la récitation'}).click();
+  await expect(fav.locator('audio').first()).toHaveAttribute('src',/^blob:/);
+  await context.setOffline(false);
 });
