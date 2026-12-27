@@ -63,6 +63,9 @@
     #offline-state{font-size:.82rem;color:#355446;font-weight:650}
     #offline-network-warning{padding:10px 12px;margin:8px 0;background:#fff3da;color:#633800;border:1px solid #e7c58c;border-radius:10px;font-size:.85rem;overflow-wrap:anywhere}
     #offline-state:empty{display:none}
+    #app-release{gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+    .version-tag{font-size:.82rem;font-weight:700;color:var(--pine);background:#e6ede1;padding:5px 8px;border-radius:6px}
+    #app-update-status{font-size:.82rem;color:var(--muted)}
     #offline-state:not(:empty){padding:4px 9px;border-radius:8px;background:#e6ede1}
     .steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 13px;padding:0}
     .steps button{width:100%;min-height:52px;display:flex;align-items:center;gap:7px;text-align:start;border:1px solid var(--edge);border-radius:9px;padding:8px;background:var(--white);color:#38564b;font-size:.84rem;font-weight:700;line-height:1.2}
@@ -496,6 +499,7 @@
         <button type="button" id="show-explore" aria-pressed="false">Recherche et favoris</button>
       </nav>
       <span id="offline-state" role="status"></span>
+      <div class="row" id="app-release"><span id="app-version" class="version-tag">V60</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
     </div>
     <p id="offline-network-warning" role="status" hidden></p>
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
@@ -946,14 +950,14 @@
   <script src="./alarm.js?v=36"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
-  <script src="./today-hub.js?v=33"></script>
+  <script src="./today-hub.js?v=34"></script>
   <script src="./family-program.js?v=2"></script>
   <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=59"></script>
+  <script src="./offline.js?v=60"></script>
   <script src="./weather.js?v=19"></script>
   <script>
     const sources = {
@@ -2218,7 +2222,7 @@
       installPrompt=null;
       installButton.hidden=true;
     });
-    const offlinePackage=createOfflinePackage({byId,bilingual,numeral});
+    const offlinePackage=createOfflinePackage({byId,bilingual,numeral,refreshLive:()=>Promise.allSettled([weatherPanel.load(true),todayHub.refresh(true)])});
     const weatherPanel=createWeatherPanel({byId,bilingual,numeral});
     renderFamilyProgram(byId('family-program-days'));
     const todayHub=initTodayHub();

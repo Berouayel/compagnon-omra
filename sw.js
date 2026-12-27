@@ -1,22 +1,34 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v59';
+const version = 'v60';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v58';
+const previousCache = prefix + 'v59';
 const offlineFiles = [
   './', './nusuk-connect.js?v=2', './vendor/ocr/tesseract.min.js', './vendor/ocr/worker.min.js', './vendor/ocr/tesseract-core-lstm.wasm.js', './vendor/ocr/eng.traineddata.gz', './vendor/ocr/fra.traineddata.gz', './vendor/ocr/ara.traineddata.gz', './nusuk.js?v=2', './nusuk.css?v=2', './content.js?v=46', './rite-tracking.js?v=40', './travel.js?v=20', './visits-access.js?v=13', './visit-conditions.js?v=1',
   './bons-plans.js?v=15', './reviews.js?v=18', './circuit.js?v=25', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=18',
-  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=59', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
-  './alarm.js?v=36', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=33', './haramain.js?v=45', './bulletin.json',
+  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=60', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
+  './alarm.js?v=36', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=34', './haramain.js?v=45', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './qibla.js?v=35', './dua-audio.js?v=34', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ].map(path=>new URL(path,base).href);
 const appAssets = new Set(offlineFiles);
 
+// The large OCR language packs, audio and OCR engine are optional for activation.
+const optionalFiles=offlineFiles.filter(file=>/\/vendor\/ocr\/|\/audio\//.test(new URL(file).pathname));
+const coreFiles=offlineFiles.filter(file=>!optionalFiles.includes(file));
 async function cacheGuide() {
   const cache=await caches.open(cacheName);
-  await cache.addAll(offlineFiles.map(file=>new Request(file,{cache:'reload'})));
+  await cache.addAll(coreFiles.map(file=>new Request(file,{cache:'reload'})));
+  // Reuse identical, versioned/static media from the previous release if available.
+  await Promise.allSettled(optionalFiles.map(async file=>{
+    if(await cache.match(file))return;
+    const prior=await caches.match(file,{cacheName:previousCache});
+    if(prior&&typeof cache.put==='function'){await cache.put(file,prior);return;}
+    const options={cache:'reload'};
+    if(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)options.signal=AbortSignal.timeout(12000);
+    await cache.add(new Request(file,options));
+  }));
 }
 
 self.addEventListener('install', event => {
@@ -33,7 +45,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('message',event=>{
   const {action,version:requested}=event.data??{};
   const channel=event.ports[0];
-  if (!channel||requested!==version||!['check-guide','prepare-guide'].includes(action)) return;
+  if (!channel) return;
+  if(action==='get-version'){channel.postMessage({version});return;}
+  if(!['check-guide','prepare-guide'].includes(action))return;
+  if(requested!==version){channel.postMessage({version});return;}
   event.waitUntil((async()=>{
     const cache=await caches.open(cacheName);
     let matches=await Promise.all(offlineFiles.map(file=>cache.match(file)));
@@ -69,14 +84,20 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && [base.pathname, base.pathname + 'index.html'].includes(url.pathname)) {
     event.respondWith((async()=>{
       try {
-        const response=await fetch(request,{cache:'no-cache'});
+        const response=await fetch(request,{cache:'no-store'});
         if (response.ok) return response;
       } catch {}
       return await caches.match(base.href,{cacheName})??Response.error();
     })());
+  } else if (url.pathname===base.pathname+'bulletin.json') {
+    // The bulletin is time-sensitive. Do not let the app-shell cache mask a newer file.
+    event.respondWith((async()=>{
+      try{const response=await fetch(request,{cache:'no-store'});if(response.ok)return response;}catch{}
+      return await caches.match(new URL('bulletin.json',base).href,{cacheName})??Response.error();
+    })());
   } else if (appAssets.has(url.href)&&url.pathname.endsWith('.mp3')) {
     event.respondWith((async()=>{
-      const saved=await caches.match(url.href,{cacheName});
+      const saved=await caches.match(url.href,{cacheName})??await caches.match(url.href,{cacheName:previousCache});
       return saved?playCachedAudio(saved,request.headers.get('Range')):fetch(request);
     })());
   } else if (appAssets.has(url.href)||url.pathname.startsWith(base.pathname)&&url.search&&/\.(js|css)$/.test(url.pathname)) {

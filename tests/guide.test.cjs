@@ -278,6 +278,28 @@ test('le service worker signale les fichiers manquants et complète le cache du 
   handler.fetch({request:{method:'GET',url:'https://tile.openstreetmap.org/8/1/1.png'},respondWith:()=>assert.fail('External tile cached')});
 });
 
+test('la mise à jour mobile ne dépend pas des gros fichiers et annonce sa version',async()=>{
+  const site='https://berouayel.github.io/compagnon-omra/',handlers={},files=new Map();
+  const cache={addAll:async requests=>requests.forEach(r=>files.set(r.url,'core')),
+    add:async request=>{if(request.url.includes('/ocr/'))throw Error('stockage limité');files.set(request.url,'media');},
+    match:async key=>files.get(key)};
+  let activated=false,task;
+  vm.runInNewContext(read('sw.js'),{URL,Request,Response,caches:{open:async()=>cache,match:async key=>cache.match(key)},
+    self:{location:new URL('sw.js',site),addEventListener:(event,fn)=>handlers[event]=fn,skipWaiting(){activated=true;}}});
+  handlers.install({waitUntil:work=>task=work});await task;
+  assert.ok(activated);
+  assert.equal(files.get(site),'core');
+  let response;
+  handlers.message({data:{action:'get-version'},ports:[{postMessage:value=>response=value}]});
+  assert.equal(response.version,'v60');
+  handlers.message({data:{action:'check-guide',version:'v58'},ports:[{postMessage:value=>response=value}]});
+  assert.equal(response.version,'v60');
+  const {ids,storage}=guide();
+  assert.equal(ids['app-version'].textContent,'V60');
+  assert.ok(ids['app-update'].textContent.includes('Actualiser'));
+  assert.equal(JSON.parse(storage.get('compagnon-omra-v1')).tawaf,3);
+});
+
 test('une notification privée ouvre la bonne alerte, application fermée ou ouverte',async()=>{
   const handlers={},shown=[],opened=[],messages=[],site='https://example.org/compagnon-omra/';
   let tabs=[];

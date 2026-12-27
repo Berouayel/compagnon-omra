@@ -177,3 +177,18 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   await expect(makkah).toContainText('مكة');
   await expect(makkah).toContainText('27°');
 });
+
+
+test('la version et le bouton de mise à jour restent accessibles sur mobile',async({page,context})=>{
+  await page.goto(site+'#bons-plans');
+  await expect(page.locator('#app-version')).toHaveText('V60');
+  await expect(page.locator('#app-update')).toBeVisible();
+  await expect(page.locator('#offline-state')).toContainText('Guide prêt hors connexion',{timeout:15000});
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('#app-update')).toHaveText('تحديث التطبيق');
+  await context.setOffline(true);
+  await expect(page.locator('#app-update')).toBeDisabled();
+  await expect(page.locator('#offline-network-warning')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#app-version')).toHaveText('V60');
+});

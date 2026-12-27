@@ -10,7 +10,7 @@ function initTodayHub(){
     for(const n of document.querySelectorAll('#today-hub [data-fr]'))n.textContent=t(n.dataset.fr,n.dataset.ar);
     family.render();nearby.render();bulletin.render();
   }
-  render();return {render,open:family.open,setVisible:nearby.setVisible,refresh:()=>{family.refresh();bulletin.refresh();}};
+  render();return {render,open:family.open,setVisible:nearby.setVisible,refresh:(force=false)=>{family.refresh();return bulletin.refresh(force);}};
 }
 const todayFreshMs=5*60000;
 function todaySpotActive(spot,now=Date.now()){
@@ -239,11 +239,11 @@ function initBulletin({el,t,node,link,stamp}){
     }
   }
   async function refresh(force=false){
-    if(busy||document.hidden||(!force&&Date.now()-last<600000))return;busy=true;last=Date.now();
+    if(busy||document.hidden||navigator.onLine===false||(!force&&Date.now()-last<600000))return;busy=true;last=Date.now();
     try{
       let candidate;
-      for(const url of ['https://raw.githubusercontent.com/Berouayel/compagnon-omra/rafik-bulletin/bulletin.json?slot='+Math.floor(Date.now()/1800000),'./bulletin.json']){
-        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){if(!candidate||Date.parse(value.checked)>Date.parse(candidate.checked))candidate=value;else if(Date.parse(value.checked)===Date.parse(candidate.checked)&&value.manualReview){candidate={...candidate,items:[...candidate.items,...value.items.filter(x=>x.feed==='manual-ncm'&&!candidate.items.some(y=>y.url===x.url&&y.city===x.city))]};}if(Date.now()-Date.parse(value.checked)<3*3600000)break;}}catch{}
+      for(const url of ['https://raw.githubusercontent.com/Berouayel/compagnon-omra/rafik-bulletin/bulletin.json?slot='+Math.floor(Date.now()/300000),'https://api.github.com/repos/berouayel/compagnon-omra/contents/bulletin.json?ref=rafik-bulletin','./bulletin.json']){
+        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;let value=await r.json();if(value?.encoding==='base64'&&typeof value.content==='string'){value=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));}if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){if(!candidate||Date.parse(value.checked)>Date.parse(candidate.checked))candidate=value;else if(Date.parse(value.checked)===Date.parse(candidate.checked)&&value.manualReview){candidate={...candidate,items:[...candidate.items,...value.items.filter(x=>x.feed==='manual-ncm'&&!candidate.items.some(y=>y.url===x.url&&y.city===x.city))]};}if(Date.now()-Date.parse(value.checked)<3*3600000)break;}}catch{}
       }
       if(!candidate)throw Error();
       if(!data||Date.parse(candidate.checked)>=Date.parse(data.checked)){data=candidate;try{localStorage.setItem(cache,JSON.stringify(data));}catch{}}
@@ -251,7 +251,7 @@ function initBulletin({el,t,node,link,stamp}){
     }catch{failed=true;}finally{busy=false;render();}
   }
   el('brief-route').onchange=render;
-  el('bulletin-refresh').onclick=()=>refresh(true);window.addEventListener('online',()=>refresh(true));window.setInterval(()=>refresh(),600000);refresh();
+  el('bulletin-refresh').onclick=()=>refresh(true);window.addEventListener('online',()=>refresh(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.setInterval(()=>refresh(),600000);refresh();
   return {render,refresh};
 }
 
