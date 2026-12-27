@@ -275,7 +275,10 @@ def main():
         # Forecasts replaced on success. CAP alerts valid until cancellation or expiry.
         if item.get("feed","").endswith("-weather") and item.get("feed") in good:continue
         results.append(item)
-    results.extend(SEED["items"])
+    # Offline forecasts are only a fallback: never publish a second forecast
+    # for a city whose live weather feed has succeeded.
+    results.extend(item for item in SEED["items"]
+                   if not (item.get("feed", "").endswith("-weather") and item.get("feed") in good))
     unique={}
     for item in results:
         if useful(item) and item.get("cap") not in cancel and str(item.get("url","")).startswith("https://"):
