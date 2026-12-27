@@ -291,11 +291,11 @@ test('la mise à jour mobile ne dépend pas des gros fichiers et annonce sa vers
   assert.equal(files.get(site),'core');
   let response;
   handlers.message({data:{action:'get-version'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v60');
+  assert.equal(response.version,'v61');
   handlers.message({data:{action:'check-guide',version:'v58'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v60');
+  assert.equal(response.version,'v61');
   const {ids,storage}=guide();
-  assert.equal(ids['app-version'].textContent,'V60');
+  assert.equal(ids['app-version'].textContent,'V61');
   assert.ok(ids['app-update'].textContent.includes('Actualiser'));
   assert.equal(JSON.parse(storage.get('compagnon-omra-v1')).tawaf,3);
 });
@@ -409,6 +409,10 @@ test('un avis officiel ouvre les infos du Haram et ne déclenche pas le SOS fami
   tabs=[];
   handlers.notificationclick({waitUntil,notification:{data:shown[0].data,close(){}}});await result;
   assert.deepEqual(opened,[site+'#infos-haramain']);
+  handlers.push({data:{json:()=>({...payload,category:'weather'})},waitUntil});await result;
+  assert.match(shown[1].title,/NCM/);
+  handlers.notificationclick({waitUntil,notification:{data:shown[1].data,close(){}}});await result;
+  assert.equal(opened[1],site+'#bulletin');
 });
 
 test('Nusuk Connect extrait les horaires bilingues sans choisir un type ambigu',()=>{

@@ -1,4 +1,4 @@
-function initHaramain({el, t, open}) {
+function initHaramain({el, t, open, openBulletin= open, refreshBulletin=()=>{}}) {
   const api=familyApi.replace('/rest/v1/','/functions/v1/haramain-updates');
   const portal='https://alharamain.gov.sa/public/?';
   const faq=portal+'page=faq-fr';
@@ -254,6 +254,7 @@ function initHaramain({el, t, open}) {
     banner.hidden=!notice;
     if(!notice)return;
     const value=notice.title;
+    el('haramain-banner-open').onclick=notice.category==='weather'?openBulletin:()=>open();
     if(el('haramain-banner-title').textContent!==value)el('haramain-banner-title').textContent=value;
     el('haramain-banner-dismiss').onclick=()=>{set('dismiss',notice.id);renderBanner();};
   }
@@ -345,10 +346,11 @@ function initHaramain({el, t, open}) {
         ? t('Dernière vérification · ','آخر تحقق · ')+time(data.checked)+t(' (heure saoudienne)',' (بتوقيت السعودية)')
         : t('Dernière vérification indisponible. Les liens officiels restent accessibles.','آخر تحقق غير متاح. الروابط الرسمية متوفرة.');
     el('haramain-refresh').textContent=msg;
-    el('haramain-push').textContent=get('subscribed')?t('Désactiver les notifications officielles','إيقاف الإشعارات الرسمية')
-      : t('Recevoir les alertes officielles','تلقي التنبيهات الرسمية');
+    el('haramain-push').textContent=get('subscribed')?t('Désactiver les alertes importantes','إيقاف الإشعارات الرسمية')
+      : t('Recevoir les alertes importantes','تلقي التنبيهات الرسمية');
     el('haramain-push').setAttribute('aria-pressed',String(Boolean(get('subscribed'))));
-    el('haramain-push-status').textContent=pushStatus?t(...pushStatus):'';
+    el('haramain-push-status').textContent=pushStatus?t(...pushStatus):get('subscribed')?(supported()&&Notification.permission==='granted'?t('Alertes activées sur cet appareil.','التنبيهات مفعّلة على هذا الجهاز.'):t('Vérifiez les autorisations de notification du téléphone.','تحقّق من أذونات الإشعارات.')):'';
+    el('haramain-push-help').textContent=t('Alertes Alharamain et météo NCM, même guide fermé. Internet et autorisation nécessaires sur chaque appareil.','تنبيهات الحرمين والأرصاد حتى عند إغلاق الدليل. يلزم الإنترنت وإذن الإشعارات على كل جهاز.');
     el('haramain-crowd-list').replaceChildren(...Object.entries(sectors).map(([key,[fr,aa,en,arUrl]])=>{
       const li=node('li');li.append(link(t(fr,aa),ar?arUrl:en));
       const snapshot=recentSector(key);
@@ -433,7 +435,7 @@ function initHaramain({el, t, open}) {
         const value=await request('subscribe',{endpoint,p256dh:keys.p256dh,auth:keys.auth,owner:owner(),lang:t('fr','ar')});
         if(!value.ready)throw Error('service');
         set('subscribed',endpoint);
-        pushStatus=['Ce téléphone recevra les alertes officielles.','سيستقبل هذا الهاتف التنبيهات الرسمية.'];
+        pushStatus=['Alertes activées sur ce téléphone, même guide fermé.','سيستقبل هذا الهاتف التنبيهات الرسمية.'];
       }
     }catch{
       pushStatus=['Activation indisponible pour le moment. Réessayez après le chargement du guide.','التفعيل غير متاح حالياً. حاول بعد تحميل الدليل.'];
@@ -442,16 +444,17 @@ function initHaramain({el, t, open}) {
   function start() {
     el('haramain-push').addEventListener('click',togglePush);
     el('haramain-timeline-zone').addEventListener('change',renderTimeline);
-    el('haramain-banner-open').addEventListener('click',open);
+    
     el('haramain-alarm-open').addEventListener('click',open);
     navigator.serviceWorker?.addEventListener('message',event=>{
       if(event.data?.type==='omra-official-open'){open();refresh();}
-      if(event.data?.type==='omra-official'){
+      if(event.data?.type==='omra-weather-open'){openBulletin();refreshBulletin();}
+      if(['omra-official','omra-weather'].includes(event.data?.type)){
         const {id,title,expires}=event.data;
         if(validId(id)&&typeof title==='string'&&title.length<=255&&Date.parse(expires)>Date.now()){
-          incoming={id,title,expires};renderBanner();
+          incoming={id,title,expires,category:event.data.type==='omra-weather'?'weather':'haramain'};renderBanner();
         }
-        refresh();
+        if(event.data.type==='omra-weather')refreshBulletin();else refresh();
       }
     });
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

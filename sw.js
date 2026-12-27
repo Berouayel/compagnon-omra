@@ -1,13 +1,13 @@
 const base = new URL('./', self.location.href);
 const prefix = 'compagnon-omra-' + base.pathname;
-const version = 'v60';
+const version = 'v61';
 const cacheName = prefix + version;
-const previousCache = prefix + 'v59';
+const previousCache = prefix + 'v60';
 const offlineFiles = [
   './', './nusuk-connect.js?v=2', './vendor/ocr/tesseract.min.js', './vendor/ocr/worker.min.js', './vendor/ocr/tesseract-core-lstm.wasm.js', './vendor/ocr/eng.traineddata.gz', './vendor/ocr/fra.traineddata.gz', './vendor/ocr/ara.traineddata.gz', './nusuk.js?v=2', './nusuk.css?v=2', './content.js?v=46', './rite-tracking.js?v=40', './travel.js?v=20', './visits-access.js?v=13', './visit-conditions.js?v=1',
   './bons-plans.js?v=15', './reviews.js?v=18', './circuit.js?v=25', './vendor/adhan.js?v=3.0.0', './prayer-guide.js?v=23', './salat.js?v=24', './road-traces.js?v=18',
-  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=60', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
-  './alarm.js?v=36', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=34', './haramain.js?v=45', './bulletin.json',
+  './trip.js?v=20', './trip-ui.js?v=17', './offline.js?v=61', './family-program.js?v=2', './place-duas.js?v=16', './weather.js?v=19', './story-routes.js?v=21', './sira-circuit.js?v=4', './sira-google-maps.kml',
+  './alarm.js?v=36', './family.js?v=28', './stay.js?v=37', './vendor/qrcode.js?v=27', './hotel-streets.js?v=28', './haram-map.js?v=40', './today-hub.js?v=34', './haramain.js?v=61', './bulletin.json',
   './vendor/leaflet.css', './vendor/leaflet.js', './vendor/fuse.basic.min.js?v=7.1.0',
   './qibla.js?v=35', './dua-audio.js?v=34', './audio/talbiya.mp3', './audio/mosquee.mp3', './audio/safa-approche.mp3', './audio/safa-qibla.mp3', './audio/safa-marwa.mp3',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
@@ -118,10 +118,11 @@ self.addEventListener('push',event=>{
       const {id,title,expires}=payload;
       if(typeof id!=='string'||!/^[a-f0-9]{32}$/.test(id)||typeof title!=='string'||title.length>255||
         !Number.isFinite(Date.parse(expires))||Date.parse(expires)<=Date.now())return;
-      await self.registration.showNotification('Avis officiel Alharamain · تنبيه الحرمين',{
-        body:title,icon,tag:'omra-official-'+id,data:{kind:'omra-official'}
+      const weather=payload.category==='weather';
+      await self.registration.showNotification(weather?'Alerte météo NCM · تنبيه الأرصاد':'Avis officiel Alharamain · تنبيه الحرمين',{
+        body:title,icon,tag:'omra-official-'+id,data:{kind:'omra-official',category:weather?'weather':'haramain'}
       });
-      message={type:'omra-official',id,title,expires};
+      message={type:weather?'omra-weather':'omra-official',id,title,expires};
     }else{
       await self.registration.showNotification('Alerte familiale · تنبيه عائلي',{
         body:'Un proche demande de l’aide. Ouvrez sa position. أحد أفراد عائلتك يطلب المساعدة.',
@@ -138,11 +139,12 @@ self.addEventListener('notificationclick',event=>{
   const kind=event.notification.data?.kind;
   if(!['omra-family-alarm','omra-official'].includes(kind))return;
   const official=kind==='omra-official';
+  const weather=official&&event.notification.data?.category==='weather';
   event.notification.close();
   event.waitUntil((async()=>{
     const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
     const tab=tabs.find(c=>c.url.startsWith(base.href));
-    if(tab){await tab.focus();tab.postMessage({type:official?'omra-official-open':'omra-alarm-open'});}
-    else await self.clients.openWindow(new URL(official?'#infos-haramain':'#alerte',base).href);
+    if(tab){await tab.focus();tab.postMessage({type:weather?'omra-weather-open':official?'omra-official-open':'omra-alarm-open'});}
+    else await self.clients.openWindow(new URL(weather?'#bulletin':official?'#infos-haramain':'#alerte',base).href);
   })());
 });

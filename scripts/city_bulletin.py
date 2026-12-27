@@ -263,7 +263,7 @@ def main():
             try:
                 rows=task.result()
                 if key=="cap":rows,cancel=rows
-                results.extend(dict(item,feed=key) for item in rows)
+                results.extend(dict(item,feed=key,observed=NOW.isoformat()) for item in rows)
                 print(key,len(rows),'entries',flush=True)
                 ok=True
             except Exception as exc:

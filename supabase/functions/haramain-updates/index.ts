@@ -1,5 +1,6 @@
 import webpush from "npm:web-push@3.6.7";
 import { collect } from "./collector.ts";
+import { collectBulletinNotices } from "./bulletin-alerts.mjs";
 
 const app="https://berouayel.github.io/compagnon-omra/";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS",
@@ -47,13 +48,13 @@ async function sendDeliveries(){
     const rows=await rpc("claim");
     if(!rows.length)break;
     jwk??=await getKey();
-    await Promise.all(rows.map(async ({id,endpoint,p256dh,auth,notice})=>{
+    await Promise.all(rows.map(async ({id,endpoint,p256dh,auth,notice,lang})=>{
       if(!validEndpoint(endpoint))return;
       attempted++;
       try{
         const details=webpush.generateRequestDetails({endpoint,keys:{p256dh,auth}},
-          JSON.stringify({kind:"omra-official",id,title:notice.title.slice(0,255),expires:notice.expires}),
-          {vapidDetails:{subject:app,publicKey:publicKey(jwk),privateKey:jwk.d},TTL:3600,urgency:"high",topic:id});
+          JSON.stringify({kind:"omra-official",id,title:(lang==="ar"&&notice.titleAr?notice.titleAr:notice.title).slice(0,255),expires:notice.expires,category:notice.category==="weather"?"weather":"haramain"}),
+          {vapidDetails:{subject:app,publicKey:publicKey(jwk),privateKey:jwk.d},TTL:Math.max(0,Math.min(3600,Math.floor((Date.parse(notice.expires)-Date.now())/1000))),urgency:"high",topic:id});
         const response=await fetch(details.endpoint,{method:"POST",headers:details.headers,body:details.body,redirect:"error",signal:AbortSignal.timeout(4800)});
         if(response.ok){await rpc("delivered",{id,endpoint});sent++;}
         else if(response.status===404||response.status===410)await rpc("gone",{endpoint});
@@ -81,11 +82,11 @@ Deno.serve(async(req)=>{
     if(data.op==="run"){
       const credential=req.headers.get("Authorization")?.replace(/^Bearer /,"")??"";
       if(!token.test(credential)||!await rpc("lease",{token:await digest(credential)}))return reply({},403);
-      const {data:feed,notices}=await collect(await rpc("read"));
-      await rpc("store",{data:feed,notices});
+      const [{data:feed,notices},weather]=await Promise.all([collect(await rpc("read")),collectBulletinNotices()]);
+      await rpc("store",{data:feed,notices:[...notices,...weather.notices]});
       const delivery=await sendDeliveries();
       return reply({checked:feed.checked,sources:Object.fromEntries(Object.entries(feed.sources).map(([k,v])=>[k,v.ok])),
-        news:feed.news.length,alerts:feed.alerts.length,...delivery});
+        news:feed.news.length,alerts:feed.alerts.length,weatherSource:weather.ok,weatherAlerts:weather.notices.length,...delivery});
     }
     if(data.op==="config")return reply({key:publicKey(await getKey())});
     if(!["subscribe","disable"].includes(data.op)||!validEndpoint(data.endpoint)||typeof data.owner!=="string"||!token.test(data.owner))return reply({},400);

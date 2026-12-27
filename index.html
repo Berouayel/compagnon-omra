@@ -499,7 +499,7 @@
         <button type="button" id="show-explore" aria-pressed="false">Recherche et favoris</button>
       </nav>
       <span id="offline-state" role="status"></span>
-      <div class="row" id="app-release"><span id="app-version" class="version-tag">V60</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
+      <div class="row" id="app-release"><span id="app-version" class="version-tag">V61</span><button type="button" class="btn" id="app-update">Actualiser l’application</button><span id="app-update-status" role="status"></span></div>
     </div>
     <p id="offline-network-warning" role="status" hidden></p>
     <section id="today-panel" class="card trip-dashboard" aria-labelledby="today-title">
@@ -602,8 +602,8 @@
     <details id="haramain-aide"><summary data-fr="Famille · bracelets, bureaux, garde d’enfants" data-ar="العائلة · الأساور والمكاتب وضيافة الأطفال">Famille · bracelets, bureaux, garde d’enfants</summary><ul id="haramain-aide-facts"></ul></details>
   </div>
   <p id="haramain-refresh" role="status"></p>
-  <div class="row"><button id="haramain-push" class="btn" type="button" aria-pressed="false">Recevoir les alertes officielles</button></div>
-  <p id="haramain-push-help">Les avis nouveaux s’affichent dans le guide. Autorisez les notifications pour les recevoir quand le guide est fermé.</p>
+  <div class="row"><button id="haramain-push" class="btn" type="button" aria-pressed="false">Recevoir les alertes importantes</button></div>
+  <p id="haramain-push-help">Alertes officielles Alharamain et météo NCM, surveillées sur le serveur même si le guide est fermé. Activez les notifications sur chaque téléphone.</p>
   <p id="haramain-push-status" role="status"></p>
   <div class="haramain-content">
     <details open><summary id="haramain-notice-title">Avis officiels</summary><p id="haramain-no-notices"></p><ul id="haramain-notice-list"></ul><a href="https://alharamain.gov.sa/public/?page=home_fr" target="_blank" rel="noopener noreferrer" id="haramain-portal">Consulter le portail officiel</a></details>
@@ -952,12 +952,12 @@
   <script src="./family.js?v=28"></script>
   <script src="./today-hub.js?v=34"></script>
   <script src="./family-program.js?v=2"></script>
-  <script src="./haramain.js?v=45"></script>
+  <script src="./haramain.js?v=61"></script>
   <script src="./story-routes.js?v=21"></script>
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=60"></script>
+  <script src="./offline.js?v=61"></script>
   <script src="./weather.js?v=19"></script>
   <script>
     const sources = {
@@ -1246,7 +1246,9 @@
       }else target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
     }
+    function openBulletin(){setPanel('today','#bulletin');todayHub.refresh(true);byId('bulletin-title').scrollIntoView({block:'start'});}
     function restoreLocation() {
+      if(location.hash==='#bulletin'){openBulletin();return;}
       const official=location.hash.match(/^#infos-haramain(?:\/(mecque|medine|aide|affluence))?$/);
       if(official){openHaramain(official[1]);return;}
       if(location.hash==='#alerte'){setPanel('today',null);const target=byId('alarm-inbox').hidden?byId('alarm-send'):byId('alarm-inbox');target.scrollIntoView({block:'start'});return;}
@@ -2253,7 +2255,7 @@
     const riteTrackingUI=initRiteTracking({
       el:byId,t:bilingual,geo:omraLocation,getCount:rite=>state[rite],onCount:rite=>setRiteCount(rite,state[rite]+1)
     });
-    const haramain=initHaramain({el:byId,t:(fr,ar)=>bilingual([fr,ar]),open:openHaramain});
+    const haramain=initHaramain({el:byId,t:(fr,ar)=>bilingual([fr,ar]),open:openHaramain,openBulletin,refreshBulletin:()=>todayHub.refresh(true)});
     applyLanguage();
     restoreLocation();
     haramain.start();
