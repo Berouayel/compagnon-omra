@@ -208,7 +208,7 @@ const independentRestaurants = [
     ],
     "source": "https://karakexpress.com/locations/madinah/badaah",
     "restaurant": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "meters": 339,
       "minutes": 4,
       "routeProvider": "Mapbox walking",
@@ -234,6 +234,31 @@ const independentRestaurants = [
           "Pizza fajita moyenne",
           "بيتزا فاهيتا وسط",
           "53"
+        ],
+        [
+          "Biryani poulet (petit)",
+          "برياني دجاج صغير",
+          "24"
+        ],
+        [
+          "Biryani poulet (grand)",
+          "برياني دجاج كبير",
+          "35"
+        ],
+        [
+          "8 pièces de poulet, frites, 4 pains et 4 boissons",
+          "٨ قطع دجاج وبطاطس و٤ خبز و٤ مشروبات",
+          "79"
+        ],
+        [
+          "Formule familiale poulet + pizza",
+          "وجبة عائلية دجاج وبيتزا",
+          "139"
+        ],
+        [
+          "2 grandes pizzas",
+          "٢ بيتزا كبيرة",
+          "119"
         ]
       ],
       "menuSource": "https://hungerstation.com/sa-en/restaurants/regions/al-madinah-al-munawwarah/badaah/karak-express-192490",
@@ -332,7 +357,7 @@ const independentRestaurants = [
     ],
     "source": "https://www.google.com/maps/search/?api=1&query=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA",
     "restaurant": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "meters": 1000,
       "minutes": 12,
       "routeProvider": "Mapbox walking",
@@ -353,12 +378,32 @@ const independentRestaurants = [
           "Curry et riz",
           "كاري وأرز",
           null
+        ],
+        [
+          "Poulet karahi",
+          "كراهي دجاج",
+          null
+        ],
+        [
+          "Biryani",
+          "برياني",
+          null
+        ],
+        [
+          "Brochettes",
+          "كباب",
+          null
         ]
       ],
       "menuSource": null,
       "priceKind": "unknown",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA",
-      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA"
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Matam%20Tabakh%20Tasty%20Islamabad%20Pakistani%20Restaurant%2C%20ODST%20Building%2C%20Bada'ah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJfSWVk3a_vRURerw4MEzmcjA",
+      "phone": "+966553130674",
+      "hours": [
+        "4 h 30–3 h (annuaire, à confirmer)",
+        "٤:٣٠–٣:٠٠ (دليل، يرجى التأكيد)"
+      ]
     }
   },
   {
@@ -387,7 +432,7 @@ const independentRestaurants = [
     ],
     "source": "https://madinahways.com/food-and-cafes/sea-spice-restaurant-kq1uv8",
     "restaurant": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "meters": 381,
       "minutes": 4,
       "routeProvider": "Mapbox walking",
@@ -408,12 +453,32 @@ const independentRestaurants = [
           "Riz sauté",
           "أرز مقلي",
           null
+        ],
+        [
+          "Soupe Tom Yum",
+          "شوربة توم يام",
+          null
+        ],
+        [
+          "Riz sauté fruits de mer",
+          "أرز مقلي بالمأكولات البحرية",
+          null
+        ],
+        [
+          "Saumon grillé",
+          "سلمون مشوي",
+          null
         ]
       ],
       "menuSource": "https://sea-spice-restaurant.res-discover.com/",
       "priceKind": "unknown",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sea%20Spice%20Restaurant%2C%20Taiba%20Shopping%20Center%2C%20King%20Fahd%20Road%2C%20Madinah%2C%20Saudi%20Arabia&query_place_id=ChIJNQqGq3O_vRURWEaSGKQ1Uv8",
-      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Sea%20Spice%20Restaurant%2C%20Taiba%20Shopping%20Center%2C%20King%20Fahd%20Road%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJNQqGq3O_vRURWEaSGKQ1Uv8"
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=Sea%20Spice%20Restaurant%2C%20Taiba%20Shopping%20Center%2C%20King%20Fahd%20Road%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJNQqGq3O_vRURWEaSGKQ1Uv8",
+      "phone": "+966560484888",
+      "hours": [
+        "11 h 30–23 h 30 (annuaire, à confirmer)",
+        "١١:٣٠–٢٣:٣٠ (دليل، يرجى التأكيد)"
+      ]
     }
   },
   {
@@ -441,7 +506,7 @@ const independentRestaurants = [
     ],
     "source": "https://www.albaik.com/branches",
     "restaurant": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "meters": 1311,
       "minutes": 16,
       "routeProvider": "Mapbox walking",
@@ -454,18 +519,33 @@ const independentRestaurants = [
           "22"
         ],
         [
+          "7 nuggets",
+          "٧ قطع ناجتس",
+          "20"
+        ],
+        [
           "10 nuggets",
           "١٠ قطع ناجتس",
           "22"
         ],
         [
-          "8 pièces de poulet",
-          "٨ قطع دجاج",
-          "42"
+          "5 morceaux de blanc de poulet",
+          "٥ قطع صدر دجاج",
+          "16.5"
+        ],
+        [
+          "Menu poisson",
+          "وجبة سمك",
+          "30.5"
+        ],
+        [
+          "10 grosses crevettes",
+          "١٠ قطع روبيان جامبو",
+          "38.5"
         ]
       ],
-      "menuSource": "https://ananinja.com/sa/en/restaurants/albaik-7173",
-      "priceKind": "otherBranch",
+      "menuSource": "https://hungerstation.com/sa-en/restaurants/regions/al-madinah-al-munawwarah/bani-khidrah/al-baik-6782",
+      "priceKind": "delivery",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ALBAIK%2C%20King%20Faisal%20Road%2C%20Bani%20Khidrah%2C%20Madinah%2C%20Saudi%20Arabia",
       "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Grand%20Millennium%20Al%20Haram%20Hotel%2C%20Abi%20Ubaidah%20Bin%20Al%20Jarrah%2C%20Madinah%2C%20Saudi%20Arabia&destination=ALBAIK%2C%20King%20Faisal%20Road%2C%20Bani%20Khidrah%2C%20Madinah%2C%20Saudi%20Arabia&travelmode=walking"
     }
@@ -725,8 +805,8 @@ const independentRestaurants = [
     ],
     "map": "Shawarma Vaps, Ajyad, Makkah, Saudi Arabia",
     "position": [
-      21.41768903,
-      39.85400242
+      21.4207849,
+      39.8321493
     ],
     "placeId": "ChIJL5YuWiwFwhURZlp9SluXL5s",
     "find": [
@@ -734,16 +814,16 @@ const independentRestaurants = [
       "شاورما وبرغر ودجاج مقلي ولفائف."
     ],
     "tip": [
-      "Adresse géocodée éloignée : confirmer le point de vente dans Google Maps avant le départ.",
-      "الموقع الناتج بعيد: تحقّقوا من الفرع في خرائط Google قبل الانطلاق."
+      "Succursale Haram confirmée par le site officiel. Snack surtout à emporter ; tarifs à confirmer sur place.",
+      "فرع الحرم مؤكد عبر الموقع الرسمي. غالبًا وجبات سفري؛ تحقّقوا من الأسعار في الموقع."
     ],
-    "source": "https://www.shawarmavaps.com/menu.html",
+    "source": "https://www.shawarmavaps.com/",
     "restaurant": {
-      "checked": "2026-12-25",
-      "meters": 4715,
-      "minutes": 58,
+      "checked": "2026-12-27",
+      "meters": 1340,
+      "minutes": 17,
       "routeProvider": "Mapbox walking",
-      "routeStatus": "branch-unconfirmed",
+      "routeStatus": "calculated",
       "hotel": "Makkah Clock Royal Tower, A Fairmont Hotel, Makkah, Saudi Arabia",
       "menu": [
         [
@@ -779,8 +859,10 @@ const independentRestaurants = [
       ],
       "menuSource": "https://www.shawarmavaps.com/menu.html",
       "priceKind": "official",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Vaps%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia&query_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s",
-      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=Shawarma%20Vaps%2C%20Ajyad%2C%20Makkah%2C%20Saudi%20Arabia&travelmode=walking&destination_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s"
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma+Vaps+Haram+Makkah&query_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s",
+      "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Makkah%20Clock%20Royal%20Tower%2C%20A%20Fairmont%20Hotel%2C%20Makkah%2C%20Saudi%20Arabia&destination=21.4207849%2C39.8321493&travelmode=walking&destination_place_id=ChIJL5YuWiwFwhURZlp9SluXL5s",
+      "routeChecked": "2026-12-27",
+      "branchUrl": "https://maps.app.goo.gl/da7fiK7XwM2SUPi28"
     }
   }
 ];
@@ -816,3 +898,41 @@ const addressesNearPlace = {
 // Présents aussi dans les adresses à proximité des lieux principaux.
 addressesNearPlace.nabawi.push(...independentRestaurants.filter(x=>x.city==='medina').map(x=>x.id));
 for (const place of ['fairmont','haram','kingGate']) addressesNearPlace[place].push(...independentRestaurants.filter(x=>x.city==='makkah').map(x=>x.id));
+
+// Repères commerciaux : liens de recherche, pas des points GPS exacts.
+const restaurantStreetLinks = {
+  "medina": [
+    [
+      "Rue Abu Ubaidah Ibn Al Jarrah",
+      "شارع أبي عبيدة بن الجراح",
+      "Abu Ubaidah Ibn Al Jarrah Madinah"
+    ],
+    [
+      "Quartier Bada’ah",
+      "حي بضاعة",
+      "Badaah Madinah"
+    ],
+    [
+      "Taiba Commercial Center",
+      "مركز طيبة التجاري",
+      "Taiba Commercial Center Madinah"
+    ]
+  ],
+  "makkah": [
+    [
+      "Rue Ibrahim Al Khalil",
+      "شارع إبراهيم الخليل",
+      "Ibrahim Al Khalil Street Makkah"
+    ],
+    [
+      "Rue Ajyad",
+      "شارع أجياد",
+      "Ajyad Street Makkah"
+    ],
+    [
+      "Souk Al Khalil – Jabal Omar",
+      "سوق الخليل – جبل عمر",
+      "Souk Al Khalil Jabal Omar Makkah"
+    ]
+  ]
+};

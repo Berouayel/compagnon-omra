@@ -506,6 +506,22 @@ test('restaurants indépendants : données bilingues, prix sourcés, liens et it
   assert.equal(run('independentRestaurants.filter(r=>r.city==="medina").length'),6);
   assert.ok(run('independentRestaurants.every(r=>tripDirectoryById.has(r.id)&&r.restaurant.menu.length>0&&r.restaurant.walkUrl.includes("travelmode=walking")&&r.restaurant.mapsUrl.startsWith("https://www.google.com/maps/search/")&&r.name.length===2)'));
   assert.ok(run('independentRestaurants.every(r=>r.restaurant.menu.every(m=>m.length===3)&&(r.restaurant.priceKind==="unknown" || !!r.restaurant.menuSource))'));
-  assert.equal(run('independentRestaurants.find(r=>r.id==="mak-vaps-ajyad").restaurant.routeStatus'),'branch-unconfirmed');
+  assert.equal(run('independentRestaurants.find(r=>r.id==="mak-vaps-ajyad").restaurant.routeStatus'),'calculated');
+  assert.equal(run('independentRestaurants.find(r=>r.id==="mak-vaps-ajyad").restaurant.meters'),1340);
+  assert.ok(run('independentRestaurants.find(r=>r.id==="mak-vaps-ajyad").restaurant.branchUrl.includes("da7fiK7XwM2SUPi28")'));
+  assert.equal(run('restaurantStreetLinks.medina.length+restaurantStreetLinks.makkah.length'),6);
+  assert.ok(run('independentRestaurants.find(r=>r.id==="med-albaik-faisal").restaurant.menuSource.includes("bani-khidrah" )'));
   assert.ok(run('addressCard(independentRestaurants[0]).children.some(x=>x.className==="address-tip"&&x.children.length>=4)'));
+});
+
+
+test('filtre restaurants indépendants, rues et partage groupé',()=>{
+ const {run,ids}=guide('#bons-plans');
+ run('addressCity="medina";addressFilter="independent";addressNear=null;renderAddresses()');
+ assert.equal(ids['address-grid'].children.length,6);
+ assert.equal(ids['restaurant-street-links'].children.length,3);
+ assert.equal(ids['restaurant-quick-actions'].children.length,1);
+ run('addressCity="makkah";renderAddresses()');
+ assert.equal(ids['address-grid'].children.length,5);
+ assert.equal(ids['restaurant-street-links'].children.length,3);
 });
