@@ -2,7 +2,7 @@
   "name": "rafik-el-omra",
   "private": true,
   "scripts": {
-    "test": "node --test tests/guide.test.cjs",
+    "test": "node --test tests/*.test.cjs",
     "test:browser": "playwright test"
   },
   "devDependencies": {

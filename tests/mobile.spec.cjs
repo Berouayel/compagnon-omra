@@ -190,6 +190,7 @@ test('le comptage GPS détecte les deux rites sans appui entre les deux',async({
     window.riteGPS={
       emit(latitude,longitude,seconds=5,accuracy=5){clock+=seconds*1000;update({coords:{latitude,longitude,accuracy},timestamp:clock});},
       deny(){failed({code:1});},
+      ready:()=>typeof update==='function'&&typeof failed==='function',
       hide(value){hidden=value;document.dispatchEvent(new Event('visibilitychange'));},
       clearCount:()=>cleared
     };
@@ -197,12 +198,18 @@ test('le comptage GPS détecte les deux rites sans appui entre les deux',async({
   await page.goto('/compagnon-omra/#omra');
   const toggle=page.locator('#rite-auto-toggle');
   const status=page.locator('#rite-auto-status');
+  // Wait for the installed shell to finish rendering before invoking the native GPS mock.
+  await expect(page.locator('#offline-state')).toHaveText('Guide prêt hors connexion',{timeout:20000});
   await toggle.click();
+  await expect(status).toContainText('Recherche');
+  await page.waitForFunction(()=>window.riteGPS.ready());
   await page.evaluate(()=>window.riteGPS.deny());
   await expect(status).toContainText('Autorisez la localisation');
   await expect(toggle).toHaveAttribute('aria-pressed','false');
 
   await toggle.click();
+  await expect(status).toContainText('Recherche');
+  await page.waitForFunction(()=>window.riteGPS.ready());
   await page.evaluate(()=>window.riteGPS.hide(true));
   await expect(status).toContainText('en pause');
   await page.evaluate(()=>window.riteGPS.hide(false));
