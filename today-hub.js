@@ -243,7 +243,7 @@ function initBulletin({el,t,node,link,stamp}){
     try{
       let candidate;
       for(const url of ['https://raw.githubusercontent.com/Berouayel/compagnon-omra/rafik-bulletin/bulletin.json?slot='+Math.floor(Date.now()/1800000),'./bulletin.json']){
-        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){if(!candidate||Date.parse(value.checked)>Date.parse(candidate.checked))candidate=value;if(Date.now()-Date.parse(value.checked)<3*3600000)break;}}catch{}
+        try {const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checked))){if(!candidate||Date.parse(value.checked)>Date.parse(candidate.checked))candidate=value;else if(Date.parse(value.checked)===Date.parse(candidate.checked)&&value.manualReview){candidate={...candidate,items:[...candidate.items,...value.items.filter(x=>x.feed==='manual-ncm'&&!candidate.items.some(y=>y.url===x.url&&y.city===x.city))]};}if(Date.now()-Date.parse(value.checked)<3*3600000)break;}}catch{}
       }
       if(!candidate)throw Error();
       if(!data||Date.parse(candidate.checked)>=Date.parse(data.checked)){data=candidate;try{localStorage.setItem(cache,JSON.stringify(data));}catch{}}

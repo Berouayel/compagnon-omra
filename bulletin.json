@@ -1,82 +1,161 @@
 {
-  "checked": "2026-12-03T22:55:00Z",
+  "routeCoverage": "cap-v1",
+  "checked": "2026-12-27T10:14:40.689802+00:00",
   "sources": [
     {
-      "name": "NCM · مكة",
-      "url": "https://www.ncm.gov.sa/ar/region/makkah",
-      "ok": true
+      "name": "Jeddah · Open-Meteo",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=21.4858&longitude=39.1925&hourly=temperature_2m%2Cprecipitation_probability%2Cwind_gusts_10m&forecast_days=4&timeformat=unixtime",
+      "ok": true,
+      "id": "jeddah-weather"
     },
     {
-      "name": "Al Weeam",
-      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
-      "ok": true
+      "name": "Madinah · Open-Meteo",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=24.4686&longitude=39.6112&hourly=temperature_2m%2Cprecipitation_probability%2Cwind_gusts_10m&forecast_days=4&timeformat=unixtime",
+      "ok": true,
+      "id": "medina-weather"
     },
     {
-      "name": "Platinumlist",
-      "url": "https://jeddah.platinumlist.net/ar/calendar",
-      "ok": true
+      "name": "Makkah · Open-Meteo",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=21.4225&longitude=39.8262&hourly=temperature_2m%2Cprecipitation_probability%2Cwind_gusts_10m&forecast_days=4&timeformat=unixtime",
+      "ok": true,
+      "id": "makkah-weather"
+    },
+    {
+      "name": "NCM · Avis par ville",
+      "url": "https://www.ncm.gov.sa/ar/early-warning",
+      "ok": true,
+      "id": "warnings-web"
+    },
+    {
+      "name": "NCM · CAP",
+      "url": "https://ncm.gov.sa/en/cap-alerts",
+      "ok": false,
+      "id": "cap"
     }
   ],
   "items": [
     {
-      "city": "medina",
-      "title": [
-        "Prévision du 4 décembre pour la région de Médine : précipitations modérées à fortes par endroits.",
-        "توقعات 4 ديسمبر لمنطقة المدينة المنورة: أمطار متوسطة إلى غزيرة في أجزاء من المنطقة."
-      ],
+      "city": "makkah",
       "kind": "weather",
-      "start": "2026-12-04T00:00:00+03:00",
-      "end": "2026-12-05T00:00:00+03:00",
-      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
-      "source": "Al Weeam"
+      "title": [
+        "22–31 °C. Probabilité maximale de pluie 1 %. Rafales prévues jusqu’à 47 km/h.",
+        "22–31 °C. أعلى احتمال للمطر 1 %. هبّات متوقعة تصل إلى 47 كم/س."
+      ],
+      "start": "2026-12-27T10:14:40.689802+00:00",
+      "end": "2026-12-28T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "makkah-weather"
     },
     {
       "city": "makkah",
-      "title": [
-        "Pluies modérées à fortes prévues le 4 décembre, y compris à La Mecque. Risque de ruissellement.",
-        "أمطار متوسطة إلى غزيرة متوقعة في 4 ديسمبر تشمل العاصمة المقدسة مع احتمال جريان السيول."
-      ],
       "kind": "weather",
-      "start": "2026-12-04T00:00:00+03:00",
-      "end": "2026-12-05T00:00:00+03:00",
-      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
-      "source": "Al Weeam"
+      "title": [
+        "21–30 °C. Probabilité maximale de pluie 18 %. Rafales prévues jusqu’à 43 km/h.",
+        "21–30 °C. أعلى احتمال للمطر 18 %. هبّات متوقعة تصل إلى 43 كم/س."
+      ],
+      "start": "2026-12-28T10:14:40.689802+00:00",
+      "end": "2026-12-29T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "makkah-weather"
+    },
+    {
+      "city": "medina",
+      "kind": "weather",
+      "title": [
+        "17–28 °C. Probabilité maximale de pluie 9 %. Rafales prévues jusqu’à 50 km/h.",
+        "17–28 °C. أعلى احتمال للمطر 9 %. هبّات متوقعة تصل إلى 50 كم/س."
+      ],
+      "start": "2026-12-27T10:14:40.689802+00:00",
+      "end": "2026-12-28T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "medina-weather"
+    },
+    {
+      "city": "medina",
+      "kind": "weather",
+      "title": [
+        "13–26 °C. Probabilité maximale de pluie 61 %. Rafales prévues jusqu’à 55 km/h.",
+        "13–26 °C. أعلى احتمال للمطر 61 %. هبّات متوقعة تصل إلى 55 كم/س."
+      ],
+      "start": "2026-12-28T10:14:40.689802+00:00",
+      "end": "2026-12-29T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "medina-weather"
     },
     {
       "city": "jeddah",
-      "title": [
-        "Faibles pluies prévues à Djeddah le 4 décembre.",
-        "يتوقع هطول أمطار خفيفة في جدة يوم 4 ديسمبر."
-      ],
       "kind": "weather",
-      "start": "2026-12-04T00:00:00+03:00",
-      "end": "2026-12-05T00:00:00+03:00",
-      "url": "https://www.alweeam.com.sa/1303327/2026/saudi-weather-tomorrow-friday-december-4-2026-rain-makkah-south/",
-      "source": "Al Weeam"
+      "title": [
+        "23–31 °C. Probabilité maximale de pluie 15 %. Rafales prévues jusqu’à 44 km/h.",
+        "23–31 °C. أعلى احتمال للمطر 15 %. هبّات متوقعة تصل إلى 44 كم/س."
+      ],
+      "start": "2026-12-27T10:14:40.689802+00:00",
+      "end": "2026-12-28T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "jeddah-weather"
     },
     {
       "city": "jeddah",
+      "kind": "weather",
       "title": [
-        "Vigilance jaune pour vent fort à Djeddah et Rabigh. L’avis indiquait des vents de 40 à 49 km/h et une mer agitée.",
-        "تنبيه أصفر لرياح نشطة في جدة ورابغ. ذكر التنبيه رياحًا من 40 إلى 49 كم/س وارتفاع الأمواج."
+        "23–29 °C. Probabilité maximale de pluie 43 %. Rafales prévues jusqu’à 38 km/h.",
+        "23–29 °C. أعلى احتمال للمطر 43 %. هبّات متوقعة تصل إلى 38 كم/س."
       ],
+      "start": "2026-12-28T10:14:40.689802+00:00",
+      "end": "2026-12-29T10:14:40.689802+00:00",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "feed": "jeddah-weather"
+    },
+    {
+      "city": "medina",
+      "kind": "weather",
+      "title": "«الأرصاد»: أمطار رعدية على أجزاء من تبوك وشمال المدينة المنورة ورياح مثيرة للأتربة على معظم المناطق اليوم الأحد",
+      "source": "صحيفة أحوال الإلكترونية",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5DaE1ubzdPb3V5Q0VXYW1RNjZCRG9kRFFLOS1LOW1Ic2RocUd3OXZUSTd6ekhkb3ZXdU1lMkV2X0xmcXpTc3Mw?oc=5",
+      "published": "2026-12-27T03:11:02+00:00",
+      "feed": "medina-ar"
+    },
+    {
+      "city": "makkah",
+      "kind": "weather",
+      "title": "الأرصاد السعودية: خمسة تنبيهات من أمطار مكة المكرمة الأحد",
+      "source": "وكالة Mea News",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdktIU05EQmZNV2pxQlgtZEh6NDNYU1lTM3l2YUJhYy1xMGIwcEczb2FZZFN6X19XTVZ3TldLejBMR0xsbjVUNXJ5Y0VIUVBlN2ZnQ2RnMW9ON05sVWFLM0ZlTkJFSk9DTFIxelNDM2xrZ3pMazhzT3FxR2RjNjFpWlJYcw?oc=5",
+      "published": "2026-12-27T09:07:21+00:00",
+      "feed": "makkah-ar"
+    },
+    {
+      "city": "makkah",
       "kind": "warning",
-      "url": "https://www.ncm.gov.sa/ar/early-warning/87606",
-      "source": "NCM",
-      "start": "2026-12-03T09:00:00+03:00",
-      "end": "2026-12-03T18:00:00+03:00"
+      "title": [
+        "Avis NCM : pluies faibles, risque de visibilité réduite, vents actifs et foudre dans le gouvernorat de La Mecque. Vérifier l’état actuel auprès du NCM.",
+        "تنبيه الأرصاد: أمطار خفيفة ورياح نشطة وتدنٍ في الرؤية وصواعق رعدية بمحافظة العاصمة المقدسة. تحقق من الحالة الحالية لدى الأرصاد."
+      ],
+      "start": "2026-12-27T12:00:00+03:00",
+      "end": "2026-12-27T20:00:00+03:00",
+      "source": "NCM · 89231",
+      "url": "https://www.ncm.gov.sa/en/early-warning/86387",
+      "feed": "manual-ncm"
     },
     {
       "city": "jeddah",
-      "kind": "event",
+      "kind": "warning",
       "title": [
-        "La pièce « The Red Hotel » est programmée du 3 au 5 décembre. Horaires des séances sur la billetterie.",
-        "تُعرض مسرحية الفندق الأحمر من 3 إلى 5 ديسمبر. راجع التذاكر لتوقيت العرض."
+        "Avis NCM : poussière, vent et visibilité réduite à Djeddah. Période annoncée le 27 décembre.",
+        "تنبيه الأرصاد: أتربة مثارة ورياح نشطة وتدنٍ في الرؤية بجدة. فترة التنبيه المعلنة 27 ديسمبر."
       ],
-      "start": "2026-12-03T00:00:00+03:00",
-      "end": "2026-12-06T00:00:00+03:00",
-      "url": "https://jeddah.platinumlist.net/ar/calendar",
-      "source": "Platinumlist"
+      "start": "2026-12-27T09:00:00+03:00",
+      "end": "2026-12-27T18:00:00+03:00",
+      "source": "NCM",
+      "url": "https://www.ncm.gov.sa/ar/early-warning/89174",
+      "feed": "manual-ncm"
     }
-  ]
+  ],
+  "manualReview": true
 }

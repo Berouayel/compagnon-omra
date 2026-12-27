@@ -1,6 +1,7 @@
 const forecastCities = [
   {name:['Médine','المدينة المنورة'],cardName:['Médine','المدينة'],card:'weather-medina-now',position:circuitPositions.millenniumTaiba},
-  {name:['La Mecque','مكة المكرمة'],cardName:['La Mecque','مكة'],card:'weather-makkah-now',position:circuitPositions.haram}
+  {name:['La Mecque','مكة المكرمة'],cardName:['La Mecque','مكة'],card:'weather-makkah-now',position:circuitPositions.haram},
+  {name:['Djeddah','جدة'],cardName:['Djeddah','جدة'],card:'weather-jeddah-now',position:[21.4858,39.1925]}
 ];
 const forecastZone='Asia/Riyadh';
 const forecastMetrics=['temperature_2m_min','temperature_2m_max','precipitation_probability_max','wind_speed_10m_max','weather_code'];
@@ -68,7 +69,7 @@ function createWeatherPanel({byId,bilingual,numeral}) {
   let saved;
   let loading=false;
   let networkError=false;
-  const expanded=[false,false];
+  const expanded=forecastCities.map(()=>false);
   try {
     const cache=JSON.parse(localStorage.getItem(storageKey));
     if (Number.isFinite(cache?.time)) saved=weatherSnapshot(cache.payload,cache.time);
@@ -113,7 +114,7 @@ function createWeatherPanel({byId,bilingual,numeral}) {
     forecastCities.forEach(({card,cardName},index)=>{
       const label=bilingual(cardName);
       const sample=saved?.current[index];
-      const valid=sample&&now.getTime()-sample.at<=6*60*60*1000;
+      const valid=sample&&now.getTime()-sample.at>=-15*60*1000&&now.getTime()-sample.at<=6*60*60*1000;
       const age=valid?now.getTime()-sample.at:0;
       const stored=valid&&(networkError||navigator.onLine===false||age>3*weatherRefreshInterval);
       const degree=valid?numeral(Math.round(sample.temperature))+'°':'—';
@@ -156,7 +157,7 @@ function createWeatherPanel({byId,bilingual,numeral}) {
         bilingual([', est dans la période couverte.', '، ضمن فترة التوقعات المتاحة.']);
     }
     const label=loading?['Actualisation en cours · ','جارٍ التحديث · ']:
-      networkError?['Dernières prévisions enregistrées · ','آخر توقعات محفوظة · ']:['Dernier chargement · ','آخر تحديث · '];
+      (networkError||navigator.onLine===false||Date.now()-saved.time>3*weatherRefreshInterval)?['Dernières prévisions enregistrées · ','آخر توقعات محفوظة · ']:['Dernier chargement · ','آخر تحديث · '];
     status.textContent=bilingual(label)+localizedTime(new Date(saved.time),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     grid.replaceChildren(...forecastCities.map((city,index)=>{
       const card=document.createElement('article');

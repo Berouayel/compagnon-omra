@@ -271,6 +271,7 @@
       #app-name{font-size:clamp(1.9rem,7.6vw,3rem)}
       header p{font-size:.9rem}
       .header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      #weather-jeddah-now{grid-column:1 / -1}
       .header-weather{width:100%;aspect-ratio:auto;min-height:52px;padding:6px 8px;grid-template-columns:minmax(0,1fr) auto;text-align:start;justify-items:start;column-gap:6px}
       .header-weather bdi{grid-column:2;grid-row:1 / span 3;font-size:1.3rem}
       .header-weather small:empty{display:none}
@@ -467,6 +468,7 @@
       <div class="header-actions">
         <a class="header-weather" id="weather-makkah-now" href="#meteo"><span id="weather-makkah-now-city">La Mecque</span><bdi id="weather-makkah-now-temp" dir="ltr">—</bdi><span id="weather-makkah-now-description"></span><small id="weather-makkah-now-time"></small></a>
         <a class="header-weather" id="weather-medina-now" href="#meteo"><span id="weather-medina-now-city">Médine</span><bdi id="weather-medina-now-temp" dir="ltr">—</bdi><span id="weather-medina-now-description"></span><small id="weather-medina-now-time"></small></a>
+        <a class="header-weather" id="weather-jeddah-now" href="#meteo"><span id="weather-jeddah-now-city">Djeddah</span><bdi id="weather-jeddah-now-temp" dir="ltr">—</bdi><span id="weather-jeddah-now-description"></span><small id="weather-jeddah-now-time"></small></a>
       </div>
   </div></header>
   <dialog id="install-dialog" aria-labelledby="install-title">
@@ -692,7 +694,7 @@
           <p id="bulletin-info" role="status"></p><label class="trip-field"><span data-fr="Alertes sur mon trajet" data-ar="تنبيهات على مساري">Alertes sur mon trajet</span><select id="brief-route"><option value="">—</option><option value="medinaMakkah">Médine → La Mecque · المدينة ← مكة</option><option value="medinaBadrMakkah">Médine → Badr → La Mecque · عبر بدر</option><option value="makkahJeddah">La Mecque → Djeddah · مكة ← جدة</option></select></label><div id="brief-route-info"></div><div id="bulletin-cities"></div>
           <details><summary><span data-fr="Sources et couverture" data-ar="المصادر ونطاق التغطية">Sources et couverture</span></summary>
           <p data-fr="Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur." data-ar="تُميَّز التوقعات والتنبيهات الرسمية والأخبار الصحفية. قد لا تظهر بعض الإشعارات المحلية. قبل التنقل أو الزيارة، راجع الجهة المسؤولة.">Les prévisions, alertes officielles et actualités de presse sont identifiées séparément. Certains avis locaux peuvent manquer. Pour un trajet ou une visite imminente, consultez l’opérateur.</p>
-          <div class="row"><a href="https://www.ncm.gov.sa/ar" target="_blank" rel="noreferrer">NCM</a><a href="https://www.nusuk.sa/" target="_blank" rel="noreferrer">Nusuk</a><a href="https://sar.hhr.sa/" target="_blank" rel="noreferrer">Haramain</a><a href="https://www.jeddahairports.sa/" target="_blank" rel="noreferrer">JED</a><a href="https://www.tibahairports.com/" target="_blank" rel="noreferrer">MED</a></div>
+          <div class="row"><a href="https://www.ncm.gov.sa/ar/early-warning" target="_blank" rel="noreferrer">NCM · alertes / التنبيهات</a><a href="https://www.nusuk.sa/" target="_blank" rel="noreferrer">Nusuk</a><a href="https://sar.hhr.sa/" target="_blank" rel="noreferrer">Haramain</a><a href="https://www.jeddahairports.sa/" target="_blank" rel="noreferrer">JED</a><a href="https://www.tibahairports.com/" target="_blank" rel="noreferrer">MED</a></div>
           <ul id="bulletin-sources"></ul></details><button class="btn" type="button" id="bulletin-refresh" data-fr="Actualiser le bulletin" data-ar="تحديث النشرة">Actualiser le bulletin</button>
         </section>
       </div>
@@ -721,7 +723,7 @@
       <ul id="trip-results" class="trip-directory-list"></ul>
     </section>
     <section id="weather-panel" class="card trip-dashboard" aria-labelledby="weather-title" hidden>
-      <h2 id="weather-title">Météo à Médine et à La Mecque</h2>
+      <h2 id="weather-title">Météo à Médine, La Mecque et Djeddah</h2>
       <p id="weather-intro">Prévisions sur 16 jours maximum, en heure saoudienne. Pour préparer une sortie, revérifiez la météo la veille.</p>
       <div class="row">
         <button type="button" id="weather-refresh" class="btn">Actualiser les prévisions</button>
@@ -919,7 +921,7 @@
     </footer>
     <noscript>Activez JavaScript dans votre navigateur pour utiliser le guide et les compteurs.</noscript>
   </main>
-  <script src="./content.js?v=45"></script>
+  <script src="./content.js?v=46"></script>
   <script src="./rite-tracking.js?v=40"></script>
   <script src="./travel.js?v=20"></script>
   <script src="./visits-access.js?v=13"></script>
@@ -944,15 +946,15 @@
   <script src="./alarm.js?v=36"></script>
   <script src="./qibla.js?v=35"></script>
   <script src="./family.js?v=28"></script>
-  <script src="./today-hub.js?v=32"></script>
+  <script src="./today-hub.js?v=33"></script>
   <script src="./family-program.js?v=2"></script>
   <script src="./haramain.js?v=45"></script>
   <script src="./story-routes.js?v=21"></script>
   <script src="./sira-circuit.js?v=4"></script>
   <script src="./nusuk-connect.js?v=2"></script>
   <script src="./nusuk.js?v=2"></script>
-  <script src="./offline.js?v=58"></script>
-  <script src="./weather.js?v=18"></script>
+  <script src="./offline.js?v=59"></script>
+  <script src="./weather.js?v=19"></script>
   <script>
     const sources = {
       ihram:['Guide saoudien de l’ihram','https://haj.gov.sa/-/media/Project/HAJJ/Awareness-Guides/Ihram-Guide/French/fr-ihram-guide.pdf'],

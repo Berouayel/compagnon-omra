@@ -134,8 +134,8 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   const dateAt=offset=>new Date(Date.parse(today+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
   const dateList=Array.from({length:16},(_,index)=>dateAt(index));
-  const forecast=[18,22].map((low,index)=>({utc_offset_seconds:10800,
-    current:{time:today+'T'+clock,temperature_2m:[21,27][index],weather_code:[3,0][index]},daily:{
+  const forecast=[18,22,23].map((low,index)=>({utc_offset_seconds:10800,
+    current:{time:today+'T'+clock,temperature_2m:[21,27,29][index],weather_code:[3,0,1][index]},daily:{
     time:dateList,temperature_2m_min:dateList.map(()=>low),temperature_2m_max:dateList.map(()=>low+8),
     precipitation_probability_max:dateList.map(()=>10),wind_speed_10m_max:dateList.map(()=>15),weather_code:dateList.map(()=>2)
   }}));
@@ -152,6 +152,7 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   const medina=page.locator('#weather-medina-now');
   await expect(makkah).toContainText('27°');
   await expect(medina).toContainText('21°');
+  await expect(page.locator('#weather-jeddah-now')).toContainText('29°');
   await expect(makkah).toContainText('Dégagé');
   await expect(medina).toContainText('Couvert');
   const first=await makkah.boundingBox();
@@ -163,7 +164,7 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   await page.locator('#trip-start').fill(dateAt(21));
   await makkah.click();
   await expect(page).toHaveURL(/#meteo$/);
-  await expect(page.locator('#weather-grid h3')).toHaveText(['Médine','La Mecque']);
+  await expect(page.locator('#weather-grid h3')).toHaveText(['Médine','La Mecque','Djeddah']);
   await expect(page.locator('#weather-grid').locator('bdi').first()).toHaveText('18° / 26°');
   await expect(page.locator('#weather-trip-date')).toContainText('au-delà');
   await page.evaluate(()=>sessionStorage.setItem('weather-fixture-unavailable','1'));
@@ -171,7 +172,7 @@ test('la météo affiche les deux villes, la fenêtre de prévision et le relev�
   await expect(page.locator('#weather-status')).toContainText('Dernières prévisions enregistrées');
   await expect(medina).toContainText('Enregistré');
   await page.locator('#language-toggle').click();
-  await expect(page.locator('#weather-grid h3')).toHaveText(['المدينة المنورة','مكة المكرمة']);
+  await expect(page.locator('#weather-grid h3')).toHaveText(['المدينة المنورة','مكة المكرمة','جدة']);
   await expect(page.locator('#weather-grid bdi').first()).toHaveText('18° / 26°');
   await expect(makkah).toContainText('مكة');
   await expect(makkah).toContainText('27°');

@@ -208,16 +208,18 @@ test('les récitations des lieux pointent vers des sources et distinguent les mo
   assert.ok(run('!placeDuaCard("thawrCave").children.find(el=>el.className==="dua").children.some(el=>el.className==="pronunciation")'));
 });
 
-test('la météo utilise la date saoudienne et valide les données des deux villes',()=>{
+test('la météo utilise la date saoudienne et valide les données des trois villes',()=>{
   const {run}=guide();
   assert.equal(run('forecastDay(new Date("2026-12-03T22:15:00Z"))'),'2026-12-04');
   assert.equal(run('new URL(forecastUrl()).searchParams.get("latitude").split(",")[0]'),'24.4721169');
+  assert.equal(run('new URL(forecastUrl()).searchParams.get("latitude").split(",").length'),3);
+  assert.equal(run('forecastCities[2].name[0]'),'Djeddah');
   assert.equal(run('new URL(forecastUrl()).searchParams.get("forecast_days")'),'16');
   assert.equal(run('new URL(forecastUrl()).searchParams.get("current")'),'temperature_2m,weather_code');
   assert.equal(run(`(() => {
     const daily=Object.fromEntries([['time',['2026-12-04']],...forecastMetrics.map(metric=>[metric,[1]])]);
     const report={daily,utc_offset_seconds:10800,current:{time:'2026-12-04T01:30',temperature_2m:20.9,weather_code:0}};
-    return new Date(weatherSnapshot([report,report],0).current[1].at).toISOString();
+    return new Date(weatherSnapshot([report,report,report],0).current[2].at).toISOString();
   })()`),'2026-12-03T22:30:00.000Z');
   assert.throws(()=>run('normalizeForecast([{daily:{}}])'),/Weather response is incomplete/);
   assert.equal(run('describeWeather(95)[0]'),'Orages');

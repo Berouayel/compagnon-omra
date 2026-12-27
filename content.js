@@ -44,7 +44,7 @@ const arabicContent = {
     '#show-addresses':'عناوين ونصائح',
     '#show-today':'اليوم',
     '#show-weather':'الطقس',
-    '#weather-title':'الطقس في المدينة ومكة',
+    '#weather-title':'الطقس في المدينة ومكة وجدة',
     '#weather-intro':'توقعات تصل إلى 16 يومًا بتوقيت السعودية. تحقّقوا مجددًا من الطقس في اليوم السابق للخروج.',
     '#weather-refresh':'تحديث التوقعات',
     '#weather-source':'توقعات Open-Meteo',
