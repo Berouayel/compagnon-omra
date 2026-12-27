@@ -1,5 +1,5 @@
 function createOfflinePackage({byId,bilingual,numeral,refreshLive=()=>Promise.resolve()}) {
-  const version='v63';
+  const version='v64';
   const worker=navigator.serviceWorker;
   const button=byId('prepare-offline');
   let status='idle';

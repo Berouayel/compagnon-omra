@@ -291,11 +291,11 @@ test('la mise à jour mobile ne dépend pas des gros fichiers et annonce sa vers
   assert.equal(files.get(site),'core');
   let response;
   handlers.message({data:{action:'get-version'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v63');
+  assert.equal(response.version,'v64');
   handlers.message({data:{action:'check-guide',version:'v58'},ports:[{postMessage:value=>response=value}]});
-  assert.equal(response.version,'v63');
+  assert.equal(response.version,'v64');
   const {ids,storage}=guide();
-  assert.equal(ids['app-version'].textContent,'V63');
+  assert.equal(ids['app-version'].textContent,'V64');
   assert.ok(ids['app-update'].textContent.includes('Actualiser'));
   assert.equal(JSON.parse(storage.get('compagnon-omra-v1')).tawaf,3);
 });
@@ -579,4 +579,15 @@ test('Hisn : tous les 262 textes et tous les contextes ont une traduction franç
     });
     return [ids.size,missing,contextMissing,hisnAllTracks.filter(n=>!hisnAudioManifest[n]),Object.keys(hisnAudioManifest).length];
   })())`)),[262,[],[],[],249]);
+});
+
+test('Hisn : le Wi-Fi doit être confirmé, aucun transfert automatique sur 4G ou économiseur',()=>{
+  const {run,ids}=guide('#bibliotheque-douas');
+  assert.equal(run("hisnNetwork({onLine:true,connection:{type:'wifi'}})"),'wifi');
+  assert.equal(run("hisnNetwork({onLine:true,connection:{type:'cellular',effectiveType:'4g'}})"),'mobile');
+  assert.equal(run("hisnNetwork({onLine:true,connection:{effectiveType:'4g'}})"),'unknown');
+  assert.equal(run("hisnNetwork({onLine:true,connection:{type:'wifi',saveData:true}})"),'saving');
+  assert.equal(run("hisnNetwork({onLine:false,connection:{type:'wifi'}})"),'offline');
+  assert.equal(run("hisnNetwork({onLine:true})"),'unknown');
+  assert.match(ids['hisn-auto-wifi'].textContent,/activé/);
 });

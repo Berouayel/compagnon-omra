@@ -1,5 +1,5 @@
 // OpenDua v0.0.5, Hisn al-Muslim; CC BY 4.0. Audio Muhammad Jumah, v0.0.3.
-// Audio is downloaded only on request to an independent versioned cache.
+// Audio is downloaded on verified Wi-Fi or explicit user request to an independent versioned cache.
 const hisnAudioBase='https://audio.opendua.org/hisn/v0.0.3/';
 const hisnCacheName='rafik-hisn-audio-v0.0.3';
 const hisnTags={
@@ -69,8 +69,25 @@ function hisnFiltered(query='',tag='all',favorites=new Set()){
   return result;
   function priority(e){return e[4].includes('hajj-and-umrah')?0:e[4].includes('travel')?1:e[4].includes('morning-and-evening')?2:3;}
 }
+function hisnNetwork(nav=navigator){
+  const c=nav.connection||nav.mozConnection||nav.webkitConnection;
+  if(nav.onLine===false)return 'offline';
+  if(c?.saveData===true)return 'saving';
+  if(c?.type==='wifi')return 'wifi';
+  if(c?.type==='cellular'||c?.type==='wimax'||c?.type==='bluetooth')return 'mobile';
+  // effectiveType describes bandwidth, not the transport. Never infer Wi-Fi from 4g.
+  return 'unknown';
+}
 function initHisnLibrary({el,t}){
   let page=0,tag='all',query='',busy=false,cancelled=false,downloaded=0,failed=0,message='',active=null,verifying=false,stopVerify=false,diagnostic=null;
+  let autoEnabled=true,runMode='',networkPaused=false,ready=false;
+  const inFlight=new Set();
+  try{autoEnabled=localStorage.getItem('rafik-hisn-auto-wifi')!=='off';}catch{}
+  function setAuto(enabled){autoEnabled=enabled;try{localStorage.setItem('rafik-hisn-auto-wifi',enabled?'on':'off');}catch{}}
+  function stopDownload(network=false){
+    cancelled=true;networkPaused=network;
+    for(const controller of inFlight)controller.abort();
+  }
   const blobs=new Set();
   let favorites=new Set();
   try{favorites=new Set(JSON.parse(localStorage.getItem('rafik-hisn-favorites')||'[]'));}catch{}
@@ -80,7 +97,13 @@ function initHisnLibrary({el,t}){
   const url=name=>hisnAudioBase+name;
   const hasCache=()=>typeof caches!=='undefined';
   function report(){
-    el('hisn-download-status').textContent=hasCache()?downloaded+' / '+hisnAllTracks.length+' · '+(busy?t(['Téléchargement en cours. Gardez cet écran ouvert.','جارٍ التنزيل. أبقِ هذه الشاشة مفتوحة.']):message?t(message):downloaded===hisnAllTracks.length?t(['Toutes les pistes sont disponibles hors connexion.','جميع التسجيلات متوفرة دون إنترنت.']):t(['Téléchargez les audios en Wi-Fi avant le départ (environ 60 Mo).','نزّل التسجيلات عبر الواي فاي قبل السفر (نحو 60 ميغابايت).']))+(failed?' · '+failed+' '+t(['échecs à réessayer','ملفات تحتاج إعادة المحاولة']):''):t(['Stockage audio indisponible dans ce navigateur.','تخزين الصوت غير متاح في هذا المتصفح.']);
+    el('hisn-download-status').textContent=hasCache()?downloaded+' / '+hisnAllTracks.length+' · '+(busy?t(['Téléchargement en cours. Gardez cet écran ouvert.','جارٍ التنزيل. أبقِ هذه الشاشة مفتوحة.']):downloaded===hisnAllTracks.length?t(['Toutes les pistes sont disponibles hors connexion.','جميع التسجيلات متوفرة دون إنترنت.']):message?t(message):t(['Téléchargez les audios en Wi-Fi avant le départ (environ 60 Mo).','نزّل التسجيلات عبر الواي فاي قبل السفر (نحو 60 ميغابايت).']))+(failed?' · '+failed+' '+t(['échecs à réessayer','ملفات تحتاج إعادة المحاولة']):''):t(['Stockage audio indisponible dans ce navigateur.','تخزين الصوت غير متاح في هذا المتصفح.']);
+    const state=hisnNetwork();
+    const help=state==='wifi'?['Wi-Fi détecté : téléchargement automatique des fichiers manquants.','تم اكتشاف الواي فاي: تنزيل الملفات الناقصة تلقائياً.']:state==='unknown'?['Ce navigateur ne permet pas de reconnaître le Wi-Fi. Connectez-vous au Wi-Fi puis lancez le téléchargement une fois.','لا يستطيع هذا المتصفح التعرف على الواي فاي. اتصل بالواي فاي ثم ابدأ التنزيل مرة واحدة.']:['En attente du Wi-Fi, sans économiseur de données.','في انتظار الواي فاي دون وضع توفير البيانات.'];
+    el('hisn-auto-wifi').textContent=t(autoEnabled?['Auto Wi-Fi : activé','التنزيل التلقائي عبر الواي فاي: مفعّل']:['Auto Wi-Fi : en pause','التنزيل التلقائي عبر الواي فاي: متوقف']);
+    el('hisn-auto-wifi').setAttribute('aria-pressed',String(autoEnabled));
+    el('hisn-auto-help').textContent=t(help);
+    el('hisn-home-status').textContent=downloaded+' / '+hisnAllTracks.length+' · '+t(downloaded===hisnAllTracks.length?['Audios hors connexion prêts','التسجيلات جاهزة دون إنترنت']:busy?['Audios : téléchargement en cours','التسجيلات: جارٍ التنزيل']:['Audios : voir le téléchargement','التسجيلات: عرض التنزيل']);
     el('hisn-download-all').disabled=busy||verifying||downloaded===hisnAllTracks.length||!hasCache();
     el('hisn-cancel-download').hidden=!busy;
     el('hisn-verify-audio').disabled=busy||verifying||!hasCache();
@@ -97,9 +120,18 @@ function initHisnLibrary({el,t}){
     try{const c=await caches.open(hisnCacheName),saved=new Set((await c.keys()).map(r=>r.url));downloaded=hisnAllTracks.filter(n=>saved.has(url(n))).length;}catch{}
     report();
   }
-  async function download(){
-    if(busy||verifying||!hasCache())return;
-    busy=true;cancelled=false;failed=0;message='';report();
+  function maybeAuto(){
+    if(ready&&autoEnabled&&!busy&&!verifying&&hasCache()&&!document.hidden&&downloaded<hisnAllTracks.length&&hisnNetwork()==='wifi')void download('auto');
+  }
+  function networkChanged(){
+    if(busy&&hisnNetwork()!=='wifi')stopDownload(true);
+    report();maybeAuto();
+  }
+  async function download(mode){
+    if(busy||verifying||!hasCache()||hisnNetwork()==='offline')return;
+    if(mode==='auto'&&(!autoEnabled||hisnNetwork()!=='wifi'))return;
+    if(mode==='manual'&&hisnNetwork()!=='wifi'&&!window.confirm(t(['Wi-Fi non confirmé. Vérifiez que vous êtes connecté au Wi-Fi avant de télécharger environ 60 Mo. Continuer ?','لم يتم تأكيد الواي فاي. تأكد من الاتصال بالواي فاي قبل تنزيل نحو 60 ميغابايت. هل تريد المتابعة؟'])))return;
+    busy=true;runMode=mode;cancelled=false;networkPaused=false;failed=0;message='';report();
     try{
       const c=await caches.open(hisnCacheName);
       const saved=new Set((await c.keys()).map(r=>r.url));
@@ -107,20 +139,25 @@ function initHisnLibrary({el,t}){
       let index=0;
       await Promise.all(Array.from({length:4},async()=>{
         while(!cancelled&&index<pending.length){
-          const n=pending[index++];
+          if(hisnNetwork()==='offline'||(runMode==='auto'&&hisnNetwork()!=='wifi')){stopDownload(true);break;}
+          const n=pending[index++],controller=new AbortController();
+          inFlight.add(controller);
+          const timer=setTimeout(()=>controller.abort(),25000);
           try{
-            const response=await fetch(url(n),{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});
+            const response=await fetch(url(n),{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
             if(!response.ok||!response.headers.get('content-type')?.includes('audio/'))throw Error('audio');
             if(!await hisnIntegrity(n,await response.clone().arrayBuffer()))throw Error('integrity');
+            if(cancelled)break;
             await c.put(url(n),response);downloaded++;
-          }catch{failed++;}
+          }catch{if(!cancelled)failed++;}
+          finally{clearTimeout(timer);inFlight.delete(controller);}
           report();
         }
       }));
-      if(cancelled)message=['Pause. Reprenez quand vous voulez.','متوقف مؤقتا. يمكنك المتابعة لاحقا.'];
+      if(cancelled)message=networkPaused?['Réseau changé : reprise au prochain Wi-Fi reconnu.','تغيرت الشبكة: سيستأنف التنزيل عند اكتشاف الواي فاي.']:['Pause. Réactivez Auto Wi-Fi ou relancez manuellement.','متوقف مؤقتاً. أعد تفعيل التنزيل التلقائي أو ابدأ يدوياً.'];
       else if(failed)message=['Téléchargement partiel : relancez pour les pistes restantes.','تنزيل جزئي: أعد المحاولة للملفات المتبقية.'];
     }catch{message=['Stockage indisponible ou saturé.','التخزين غير متاح أو ممتلئ.'];}
-    finally{busy=false;await count();report();}
+    finally{const resume=networkPaused;await count();busy=false;runMode='';report();if(resume)maybeAuto();}
   }
   async function verify(){
     if(busy||verifying||!hasCache())return;
@@ -233,10 +270,17 @@ function initHisnLibrary({el,t}){
   el('hisn-filter').addEventListener('change',()=>{tag=el('hisn-filter').value;page=0;render();});
   el('hisn-prev').addEventListener('click',()=>{page--;render();});
   el('hisn-next').addEventListener('click',()=>{page++;render();});
-  el('hisn-download-all').addEventListener('click',download);
-  el('hisn-cancel-download').addEventListener('click',()=>{cancelled=true;});
+  el('hisn-download-all').addEventListener('click',()=>download('manual'));
+  el('hisn-cancel-download').addEventListener('click',()=>{setAuto(false);stopDownload();report();});
+  el('hisn-auto-wifi').addEventListener('click',()=>{setAuto(!autoEnabled);if(!autoEnabled&&busy&&runMode==='auto')stopDownload();report();maybeAuto();});
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  connection?.addEventListener?.('change',networkChanged);
+  window.addEventListener('online',networkChanged);
+  window.addEventListener('offline',networkChanged);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!verifying){void count().then(maybeAuto);}});
+  window.addEventListener('pageshow',()=>{if(!busy&&!verifying)void count().then(maybeAuto);});
   el('hisn-verify-audio').addEventListener('click',verify);
   el('hisn-stop-verify').addEventListener('click',()=>{stopVerify=true;});
-  count();
+  count().then(()=>{ready=true;report();maybeAuto();});
   return {render};
 }
